@@ -145,7 +145,7 @@ async function findJsonlFiles(
         results.push(...await findJsonlFiles(fullPath, base))
       } else if (entry.name.endsWith('.jsonl')) {
         const s = await stat(fullPath)
-        const id = relative(base, fullPath).replace(/\.jsonl$/, '')
+        const id = relative(base, fullPath).replace(/\.jsonl$/, '').replace(/\\/g, '/')
         results.push({ id, sizeBytes: s.size, lastModified: s.mtime.toISOString() })
       }
     }

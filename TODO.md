@@ -42,6 +42,14 @@ the item when done — git log is the history.
       worth doing one focused pass instead of another band-aid next time
       something goes stale.
 
+## Tests
+
+- [ ] Flaky parallel tests on Windows: `snapshot.spec.ts` ("rolls over to new chunk",
+      "maintains correct index metadata") and `listener-registry.spec.ts` ("wildcard emits")
+      pass in isolation but fail intermittently in full `pnpm test` run — likely file-system
+      or async timing contention when many tests run concurrently. Consider `--pool=forks`
+      in vitest config or adding `--sequence.concurrent=false` for these suites.
+
 ## Bugs
 
 - [ ] Snapshot / FX: after currency conversion, snapshot values

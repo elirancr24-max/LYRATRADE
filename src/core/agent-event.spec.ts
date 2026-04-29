@@ -15,6 +15,7 @@ describe('AgentEventSchemas', () => {
     'risk.done', 'risk.skip', 'risk.error',
     'quant.done', 'quant.skip', 'quant.error',
     'autopilot.done', 'autopilot.skip', 'autopilot.error',
+    'snapshot.done', 'snapshot.skip', 'snapshot.error',
   ]
 
   it('should have a schema for every key in AgentEventMap', () => {
