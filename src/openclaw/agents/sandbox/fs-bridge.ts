@@ -1,4 +1,4 @@
-/**
+﻿/**
  * Stub: agents/sandbox/fs-bridge.ts
  * Upstream: openclaw/src/agents/sandbox/fs-bridge.ts
  * Only the SandboxFsBridge type is used (by agents/sandbox/types.ts).
@@ -10,3 +10,4 @@ export type SandboxFsBridge = {
   list: (dir: string) => Promise<string[]>;
   [key: string]: unknown;
 };
+

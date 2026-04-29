@@ -1,4 +1,4 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest'
+﻿import { describe, it, expect, vi, beforeEach } from 'vitest'
 import type { LanguageModel, Tool } from 'ai'
 import { MockLanguageModelV3 } from 'ai/test'
 import { AgentCenter } from './agent-center.js'
@@ -241,3 +241,4 @@ describe('AgentCenter', () => {
     })
   })
 })
+

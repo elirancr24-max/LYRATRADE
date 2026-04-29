@@ -1,4 +1,4 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest'
+﻿import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { FxService } from './fx-service.js'
 import type { CurrencyClientLike } from '../market-data/client/types.js'
 
@@ -51,7 +51,7 @@ describe('FxService', () => {
     expect(client.getSnapshots).toHaveBeenCalledTimes(1)
   })
 
-  // ==================== Cache expiry → refresh ====================
+  // ==================== Cache expiry ג†’ refresh ====================
 
   it('re-fetches after TTL expires', async () => {
     const fx = new FxService(client, 100) // 100ms TTL
@@ -65,7 +65,7 @@ describe('FxService', () => {
 
   it('returns stale cached rate when refresh fails', async () => {
     const fx = new FxService(client, 100)
-    // First call succeeds → populates live cache
+    // First call succeeds ג†’ populates live cache
     const fresh = await fx.getRate('HKD')
     expect(fresh.source).toBe('live')
 
@@ -103,7 +103,7 @@ describe('FxService', () => {
 
   // ==================== No client (offline mode) ====================
 
-  it('works without currencyClient — pure default table', async () => {
+  it('works without currencyClient ג€” pure default table', async () => {
     const fx = new FxService() // no client
     const rate = await fx.getRate('GBP')
     expect(rate.rate).toBe(1.27)
@@ -134,7 +134,7 @@ describe('FxService', () => {
 
   // ==================== convertToUsd ====================
 
-  it('converts amount to USD using live rate — no warning', async () => {
+  it('converts amount to USD using live rate ג€” no warning', async () => {
     const fx = new FxService(client)
     const result = await fx.convertToUsd('80000', 'HKD')
     expect(Number(result.usd)).toBeCloseTo(80000 * 0.1282, 2)
@@ -142,7 +142,7 @@ describe('FxService', () => {
   })
 
   it('returns fxWarning only when using default rate', async () => {
-    const fx = new FxService() // no client → default table
+    const fx = new FxService() // no client ג†’ default table
     const result = await fx.convertToUsd('80000', 'HKD')
     expect(Number(result.usd)).toBeCloseTo(80000 * 0.128, 2)
     expect(result.fxWarning).toMatch(/HKD.*default/)
@@ -173,3 +173,4 @@ describe('FxService', () => {
     expect(rate.rate).toBe(0.1282)
   })
 })
+

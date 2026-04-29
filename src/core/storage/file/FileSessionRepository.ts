@@ -1,4 +1,4 @@
-import { SessionStore } from '../../session.js'
+﻿import { SessionStore } from '../../session.js'
 import type { ISessionStore } from '../../session.js'
 import type { ISessionRepository } from '../interfaces.js'
 import { readdir } from 'node:fs/promises'
@@ -7,7 +7,7 @@ import { join, resolve } from 'node:path'
 const SESSIONS_DIR = resolve('data', 'sessions')
 
 /**
- * File-based session repository — wraps the existing SessionStore (JSONL files).
+ * File-based session repository ג€” wraps the existing SessionStore (JSONL files).
  * userId is ignored in file mode; sessions are keyed by sessionId alone.
  */
 export class FileSessionRepository implements ISessionRepository {
@@ -35,3 +35,4 @@ export class FileSessionRepository implements ISessionRepository {
     }
   }
 }
+

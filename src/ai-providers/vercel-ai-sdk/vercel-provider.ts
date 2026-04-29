@@ -1,5 +1,5 @@
-/**
- * VercelAIProvider — GenerateProvider backed by Vercel AI SDK's generateText.
+﻿/**
+ * VercelAIProvider ג€” GenerateProvider backed by Vercel AI SDK's generateText.
  *
  * The model is lazily created from the resolved profile on each call.
  * Instructions (persona + brain state) are also re-read per request.
@@ -99,3 +99,4 @@ export class VercelAIProvider implements AIProvider {
   }
 
 }
+

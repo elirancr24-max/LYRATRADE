@@ -1,5 +1,5 @@
-/**
- * Equity Ownership types — mirrors OpenBB standard_models:
+﻿/**
+ * Equity Ownership types ג€” mirrors OpenBB standard_models:
  *   equity_ownership.py, institutional_ownership.py, insider_trading.py,
  *   share_statistics.py, form13_FHR.py, government_trades.py
  */
@@ -104,3 +104,4 @@ export interface GovernmentTradesData {
   symbol: string | null
   [key: string]: unknown
 }
+

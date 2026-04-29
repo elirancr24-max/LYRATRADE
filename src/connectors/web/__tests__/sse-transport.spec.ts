@@ -1,4 +1,4 @@
-/**
+﻿/**
  * SSE transport integration test.
  *
  * Stands up a real Hono HTTP server with the same SSE pattern as chat.ts,
@@ -28,7 +28,7 @@ function startServer(app: Hono): Promise<TestServer> {
   })
 }
 
-/** Minimal SSE client using raw http.get — no external dependencies. */
+/** Minimal SSE client using raw http.get ג€” no external dependencies. */
 function createSSEClient(url: string): {
   events: string[]
   connected: Promise<void>
@@ -486,3 +486,4 @@ describe('SSE transport (real HTTP)', () => {
     expect(tab2Types).toEqual(['tool_use', 'tool_result', 'text'])
   })
 })
+

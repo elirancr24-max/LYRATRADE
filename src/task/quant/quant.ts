@@ -1,5 +1,5 @@
-/**
- * Quant — Technical analysis sub-agent.
+﻿/**
+ * Quant ג€” Technical analysis sub-agent.
  * Fires every 2h. Runs technical indicators and identifies trading signals.
  */
 
@@ -89,3 +89,4 @@ export function createQuant(opts: QuantOpts) {
   }
   return createSubAgent(factoryOpts)
 }
+

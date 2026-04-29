@@ -1,6 +1,6 @@
-import { describe, it, expect, beforeEach, vi } from 'vitest'
+﻿import { describe, it, expect, beforeEach, vi } from 'vitest'
 import Decimal from 'decimal.js'
-import { ContractDescription, Order, OrderState, UNSET_DOUBLE, UNSET_DECIMAL } from '@traderalice/ibkr'
+import { ContractDescription, Order, OrderState, UNSET_DOUBLE, UNSET_DECIMAL } from '@lyratrade/ibkr'
 import type { OpenOrder } from '../domain/trading/brokers/types.js'
 import { MockBroker, makeContract } from '../domain/trading/brokers/mock/index.js'
 import { AccountManager } from '../domain/trading/account-manager.js'
@@ -71,7 +71,7 @@ describe('AccountManager.resolveOne', () => {
 
 // ==================== createTradingTools: listAccounts ====================
 
-describe('createTradingTools — listAccounts', () => {
+describe('createTradingTools ג€” listAccounts', () => {
   it('returns summaries for all registered UTAs', async () => {
     const mgr = makeManager(new MockBroker({ id: 'acc1', label: 'Test' }))
     const tools = createTradingTools(mgr)
@@ -83,7 +83,7 @@ describe('createTradingTools — listAccounts', () => {
 
 // ==================== createTradingTools: searchContracts ====================
 
-describe('createTradingTools — searchContracts', () => {
+describe('createTradingTools ג€” searchContracts', () => {
   it('aggregates results from all UTAs', async () => {
     const a1 = new MockBroker({ id: 'acc1' })
     const a2 = new MockBroker({ id: 'acc2' })
@@ -101,9 +101,9 @@ describe('createTradingTools — searchContracts', () => {
   })
 })
 
-// ==================== getOrders — summarization ====================
+// ==================== getOrders ג€” summarization ====================
 
-describe('createTradingTools — getOrders summarization', () => {
+describe('createTradingTools ג€” getOrders summarization', () => {
   function makeOpenOrder(overrides?: Partial<{ action: string; orderType: string; qty: number; lmtPrice: number; status: string; symbol: string }>): OpenOrder {
     const contract = makeContract({ symbol: overrides?.symbol ?? 'AAPL' })
     contract.aliceId = `mock-paper|${overrides?.symbol ?? 'AAPL'}`
@@ -129,7 +129,7 @@ describe('createTradingTools — getOrders summarization', () => {
 
     const tools = createTradingTools(mgr)
     const ids = uta.getPendingOrderIds().map(p => p.orderId)
-    // getPendingOrderIds may be empty after market fill — test the tool output shape instead
+    // getPendingOrderIds may be empty after market fill ג€” test the tool output shape instead
     const result = await (tools.getOrders.execute as Function)({ source: 'mock-paper' })
 
     // Result should be an array of compact objects, not raw OpenOrder
@@ -163,15 +163,15 @@ describe('createTradingTools — getOrders summarization', () => {
     expect(Array.isArray(result)).toBe(true)
     const order = result[0]
 
-    // lmtPrice is UNSET_DOUBLE — should be absent
+    // lmtPrice is UNSET_DOUBLE ג€” should be absent
     expect(order.lmtPrice).toBeUndefined()
-    // auxPrice is UNSET_DOUBLE — should be absent
+    // auxPrice is UNSET_DOUBLE ג€” should be absent
     expect(order.auxPrice).toBeUndefined()
-    // trailStopPrice is UNSET_DOUBLE — should be absent
+    // trailStopPrice is UNSET_DOUBLE ג€” should be absent
     expect(order.trailStopPrice).toBeUndefined()
-    // parentId is 0 — should be absent
+    // parentId is 0 ג€” should be absent
     expect(order.parentId).toBeUndefined()
-    // tpsl not set — should be absent
+    // tpsl not set ג€” should be absent
     expect(order.tpsl).toBeUndefined()
   })
 
@@ -251,3 +251,4 @@ describe('createTradingTools — getOrders summarization', () => {
     expect(result['mock-paper|ETH'].orders).toHaveLength(1)
   })
 })
+

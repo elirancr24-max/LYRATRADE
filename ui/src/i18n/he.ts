@@ -1,5 +1,5 @@
 /**
- * Hebrew translations for OpenAlice UI.
+ * Hebrew translations for LyraTrade UI.
  * Static dictionary — no language switching.
  *
  * Add new keys here when introducing user-facing strings, and reference
@@ -8,7 +8,7 @@
 
 export const t = {
   app: {
-    name: 'OpenLyra',
+    name: 'LyraTrade',
     openMenu: 'פתח תפריט',
     connected: 'מחובר',
     reconnecting: 'מתחבר מחדש...',
@@ -84,7 +84,7 @@ export const t = {
     channels: 'ערוצים',
     channelConfig: 'הגדרת ערוץ',
     youSent: 'את/ה שלחת',
-    aliceSent: 'אליס שלחה',
+    lyraSent: 'לירה שלחה',
     streaming: 'מעבד...',
     stop: 'עצור',
     copy: 'העתק',

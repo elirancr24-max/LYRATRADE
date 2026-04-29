@@ -1,7 +1,7 @@
-/**
+﻿/**
  * SDK Equity Client
  *
- * Drop-in replacement for OpenBBEquityClient — same method signatures,
+ * Drop-in replacement for OpenBBEquityClient ג€” same method signatures,
  * but calls OpenTypeBB's executor instead of HTTP fetch.
  */
 
@@ -20,7 +20,7 @@ import type {
   EquityDiscoveryData, DiscoveryFilingsData, RecentPerformanceData,
   InstitutionalOwnershipData, InsiderTradingData, ShareStatisticsData, GovernmentTradesData,
   EquityPeersData,
-} from '@traderalice/opentypebb'
+} from '@lyratrade/opentypebb'
 
 export class SDKEquityClient extends SDKBaseClient {
   // ==================== Price ====================
@@ -319,3 +319,4 @@ export class SDKEquityClient extends SDKBaseClient {
     return this.request('/darkpool/otc', params)
   }
 }
+

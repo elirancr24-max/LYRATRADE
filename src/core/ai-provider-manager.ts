@@ -1,5 +1,5 @@
-/**
- * AI Provider abstraction — StreamableResult + GenerateRouter.
+﻿/**
+ * AI Provider abstraction ג€” StreamableResult + GenerateRouter.
  *
  * Provider interface types (AIProvider, ProviderEvent, etc.) live in
  * ai-providers/types.ts alongside the implementations. This file holds the
@@ -96,7 +96,7 @@ export interface AskOptions {
 
 // ==================== GenerateRouter ====================
 
-/** Resolves profile → AIProvider instance + resolved config. */
+/** Resolves profile ג†’ AIProvider instance + resolved config. */
 export class GenerateRouter {
   private providers: Record<string, AIProvider>
 
@@ -118,7 +118,7 @@ export class GenerateRouter {
     return { provider, profile }
   }
 
-  /** Stateless ask — delegates to the active profile's provider. */
+  /** Stateless ask ג€” delegates to the active profile's provider. */
   async ask(prompt: string): Promise<ProviderResult> {
     const { provider, profile } = await this.resolve()
     return provider.ask(prompt, profile)
@@ -137,3 +137,4 @@ export class GenerateRouter {
     return provider.ask(prompt, profile)
   }
 }
+

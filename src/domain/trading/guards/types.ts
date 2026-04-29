@@ -1,4 +1,4 @@
-import type { Operation } from '../git/types.js'
+﻿import type { Operation } from '../git/types.js'
 import type { Position, AccountInfo } from '../brokers/types.js'
 
 /** Read-only context assembled by the pipeline, consumed by guards. */
@@ -19,3 +19,4 @@ export interface GuardRegistryEntry {
   type: string
   create(options: Record<string, unknown>): OperationGuard
 }
+

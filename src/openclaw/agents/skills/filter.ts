@@ -1,4 +1,4 @@
-export function normalizeSkillFilter(skillFilter?: ReadonlyArray<unknown>): string[] | undefined {
+﻿export function normalizeSkillFilter(skillFilter?: ReadonlyArray<unknown>): string[] | undefined {
   if (skillFilter === undefined) {
     return undefined;
   }
@@ -29,3 +29,4 @@ export function matchesSkillFilter(
   }
   return cachedNormalized.every((entry, index) => entry === nextNormalized[index]);
 }
+

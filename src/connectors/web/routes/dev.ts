@@ -1,11 +1,11 @@
-/**
- * Dev Routes — debug endpoints for inspecting and testing the connector
+﻿/**
+ * Dev Routes ג€” debug endpoints for inspecting and testing the connector
  * send pipeline without waiting for heartbeat/cron to fire.
  *
  * Endpoints:
- *   GET  /registry  — list registered connectors + lastInteraction
- *   POST /send      — manually push a message through a connector
- *   GET  /sessions  — list session JSONL files on disk
+ *   GET  /registry  ג€” list registered connectors + lastInteraction
+ *   POST /send      ג€” manually push a message through a connector
+ *   GET  /sessions  ג€” list session JSONL files on disk
  *
  * The /send endpoint exercises the exact same code path as heartbeat
  * and cron: connectorCenter.notify(text, opts).
@@ -82,3 +82,4 @@ export function createDevRoutes(connectorCenter: ConnectorCenter) {
 
   return app
 }
+

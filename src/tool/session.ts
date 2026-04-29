@@ -1,4 +1,4 @@
-import { tool } from 'ai'
+﻿import { tool } from 'ai'
 import { z } from 'zod'
 import { readdir, stat } from 'node:fs/promises'
 import { join, resolve, relative } from 'node:path'
@@ -10,7 +10,7 @@ import { toTextHistory, type SessionEntry } from '@/core/session.js'
 const DEFAULT_SESSIONS_DIR = join(process.cwd(), 'data', 'sessions')
 
 /**
- * Create session awareness tools — cross-session visibility for the AI.
+ * Create session awareness tools ג€” cross-session visibility for the AI.
  *
  * Tools:
  * - listConnectors: See registered connectors + last interaction
@@ -152,3 +152,4 @@ async function findJsonlFiles(
   } catch { /* directory doesn't exist yet */ }
   return results
 }
+

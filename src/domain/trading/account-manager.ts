@@ -1,12 +1,12 @@
-/**
- * AccountManager — UTA lifecycle management, registry, and aggregation.
+﻿/**
+ * AccountManager ג€” UTA lifecycle management, registry, and aggregation.
  *
- * Owns the full account lifecycle: create → register → reconnect → remove → close.
+ * Owns the full account lifecycle: create ג†’ register ג†’ reconnect ג†’ remove ג†’ close.
  * Also provides cross-account operations (aggregated equity, contract search).
  */
 
 import Decimal from 'decimal.js'
-import type { Contract, ContractDescription, ContractDetails } from '@traderalice/ibkr'
+import type { Contract, ContractDescription, ContractDetails } from '@lyratrade/ibkr'
 import type { AccountCapabilities, BrokerHealth, BrokerHealthInfo } from './brokers/types.js'
 import { CcxtBroker } from './brokers/ccxt/CcxtBroker.js'
 import { createCcxtProviderTools } from './brokers/ccxt/ccxt-tools.js'
@@ -106,7 +106,7 @@ export class AccountManager {
     return uta
   }
 
-  /** Reconnect an account: close old → re-read config → create new → verify connection. */
+  /** Reconnect an account: close old ג†’ re-read config ג†’ create new ג†’ verify connection. */
   async reconnectAccount(accountId: string): Promise<ReconnectResult> {
     if (this.reconnecting.has(accountId)) {
       return { success: false, error: 'Reconnect already in progress' }
@@ -266,12 +266,12 @@ export class AccountManager {
           totalCash = totalCash.plus(cashR.usd)
           totalUnrealizedPnL = totalUnrealizedPnL.plus(pnlR.usd)
           totalRealizedPnL = totalRealizedPnL.plus(rpnlR.usd)
-          // Collect warnings (deduplicate — same currency produces same warning)
+          // Collect warnings (deduplicate ג€” same currency produces same warning)
           const w = eqR.fxWarning
           if (w && !fxWarnings.includes(w)) fxWarnings.push(w)
           accounts.push({ id, label, baseCurrency, equity: eqR.usd, cash: cashR.usd, unrealizedPnL: pnlR.usd, health })
         } else {
-          // Already USD or no FxService — pass through
+          // Already USD or no FxService ג€” pass through
           totalEquity = totalEquity.plus(info.netLiquidation)
           totalCash = totalCash.plus(info.totalCashValue)
           totalUnrealizedPnL = totalUnrealizedPnL.plus(info.unrealizedPnL)
@@ -337,3 +337,4 @@ export class AccountManager {
     this.entries.clear()
   }
 }
+

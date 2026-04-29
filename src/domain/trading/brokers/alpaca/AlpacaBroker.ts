@@ -1,9 +1,9 @@
-/**
- * AlpacaBroker — IBroker adapter for Alpaca
+﻿/**
+ * AlpacaBroker ג€” IBroker adapter for Alpaca
  *
  * Direct implementation against @alpacahq/alpaca-trade-api SDK.
  * Supports US equities (STK). Contract resolution uses Alpaca's ticker
- * as nativeId — unambiguous for stocks, extensible when options arrive.
+ * as nativeId ג€” unambiguous for stocks, extensible when options arrive.
  *
  * Takes IBKR Order objects, reads relevant fields, ignores the rest.
  */
@@ -11,7 +11,7 @@
 import { z } from 'zod'
 import Alpaca from '@alpacahq/alpaca-trade-api'
 import Decimal from 'decimal.js'
-import { Contract, ContractDescription, ContractDetails, Order, OrderState, UNSET_DECIMAL } from '@traderalice/ibkr'
+import { Contract, ContractDescription, ContractDetails, Order, OrderState, UNSET_DECIMAL } from '@lyratrade/ibkr'
 import {
   BrokerError,
   type IBroker,
@@ -135,7 +135,7 @@ export class AlpacaBroker implements IBroker {
         if (isAuthError && attempt >= AlpacaBroker.MAX_AUTH_RETRIES) {
           throw new BrokerError(
             'AUTH',
-            `Authentication failed — verify your Alpaca API key and secret are correct.`,
+            `Authentication failed ג€” verify your Alpaca API key and secret are correct.`,
           )
         }
         if (attempt < AlpacaBroker.MAX_INIT_RETRIES) {
@@ -157,7 +157,7 @@ export class AlpacaBroker implements IBroker {
   async searchContracts(pattern: string): Promise<ContractDescription[]> {
     if (!pattern) return []
 
-    // Alpaca tickers are unique for stocks — pattern is treated as exact ticker match
+    // Alpaca tickers are unique for stocks ג€” pattern is treated as exact ticker match
     const ticker = pattern.toUpperCase()
     const desc = new ContractDescription()
     desc.contract = makeContract(ticker)
@@ -187,13 +187,13 @@ export class AlpacaBroker implements IBroker {
     try {
       const alpacaOrder: Record<string, unknown> = {
         symbol,
-        side: order.action.toLowerCase(), // BUY → buy, SELL → sell
+        side: order.action.toLowerCase(), // BUY ג†’ buy, SELL ג†’ sell
         type: ibkrOrderTypeToAlpaca(order.orderType),
         time_in_force: ibkrTifToAlpaca(order.tif),
       }
 
       // Quantity: totalQuantity or cashQty (notional)
-      // Alpaca REST accepts numeric strings — preferred over .toNumber()
+      // Alpaca REST accepts numeric strings ג€” preferred over .toNumber()
       // to avoid IEEE 754 noise for satoshi-scale values.
       if (!order.totalQuantity.equals(UNSET_DECIMAL)) {
         alpacaOrder.qty = order.totalQuantity.toFixed()
@@ -277,7 +277,7 @@ export class AlpacaBroker implements IBroker {
       return { success: false, error: 'Cannot resolve contract to Alpaca symbol' }
     }
 
-    // Partial close → reverse market order
+    // Partial close ג†’ reverse market order
     if (quantity != null) {
       const positions = await this.getPositions()
       const pos = positions.find(p => p.contract.symbol === symbol)
@@ -292,7 +292,7 @@ export class AlpacaBroker implements IBroker {
       return this.placeOrder(contract, order)
     }
 
-    // Full close → native Alpaca API
+    // Full close ג†’ native Alpaca API
     try {
       const result = await this.client.closePosition(symbol) as AlpacaOrderRaw
       return {
@@ -314,7 +314,7 @@ export class AlpacaBroker implements IBroker {
         this.client.getPositions() as Promise<AlpacaPositionRaw[]>,
       ])
 
-      // Alpaca account API doesn't provide unrealizedPnL — aggregate from positions with Decimal
+      // Alpaca account API doesn't provide unrealizedPnL ג€” aggregate from positions with Decimal
       const unrealizedPnL = positions.reduce(
         (sum, p) => sum.plus(new Decimal(p.unrealized_pl)),
         new Decimal(0),
@@ -431,14 +431,14 @@ export class AlpacaBroker implements IBroker {
     const contract = makeContract(o.symbol)
 
     const order = new Order()
-    order.action = o.side.toUpperCase() // buy → BUY
+    order.action = o.side.toUpperCase() // buy ג†’ BUY
     order.totalQuantity = new Decimal(o.qty ?? o.notional ?? '0')
     order.orderType = (o.type ?? 'market').toUpperCase()
     if (o.limit_price) order.lmtPrice = new Decimal(o.limit_price)
     if (o.stop_price) order.auxPrice = new Decimal(o.stop_price)
     if (o.time_in_force) order.tif = o.time_in_force.toUpperCase()
     if (o.extended_hours) order.outsideRth = true
-    // Alpaca order IDs are UUIDs — IBKR's orderId field is number, so leave at default 0.
+    // Alpaca order IDs are UUIDs ג€” IBKR's orderId field is number, so leave at default 0.
     // The real string ID is preserved through PlaceOrderResult.orderId and getOrder(string).
     order.orderId = 0
 
@@ -469,3 +469,4 @@ export class AlpacaBroker implements IBroker {
     return { takeProfit, stopLoss }
   }
 }
+

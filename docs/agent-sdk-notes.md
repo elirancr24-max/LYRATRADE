@@ -1,12 +1,12 @@
 # Claude Agent SDK — Integration Notes
 
-OpenAlice's `agent-sdk` backend wraps `@anthropic-ai/claude-agent-sdk`. That SDK spawns the `claude` CLI as a subprocess; we pipe IO and inject auth via env. This doc captures what we rely on, what we can't, and how to debug.
+LyraTrade's `agent-sdk` backend wraps `@anthropic-ai/claude-agent-sdk`. That SDK spawns the `claude` CLI as a subprocess; we pipe IO and inject auth via env. This doc captures what we rely on, what we can't, and how to debug.
 
 For the broader provider picture (why agent-sdk vs codex vs vercel-ai-sdk), see `src/core/ai-provider-manager.ts`. This file is specifically about the agent-sdk quirks.
 
 ## Why agent-sdk at all
 
-Third-party vendors (Moonshot/Kimi, Zhipu/GLM, MiniMax) publish **Anthropic-compatible endpoints** (`.../anthropic`) as their blessed path for Claude-Code-style tooling. Pointing `@anthropic-ai/claude-agent-sdk` at those endpoints via `ANTHROPIC_BASE_URL` lets OpenAlice reuse one backend for Claude Pro/Max OAuth, Claude API-key, and those third parties — no separate Vercel-AI-SDK route needed.
+Third-party vendors (Moonshot/Kimi, Zhipu/GLM, MiniMax) publish **Anthropic-compatible endpoints** (`.../anthropic`) as their blessed path for Claude-Code-style tooling. Pointing `@anthropic-ai/claude-agent-sdk` at those endpoints via `ANTHROPIC_BASE_URL` lets LyraTrade reuse one backend for Claude Pro/Max OAuth, Claude API-key, and those third parties — no separate Vercel-AI-SDK route needed.
 
 First-party Claude is of course also served by this backend; OpenAI / Codex stays on the codex backend.
 
@@ -35,7 +35,7 @@ This flag is **not** "force API-key mode". It turns off Claude Code CLI's intera
 - Skip hooks execution
 - Skip some background init routines
 
-We rely on this because otherwise the spawned CLI would inherit the dev machine's `CLAUDE.md`, skills, hooks, etc. and leak them into Alice's context.
+We rely on this because otherwise the spawned CLI would inherit the dev machine's `CLAUDE.md`, skills, hooks, etc. and leak them into Lyra's context.
 
 ## What does NOT respect `ANTHROPIC_BASE_URL`
 
@@ -58,10 +58,10 @@ Full error detail (including stack / stderr / stdout) always lands in `logs/agen
 
 ## Debugging the SDK subprocess
 
-Set `ALICE_SDK_DEBUG=1` on the dev process:
+Set `LYRA_SDK_DEBUG=1` on the dev process:
 
 ```bash
-ALICE_SDK_DEBUG=1 pnpm dev
+LYRA_SDK_DEBUG=1 pnpm dev
 ```
 
 When set, `query.ts`:
@@ -81,7 +81,7 @@ When asked `"are you Claude?"` in a persona context, the model may confidently a
 
 Before concluding that routing is broken based on model "voice", verify with the debug log:
 
-1. Start `ALICE_SDK_DEBUG=1 pnpm dev`
+1. Start `LYRA_SDK_DEBUG=1 pnpm dev`
 2. Send one message in the channel
 3. `grep "v1/messages" logs/agent-sdk-debug.log` — should be absent (the debug log surfaces management URLs, not fetch-wrapped `/v1/messages` calls)
 4. `grep -oE "https://[^ \"]+" logs/agent-sdk-debug.log | sort -u` — the only non-`api.anthropic.com` host should be your configured `baseUrl`

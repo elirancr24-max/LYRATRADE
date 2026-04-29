@@ -1,5 +1,5 @@
-/**
- * Producer (a.k.a. Pumper) — a pure event source.
+﻿/**
+ * Producer (a.k.a. Pumper) ג€” a pure event source.
  *
  * A producer only *emits* events; it does not subscribe to anything. It is
  * semantically the mirror of a pure sink Listener. Typical producers:
@@ -22,7 +22,7 @@ import type { EventTypeSet, EmitSignature } from './listener.js'
 // ==================== Declaration ====================
 
 export interface ProducerDecl<Emit extends EventTypeSet = EventTypeSet> {
-  /** Unique name — must not collide with any listener or other producer. */
+  /** Unique name ג€” must not collide with any listener or other producer. */
   name: string
   /** Event types this producer may emit. */
   emits: Emit
@@ -35,7 +35,7 @@ export interface ProducerHandle<Emit extends EventTypeSet = EventTypeSet> {
   /** Normalized emits (always a readonly array for introspection). */
   readonly emits: ReadonlyArray<keyof AgentEventMap>
   /** Type-constrained, runtime-validated emitter. causedBy is not defaulted
-   *  here — producers have no parent entry. Callers may pass one explicitly. */
+   *  here ג€” producers have no parent entry. Callers may pass one explicitly. */
   emit: EmitSignature<Emit>
   /** Remove this producer from the registry and release its name. */
   dispose(): void
@@ -48,3 +48,4 @@ export interface ProducerInfo {
   emits: ReadonlyArray<string>
   emitsWildcard: boolean
 }
+

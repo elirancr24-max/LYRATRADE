@@ -1,10 +1,10 @@
-/**
+﻿/**
  * SDK Crypto Client
  *
  * Drop-in replacement for OpenBBCryptoClient.
  */
 
-import type { CryptoHistoricalData, CryptoSearchData } from '@traderalice/opentypebb'
+import type { CryptoHistoricalData, CryptoSearchData } from '@lyratrade/opentypebb'
 import { SDKBaseClient } from './base-client.js'
 
 export class SDKCryptoClient extends SDKBaseClient {
@@ -16,3 +16,4 @@ export class SDKCryptoClient extends SDKBaseClient {
     return this.request<CryptoSearchData>('/search', params)
   }
 }
+

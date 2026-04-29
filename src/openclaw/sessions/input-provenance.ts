@@ -1,4 +1,4 @@
-/**
+﻿/**
  * Stub: sessions/input-provenance.ts
  * Upstream: openclaw/src/sessions/input-provenance.ts
  */
@@ -9,3 +9,4 @@ export const INPUT_PROVENANCE_KIND_VALUES = [
 ] as const;
 
 export type InputProvenanceKind = (typeof INPUT_PROVENANCE_KIND_VALUES)[number];
+

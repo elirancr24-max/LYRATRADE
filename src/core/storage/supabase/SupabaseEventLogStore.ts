@@ -1,4 +1,4 @@
-import { createClient } from '@supabase/supabase-js'
+﻿import { createClient } from '@supabase/supabase-js'
 import type { IEventLogStore } from '../interfaces.js'
 import type { EventLog, EventLogEntry, EventLogQueryResult } from '../../event-log.js'
 import type { Database } from '../../../types/supabase.js'
@@ -8,11 +8,11 @@ type SupabaseClient = ReturnType<typeof createClient<Database>>
 /**
  * Supabase event log store.
  *
- * append()        — writes to the events_log table AND the in-memory EventLog
+ * append()        ג€” writes to the events_log table AND the in-memory EventLog
  *                   (so SSE subscribers and ring-buffer queries still work).
- * recent()        — reads from the in-memory ring buffer, filtered by userId.
- * query()         — reads from the events_log table with userId filtering.
- * subscribe/Type  — delegate to the existing EventLog (in-memory pub/sub).
+ * recent()        ג€” reads from the in-memory ring buffer, filtered by userId.
+ * query()         ג€” reads from the events_log table with userId filtering.
+ * subscribe/Type  ג€” delegate to the existing EventLog (in-memory pub/sub).
  */
 export class SupabaseEventLogStore implements IEventLogStore {
   constructor(
@@ -47,7 +47,7 @@ export class SupabaseEventLogStore implements IEventLogStore {
   }
 
   recent(opts: { afterSeq?: number; limit?: number; type?: string; userId?: string }): EventLogEntry[] {
-    // Ring buffer doesn't store userId — return all and filter by userId if provided.
+    // Ring buffer doesn't store userId ג€” return all and filter by userId if provided.
     const entries = this.log.recent({
       afterSeq: opts.afterSeq,
       limit: opts.limit,
@@ -114,3 +114,4 @@ export class SupabaseEventLogStore implements IEventLogStore {
     return this.log.subscribeType(type, listener as (entry: EventLogEntry) => void)
   }
 }
+

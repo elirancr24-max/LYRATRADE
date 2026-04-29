@@ -1,4 +1,4 @@
-import { Hono, type Context } from 'hono'
+﻿import { Hono, type Context } from 'hono'
 import { cors } from 'hono/cors'
 import { serve } from '@hono/node-server'
 import { serveStatic } from '@hono/node-server/serve-static'
@@ -85,7 +85,7 @@ export class WebPlugin implements Plugin {
     // CORS: allow localhost for dev + the production app domain when configured.
     // In supabase mode auth provides the security boundary, so CORS can open
     // beyond localhost. In file mode we remain localhost-only.
-    const APP_ORIGIN = process.env.APP_ORIGIN // e.g. https://app.openalice.com
+    const APP_ORIGIN = process.env.APP_ORIGIN // e.g. https://app.lyratrade.com
     app.use('/api/*', cors({
       origin: (origin) => {
         if (!origin) return origin
@@ -101,16 +101,16 @@ export class WebPlugin implements Plugin {
 
     // Auth: public routes first (no token required), then require JWT for all
     // /api/* routes. /api/events/ingest keeps its own webhook bearer token auth.
-    // Stripe webhook must bypass JWT — register before requireAuth.
+    // Stripe webhook must bypass JWT ג€” register before requireAuth.
     app.route('/api/auth', createAuthRoutes())
     app.route('/api/billing/webhook', createBillingWebhookRoutes())
     app.use('/api/*', requireAuth)
 
     // ==================== Producers ====================
     // Chat message.received/sent events go through ConnectorCenter's shared
-    // `connectors` producer — see `ctx.connectorCenter.emitMessage*`.
+    // `connectors` producer ג€” see `ctx.connectorCenter.emitMessage*`.
     //
-    // webhook-ingest: POST /api/events/ingest — enumerates its concrete emits so
+    // webhook-ingest: POST /api/events/ingest ג€” enumerates its concrete emits so
     // each external type shows up on the Flow graph as a real injection edge.
     // Extend this tuple when adding new `external: true` event types.
     this.ingestProducer = ctx.listenerRegistry.declareProducer({
@@ -154,7 +154,7 @@ export class WebPlugin implements Plugin {
     mountOpenTypeBB(app, ctx.bbEngine, {
       basePath: '/api/market-data-v1',
       // Read config lazily so UI edits to marketData.providerKeys /
-      // marketData.providers take effect on the next request — no remount
+      // marketData.providers take effect on the next request ג€” no remount
       // needed. Requires the config-write route to refresh ctx.config.
       defaultCredentials: () => buildSDKCredentials(ctx.config.marketData.providerKeys),
       defaultProviders: () => ctx.config.marketData.providers,
@@ -172,7 +172,7 @@ export class WebPlugin implements Plugin {
     )
 
     // ==================== Start server ====================
-    // Bind to loopback only (127.0.0.1) — the API has no auth on most routes
+    // Bind to loopback only (127.0.0.1) ג€” the API has no auth on most routes
     // and exposes the AI brain + trading state. Override with WEB_BIND_HOST=0.0.0.0
     // if you intentionally want LAN access (and add auth first).
     const hostname = process.env.WEB_BIND_HOST || '127.0.0.1'
@@ -189,3 +189,4 @@ export class WebPlugin implements Plugin {
     this.server?.close()
   }
 }
+

@@ -1,11 +1,11 @@
-/**
+﻿/**
  * Contract resolution helpers for Alpaca.
  *
  * Pure functions parameterized by provider string.
  * Now returns IBKR Contract class instances with aliceId extension.
  */
 
-import { Contract, OrderState } from '@traderalice/ibkr'
+import { Contract, OrderState } from '@lyratrade/ibkr'
 import '../../contract-ext.js'
 
 /** Build a fully qualified IBKR Contract for an Alpaca ticker. */
@@ -70,3 +70,4 @@ export function makeOrderState(alpacaStatus: string, rejectReason?: string): Ord
   if (rejectReason) s.rejectReason = rejectReason
   return s
 }
+

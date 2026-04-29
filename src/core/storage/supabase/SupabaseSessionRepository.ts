@@ -1,4 +1,4 @@
-import { randomUUID } from 'node:crypto'
+﻿import { randomUUID } from 'node:crypto'
 import { createClient } from '@supabase/supabase-js'
 import type { ISessionRepository } from '../interfaces.js'
 import type { ISessionStore, SessionEntry, ContentBlock } from '../../session.js'
@@ -73,7 +73,7 @@ class SupabaseSessionStore implements ISessionStore {
   }
 
   async restore(): Promise<void> {
-    // No-op for Supabase — data is always live in the DB.
+    // No-op for Supabase ג€” data is always live in the DB.
   }
 
   async exists(): Promise<boolean> {
@@ -133,3 +133,4 @@ export class SupabaseSessionRepository implements ISessionRepository {
     return (rows ?? []).map((r) => r.id)
   }
 }
+

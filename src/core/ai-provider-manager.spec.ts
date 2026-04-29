@@ -1,4 +1,4 @@
-import { describe, it, expect, vi } from 'vitest'
+﻿import { describe, it, expect, vi } from 'vitest'
 import { StreamableResult, type ProviderEvent, type ProviderResult, GenerateRouter, type AIProvider } from './ai-provider-manager.js'
 import { createChannel } from './async-channel.js'
 
@@ -65,7 +65,7 @@ describe('StreamableResult', () => {
     // Wait for drain to complete
     await sr
 
-    // Now iterate — should still get all events from buffer
+    // Now iterate ג€” should still get all events from buffer
     const collected = await collect(sr)
     expect(collected).toHaveLength(2)
     expect(collected[0]).toEqual({ type: 'text', text: 'hello' })
@@ -92,7 +92,7 @@ describe('StreamableResult', () => {
     // The promise rejects with the source error
     await expect(sr.then(r => r)).rejects.toThrow('iter error')
 
-    // But the iterator ends gracefully — _done is set in finally before _error is checked
+    // But the iterator ends gracefully ג€” _done is set in finally before _error is checked
     const iter = sr[Symbol.asyncIterator]()
     const first = await iter.next()
     expect(first.value).toEqual({ type: 'text', text: 'ok' })
@@ -193,3 +193,4 @@ describe('GenerateRouter', () => {
     expect(vercel.ask).toHaveBeenCalledWith('test prompt', expect.objectContaining({ backend: 'vercel-ai-sdk' }))
   })
 })
+

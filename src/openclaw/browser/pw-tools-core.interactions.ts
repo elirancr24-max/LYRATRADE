@@ -1,4 +1,4 @@
-import type { BrowserFormField } from "./client-actions-core.js";
+﻿import type { BrowserFormField } from "./client-actions-core.js";
 import {
   ensurePageState,
   forceDisconnectPlaywrightForTarget,
@@ -644,3 +644,4 @@ export async function setInputFilesViaPlaywright(opts: {
     // Best-effort for sites that don't react to setInputFiles alone.
   }
 }
+

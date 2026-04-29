@@ -1,4 +1,4 @@
-import type { OpenClawConfig } from "../../config/config.js";
+﻿import type { OpenClawConfig } from "../../config/config.js";
 import type {
   SandboxToolPolicy,
   SandboxToolPolicyResolved,
@@ -107,3 +107,4 @@ export function resolveSandboxToolPolicyForAgent(
     },
   };
 }
+

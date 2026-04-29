@@ -1,4 +1,4 @@
-/**
+﻿/**
  * Stub: plugins/registry.ts
  *
  * The original is 520 lines and pulls in hooks, commands, http-path, and the
@@ -41,3 +41,4 @@ export function createEmptyPluginRegistry(): PluginRegistry {
     diagnostics: [],
   };
 }
+

@@ -1,4 +1,4 @@
-import { Bot, InlineKeyboard, InputFile } from 'grammy'
+﻿import { Bot, InlineKeyboard, InputFile } from 'grammy'
 import { autoRetry } from '@grammyjs/auto-retry'
 import { readFile } from 'node:fs/promises'
 import type { Message } from 'grammy/types'
@@ -16,7 +16,7 @@ import { TelegramConnector, splitMessage, MAX_MESSAGE_LENGTH } from './telegram-
 import type { AccountManager } from '../../domain/trading/index.js'
 import type { Operation } from '../../domain/trading/git/types.js'
 import { getOperationSymbol } from '../../domain/trading/git/types.js'
-import { UNSET_DECIMAL } from '@traderalice/ibkr'
+import { UNSET_DECIMAL } from '@lyratrade/ibkr'
 
 /** Build a display label for a profile. */
 function profileLabel(name: string, profile: { model: string }): string {
@@ -68,14 +68,14 @@ export class TelegramPlugin implements Plugin {
       console.error('telegram bot error:', err)
     })
 
-    // ── Middleware: auth guard (hot-reloads chatIds from connectors.json) ──
+    // ג”€ג”€ Middleware: auth guard (hot-reloads chatIds from connectors.json) ג”€ג”€
     bot.use(async (ctx, next) => {
       const chatId = ctx.chat?.id
       if (!chatId) return
       const { telegram } = await readConnectorsConfig()
       if (telegram.chatIds.includes(chatId)) return next()
 
-      // Unauthorized — log chat ID for operator, throttle reply (60s)
+      // Unauthorized ג€” log chat ID for operator, throttle reply (60s)
       const now = Date.now()
       const last = this.authReplyThrottle.get(chatId) ?? 0
       if (now - last > 60_000) {
@@ -86,7 +86,7 @@ export class TelegramPlugin implements Plugin {
       }
     })
 
-    // ── Commands ──
+    // ג”€ג”€ Commands ג”€ג”€
     bot.command('status', async (ctx) => {
       const aiConfig = await readAIProviderConfig()
       const profile = aiConfig.profiles[aiConfig.activeProfile]
@@ -112,7 +112,7 @@ export class TelegramPlugin implements Plugin {
       await this.handleTradingCommand(ctx.chat.id, engineCtx.accountManager)
     })
 
-    // ── Callback queries (inline keyboard presses) ──
+    // ג”€ג”€ Callback queries (inline keyboard presses) ג”€ג”€
     bot.on('callback_query:data', async (ctx) => {
       const data = ctx.callbackQuery.data
       try {
@@ -193,12 +193,12 @@ export class TelegramPlugin implements Plugin {
       }
     })
 
-    // ── Set up media group merger ──
+    // ג”€ג”€ Set up media group merger ג”€ג”€
     this.merger = new MediaGroupMerger({
       onMerged: (message) => this.handleMessage(engineCtx, message),
     })
 
-    // ── Messages (text, media, edited, channel posts) ──
+    // ג”€ג”€ Messages (text, media, edited, channel posts) ג”€ג”€
     const messageHandler = (msg: Message) => {
       const parsed = buildParsedMessage(msg)
       console.log(`telegram: [${parsed.chatId}] ${parsed.from.firstName}: ${parsed.text?.slice(0, 80) || '(media)'}`)
@@ -209,7 +209,7 @@ export class TelegramPlugin implements Plugin {
     bot.on('edited_message', (ctx) => messageHandler(ctx.editedMessage))
     bot.on('channel_post', (ctx) => messageHandler(ctx.channelPost))
 
-    // ── Register commands with Telegram ──
+    // ג”€ג”€ Register commands with Telegram ג”€ג”€
     await bot.api.setMyCommands([
       { command: 'status', description: 'Show engine status' },
       { command: 'settings', description: 'Choose default AI provider' },
@@ -218,18 +218,18 @@ export class TelegramPlugin implements Plugin {
       { command: 'trading', description: 'Trading status and pending commits' },
     ])
 
-    // ── Initialize and get bot info ──
+    // ג”€ג”€ Initialize and get bot info ג”€ג”€
     await bot.init()
     const initConfig = await readAIProviderConfig()
     console.log(`telegram plugin: connected as @${bot.botInfo.username} (profile: ${initConfig.activeProfile})`)
 
-    // ── Register connector for outbound delivery (heartbeat / cron responses) ──
+    // ג”€ג”€ Register connector for outbound delivery (heartbeat / cron responses) ג”€ג”€
     if (this.config.allowedChatIds.length > 0) {
       const deliveryChatId = this.config.allowedChatIds[0]
       this.unregisterConnector = this.connectorCenter!.register(new TelegramConnector(bot, deliveryChatId))
     }
 
-    // ── Start polling ──
+    // ג”€ג”€ Start polling ג”€ג”€
     this.bot = bot
     bot.start({
       allowed_updates: ['message', 'edited_message', 'channel_post', 'callback_query'],
@@ -287,7 +287,7 @@ export class TelegramPlugin implements Plugin {
       const stopTyping = this.startTypingIndicator(message.chatId)
 
       try {
-        // Route through AgentCenter → GenerateRouter → active provider
+        // Route through AgentCenter ג†’ GenerateRouter ג†’ active provider
         const session = await this.getSession(message.from.id)
         const result = await engineCtx.agentCenter.askWithSession(prompt, session, {
           historyPreamble: `You are operating via Telegram (session: telegram/${message.from.id}). The following is the recent conversation.`,
@@ -421,7 +421,7 @@ export class TelegramPlugin implements Plugin {
       }
     }
 
-    // Send text — edit placeholder for first chunk, send the rest as new messages
+    // Send text ג€” edit placeholder for first chunk, send the rest as new messages
     if (text) {
       const chunks = splitMessage(text, MAX_MESSAGE_LENGTH)
       let startIdx = 0
@@ -435,17 +435,17 @@ export class TelegramPlugin implements Plugin {
         await this.bot!.api.sendMessage(chatId, chunks[i])
       }
 
-      // Placeholder was edited — done
+      // Placeholder was edited ג€” done
       if (startIdx > 0) return
     }
 
-    // No text or edit failed — clean up the placeholder
+    // No text or edit failed ג€” clean up the placeholder
     if (placeholderMsgId) {
       await this.bot!.api.deleteMessage(chatId, placeholderMsgId).catch(() => {})
     }
   }
 
-  // ── Trading command ──
+  // ג”€ג”€ Trading command ג”€ג”€
 
   private async handleTradingCommand(chatId: number, accountManager: AccountManager) {
     const accounts = accountManager.resolve()
@@ -454,14 +454,14 @@ export class TelegramPlugin implements Plugin {
       return
     }
 
-    // Single account — skip overview, show panel directly
+    // Single account ג€” skip overview, show panel directly
     if (accounts.length === 1) {
       const { text, keyboard } = await this.buildAccountPanel(accountManager, accounts[0].id)
       await this.bot!.api.sendMessage(chatId, text, { reply_markup: keyboard })
       return
     }
 
-    // Multiple accounts — show overview with account selector
+    // Multiple accounts ג€” show overview with account selector
     const { text, keyboard } = await this.buildTradingOverview(accountManager)
     await this.bot!.api.sendMessage(chatId, text, { reply_markup: keyboard })
   }
@@ -472,9 +472,9 @@ export class TelegramPlugin implements Plugin {
     const keyboard = new InlineKeyboard()
 
     for (const uta of accounts) {
-      const healthIcon = uta.health === 'healthy' ? '🟢' : uta.health === 'degraded' ? '🟡' : '🔴'
+      const healthIcon = uta.health === 'healthy' ? 'נ¢' : uta.health === 'degraded' ? 'נ¡' : 'נ”´'
       const gitStatus = uta.status()
-      const pendingTag = gitStatus.pendingMessage ? '  ⏳ pending' : ''
+      const pendingTag = gitStatus.pendingMessage ? '  ג³ pending' : ''
       let equityStr = ''
       try {
         const acc = await uta.getAccount()
@@ -491,9 +491,9 @@ export class TelegramPlugin implements Plugin {
     const uta = accountManager.get(accountId)
     if (!uta) return { text: 'Account not found.', keyboard: new InlineKeyboard() }
 
-    const healthIcon = uta.health === 'healthy' ? '🟢' : uta.health === 'degraded' ? '🟡' : '🔴'
+    const healthIcon = uta.health === 'healthy' ? 'נ¢' : uta.health === 'degraded' ? 'נ¡' : 'נ”´'
     const gitStatus = uta.status()
-    const lines: string[] = [`Trading · ${uta.label} ${healthIcon}`]
+    const lines: string[] = [`Trading ֲ· ${uta.label} ${healthIcon}`]
 
     // Account info
     try {
@@ -538,7 +538,7 @@ export class TelegramPlugin implements Plugin {
 
     // Back button only if multiple accounts
     if (accountManager.size > 1) {
-      keyboard.text('← Back', 'trading:back:')
+      keyboard.text('ג† Back', 'trading:back:')
     }
 
     return { text: lines.join('\n'), keyboard }
@@ -576,3 +576,4 @@ export class TelegramPlugin implements Plugin {
     }
   }
 }
+

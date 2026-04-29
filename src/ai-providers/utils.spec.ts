@@ -1,4 +1,4 @@
-import { describe, it, expect } from 'vitest'
+﻿import { describe, it, expect } from 'vitest'
 import {
   stripImageData,
   resolveToolPermissions,
@@ -36,7 +36,7 @@ describe('stripImageData', () => {
     const result = JSON.parse(stripImageData(input))
     expect(result).toHaveLength(3)
     expect(result[0]).toEqual({ type: 'text', text: 'before' })
-    expect(result[1]).toEqual({ type: 'text', text: '[Image saved to disk — use Read tool to view the file]' })
+    expect(result[1]).toEqual({ type: 'text', text: '[Image saved to disk ג€” use Read tool to view the file]' })
     expect(result[2]).toEqual({ type: 'text', text: 'after' })
   })
 
@@ -147,3 +147,4 @@ describe('constants', () => {
     expect(DEFAULT_MAX_HISTORY).toBeGreaterThan(0)
   })
 })
+

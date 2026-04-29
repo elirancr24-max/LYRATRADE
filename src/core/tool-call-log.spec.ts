@@ -1,4 +1,4 @@
-import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest'
+﻿import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest'
 import { createToolCallLog, type ToolCallLog, type ToolCallRecord } from './tool-call-log.js'
 import { resolve } from 'node:path'
 import { tmpdir } from 'node:os'
@@ -288,7 +288,7 @@ describe('recovery', () => {
     await log1.complete('t2', 'ok')
     await log1.close()
 
-    // Re-open — should recover
+    // Re-open ג€” should recover
     const log2 = await createToolCallLog({ logPath })
     expect(log2.lastSeq()).toBe(2)
     expect(log2.recent()).toHaveLength(2)
@@ -380,3 +380,4 @@ describe('_resetForTest', () => {
     expect(result.total).toBe(0)
   })
 })
+

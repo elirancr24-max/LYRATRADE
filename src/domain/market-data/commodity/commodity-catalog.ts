@@ -1,16 +1,16 @@
-/**
- * Commodity Catalog — canonical naming + enumeration
+﻿/**
+ * Commodity Catalog ג€” canonical naming + enumeration
  *
  * Commodity is a closed set (~30 root symbols, stable for decades).
  * Unlike equities (open set, daily IPO/delist), commodities only need
  * enumeration, not server-side search.
  *
  * Each entry uses a canonical id (e.g. "gold", "crude_oil") that is
- * provider-agnostic. Provider-specific ticker translation (gold → GC=F
- * for yfinance, gold → GCUSD for FMP) lives in each provider's fetcher.
+ * provider-agnostic. Provider-specific ticker translation (gold ג†’ GC=F
+ * for yfinance, gold ג†’ GCUSD for FMP) lives in each provider's fetcher.
  *
  * Aliases include provider tickers so that searching "GC=F" or "GCUSD"
- * still resolves to the canonical "gold" entry — easing migration from
+ * still resolves to the canonical "gold" entry ג€” easing migration from
  * provider-specific naming to canonical naming.
  */
 
@@ -32,7 +32,7 @@ export class CommodityCatalog {
 
   /**
    * Regex/substring search across id, name, and aliases.
-   * Same logic as SymbolIndex.search() — regex with fallback to substring.
+   * Same logic as SymbolIndex.search() ג€” regex with fallback to substring.
    */
   search(pattern: string, limit = 20): CommodityCatalogEntry[] {
     let test: (s: string) => boolean
@@ -73,38 +73,39 @@ export class CommodityCatalog {
 
 const CATALOG: CommodityCatalogEntry[] = [
   // Precious metals
-  { id: 'gold',        name: 'Gold',              category: 'metals', aliases: ['黄金', 'xau', 'GC=F', 'GCUSD'] },
-  { id: 'silver',      name: 'Silver',            category: 'metals', aliases: ['白银', 'xag', 'SI=F', 'SIUSD'] },
-  { id: 'platinum',    name: 'Platinum',          category: 'metals', aliases: ['铂金', 'PL=F', 'PLUSD'] },
-  { id: 'palladium',   name: 'Palladium',         category: 'metals', aliases: ['钯金', 'PA=F', 'PAUSD'] },
+  { id: 'gold',        name: 'Gold',              category: 'metals', aliases: ['י»„י‡‘', 'xau', 'GC=F', 'GCUSD'] },
+  { id: 'silver',      name: 'Silver',            category: 'metals', aliases: ['ח™½י“¶', 'xag', 'SI=F', 'SIUSD'] },
+  { id: 'platinum',    name: 'Platinum',          category: 'metals', aliases: ['י“‚י‡‘', 'PL=F', 'PLUSD'] },
+  { id: 'palladium',   name: 'Palladium',         category: 'metals', aliases: ['י’¯י‡‘', 'PA=F', 'PAUSD'] },
 
   // Industrial metals
-  { id: 'copper',      name: 'Copper',            category: 'metals', aliases: ['铜', 'HG=F', 'HGUSD'] },
+  { id: 'copper',      name: 'Copper',            category: 'metals', aliases: ['י“', 'HG=F', 'HGUSD'] },
 
   // Energy
-  { id: 'crude_oil',   name: 'Crude Oil (WTI)',   category: 'energy', aliases: ['原油', 'wti', 'CL=F', 'CLUSD'] },
-  { id: 'brent',       name: 'Brent Crude',       category: 'energy', aliases: ['布伦特原油', 'BZ=F', 'BZUSD'] },
-  { id: 'natural_gas', name: 'Natural Gas',       category: 'energy', aliases: ['天然气', 'NG=F', 'NGUSD'] },
-  { id: 'heating_oil', name: 'Heating Oil',       category: 'energy', aliases: ['取暖油', 'HO=F', 'HOUSD'] },
-  { id: 'gasoline',    name: 'Gasoline (RBOB)',   category: 'energy', aliases: ['汽油', 'RB=F', 'RBUSD'] },
+  { id: 'crude_oil',   name: 'Crude Oil (WTI)',   category: 'energy', aliases: ['וז²¹', 'wti', 'CL=F', 'CLUSD'] },
+  { id: 'brent',       name: 'Brent Crude',       category: 'energy', aliases: ['ו¸ƒה¼¦ח‰¹וז²¹', 'BZ=F', 'BZUSD'] },
+  { id: 'natural_gas', name: 'Natural Gas',       category: 'energy', aliases: ['ו₪©ח„¶ז°”', 'NG=F', 'NGUSD'] },
+  { id: 'heating_oil', name: 'Heating Oil',       category: 'energy', aliases: ['ו–ז–ז²¹', 'HO=F', 'HOUSD'] },
+  { id: 'gasoline',    name: 'Gasoline (RBOB)',   category: 'energy', aliases: ['ז±½ז²¹', 'RB=F', 'RBUSD'] },
 
   // Agriculture (CBOT grains)
-  { id: 'corn',        name: 'Corn',              category: 'agriculture', aliases: ['玉米', 'ZC=F', 'ZCUSX'] },
-  { id: 'wheat',       name: 'Wheat',             category: 'agriculture', aliases: ['小麦', 'ZW=F', 'KEUSX'] },
-  { id: 'soybeans',    name: 'Soybeans',          category: 'agriculture', aliases: ['大豆', 'ZS=F', 'ZSUSX'] },
-  { id: 'oats',        name: 'Oats',              category: 'agriculture', aliases: ['燕麦', 'ZO=F'] },
-  { id: 'rice',        name: 'Rough Rice',        category: 'agriculture', aliases: ['稻米', 'ZR=F'] },
+  { id: 'corn',        name: 'Corn',              category: 'agriculture', aliases: ['ח‰ח±³', 'ZC=F', 'ZCUSX'] },
+  { id: 'wheat',       name: 'Wheat',             category: 'agriculture', aliases: ['ו°י÷¦', 'ZW=F', 'KEUSX'] },
+  { id: 'soybeans',    name: 'Soybeans',          category: 'agriculture', aliases: ['ו₪§ט±†', 'ZS=F', 'ZSUSX'] },
+  { id: 'oats',        name: 'Oats',              category: 'agriculture', aliases: ['ח‡•י÷¦', 'ZO=F'] },
+  { id: 'rice',        name: 'Rough Rice',        category: 'agriculture', aliases: ['ח¨»ח±³', 'ZR=F'] },
 
   // Softs (ICE)
-  { id: 'sugar',       name: 'Sugar #11',         category: 'softs', aliases: ['糖', 'SB=F', 'SBUSX'] },
-  { id: 'coffee',      name: 'Coffee',            category: 'softs', aliases: ['咖啡', 'KC=F', 'KCUSX'] },
-  { id: 'cocoa',       name: 'Cocoa',             category: 'softs', aliases: ['可可', 'CC=F', 'CCUSX'] },
-  { id: 'cotton',      name: 'Cotton',            category: 'softs', aliases: ['棉花', 'CT=F', 'CTUSX'] },
-  { id: 'lumber',      name: 'Lumber',            category: 'softs', aliases: ['木材', 'LBS=F'] },
-  { id: 'orange_juice', name: 'Orange Juice',     category: 'softs', aliases: ['橙汁', 'OJ=F'] },
+  { id: 'sugar',       name: 'Sugar #11',         category: 'softs', aliases: ['ח³–', 'SB=F', 'SBUSX'] },
+  { id: 'coffee',      name: 'Coffee',            category: 'softs', aliases: ['ו’–ו•¡', 'KC=F', 'KCUSX'] },
+  { id: 'cocoa',       name: 'Cocoa',             category: 'softs', aliases: ['ו¯ו¯', 'CC=F', 'CCUSX'] },
+  { id: 'cotton',      name: 'Cotton',            category: 'softs', aliases: ['ז£‰ט±', 'CT=F', 'CTUSX'] },
+  { id: 'lumber',      name: 'Lumber',            category: 'softs', aliases: ['ז¨ז', 'LBS=F'] },
+  { id: 'orange_juice', name: 'Orange Juice',     category: 'softs', aliases: ['ז©™ז±', 'OJ=F'] },
 
   // Livestock
-  { id: 'live_cattle', name: 'Live Cattle',       category: 'livestock', aliases: ['活牛', 'LE=F'] },
-  { id: 'lean_hogs',   name: 'Lean Hogs',         category: 'livestock', aliases: ['瘦肉猪', 'HE=F'] },
-  { id: 'feeder_cattle', name: 'Feeder Cattle',   category: 'livestock', aliases: ['架子牛', 'GF=F'] },
+  { id: 'live_cattle', name: 'Live Cattle',       category: 'livestock', aliases: ['ז´»ח‰›', 'LE=F'] },
+  { id: 'lean_hogs',   name: 'Lean Hogs',         category: 'livestock', aliases: ['ח˜¦ט‚‰ח×', 'HE=F'] },
+  { id: 'feeder_cattle', name: 'Feeder Cattle',   category: 'livestock', aliases: ['ז¶ו­ח‰›', 'GF=F'] },
 ]
+

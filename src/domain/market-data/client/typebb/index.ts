@@ -1,4 +1,4 @@
-/**
+﻿/**
  * OpenTypeBB SDK Integration
  *
  * Provides in-process data fetching via OpenTypeBB's executor,
@@ -16,3 +16,4 @@ export { SDKCommodityClient } from './commodity-client.js'
 export { SDKEtfClient } from './etf-client.js'
 export { SDKIndexClient } from './index-client.js'
 export { SDKDerivativesClient } from './derivatives-client.js'
+

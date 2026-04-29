@@ -1,4 +1,4 @@
-/**
+﻿/**
  * OpenBB Equity REST API Client
  *
  * Wraps the OpenBB sidecar API (default: http://localhost:6900).
@@ -11,7 +11,7 @@ import type {
   EquitySearchData, EquityHistoricalData, EquityInfoData, KeyMetricsData,
   IncomeStatementData, BalanceSheetData, CashFlowStatementData, FinancialRatiosData,
   PriceTargetConsensusData, CalendarEarningsData, InsiderTradingData, EquityDiscoveryData,
-} from '@traderalice/opentypebb'
+} from '@lyratrade/opentypebb'
 
 export class OpenBBEquityClient {
   private baseUrl: string
@@ -359,3 +359,4 @@ export class OpenBBEquityClient {
     return envelope.results ?? []
   }
 }
+

@@ -1,4 +1,4 @@
-import type { OpenClawConfig } from "../../config/config.js";
+﻿import type { OpenClawConfig } from "../../config/config.js";
 import type {
   SandboxBrowserConfig,
   SandboxConfig,
@@ -189,3 +189,4 @@ export function resolveSandboxConfigForAgent(
     }),
   };
 }
+

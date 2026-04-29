@@ -1,5 +1,5 @@
-import Decimal from 'decimal.js'
-import { UNSET_DECIMAL } from '@traderalice/ibkr'
+﻿import Decimal from 'decimal.js'
+import { UNSET_DECIMAL } from '@lyratrade/ibkr'
 import type { OperationGuard, GuardContext } from './types.js'
 
 const DEFAULT_MAX_PERCENT = 25
@@ -32,7 +32,7 @@ export class MaxPositionSizeGuard implements OperationGuard {
     } else if (qty && existing) {
       addedValue = qty.mul(existing.marketPrice)
     }
-    // If we can't estimate (new symbol + qty-based without existing position), allow — broker will validate
+    // If we can't estimate (new symbol + qty-based without existing position), allow ג€” broker will validate
 
     if (addedValue.isZero()) return null
 
@@ -47,3 +47,4 @@ export class MaxPositionSizeGuard implements OperationGuard {
     return null
   }
 }
+

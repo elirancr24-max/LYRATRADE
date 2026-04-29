@@ -1,7 +1,7 @@
-/**
+﻿/**
  * MCP Ask no-op connector.
  *
- * MCP is a pull-based protocol — external clients call tools to interact
+ * MCP is a pull-based protocol ג€” external clients call tools to interact
  * with Alice. There is no push channel, so send() always returns
  * delivered: false. Registered with ConnectorCenter so the system knows
  * this channel exists but cannot receive proactive notifications.
@@ -19,3 +19,4 @@ export class McpAskConnector implements Connector {
     return { delivered: false }
   }
 }
+

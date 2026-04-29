@@ -1,4 +1,4 @@
-import { readFile, writeFile, mkdir } from 'node:fs/promises'
+﻿import { readFile, writeFile, mkdir } from 'node:fs/promises'
 import { resolve, dirname } from 'node:path'
 import type { BrainExportState } from '../../../domain/brain/types.js'
 import type { IBrainStore } from '../interfaces.js'
@@ -18,7 +18,7 @@ async function readWithDefault(primary: string, fallback: string): Promise<strin
 }
 
 /**
- * File-based brain store — wraps the existing data/brain/ file structure.
+ * File-based brain store ג€” wraps the existing data/brain/ file structure.
  * userId is ignored in file mode (single-user).
  */
 export class FileBrainStore implements IBrainStore {
@@ -55,3 +55,4 @@ export class FileBrainStore implements IBrainStore {
     await writeFile(HEARTBEAT_FILE, content)
   }
 }
+

@@ -1,4 +1,4 @@
-import { readFile, writeFile, mkdir } from 'fs/promises'
+﻿import { readFile, writeFile, mkdir } from 'fs/promises'
 import { resolve, dirname } from 'path'
 
 // Defensive: log + survive any unhandled async rejection. Without this, a
@@ -11,7 +11,7 @@ process.on('uncaughtException', (err) => {
   console.error('[uncaughtException]', err)
 })
 
-// Engine removed — AgentCenter is the top-level AI entry point
+// Engine removed ג€” AgentCenter is the top-level AI entry point
 import { loadConfig, readAccountsConfig } from './core/config.js'
 import type { Plugin, EngineContext, ReconnectResult } from './core/types.js'
 import { McpPlugin } from './server/mcp.js'
@@ -83,7 +83,7 @@ function formatRelativeAge(iso: string): string {
 
 /** Read a file, copying from default if it doesn't exist yet. */
 async function readWithDefault(target: string, defaultFile: string): Promise<string> {
-  try { return await readFile(target, 'utf-8') } catch { /* not found — copy default */ }
+  try { return await readFile(target, 'utf-8') } catch { /* not found ג€” copy default */ }
   try {
     const content = await readFile(defaultFile, 'utf-8')
     await mkdir(dirname(target), { recursive: true })
@@ -109,7 +109,7 @@ async function main() {
 
   const listenerRegistry = createListenerRegistry(eventLog)
 
-  // ==================== Tool Center (created early — AccountManager needs it) ====================
+  // ==================== Tool Center (created early ג€” AccountManager needs it) ====================
 
   const toolCenter = new ToolCenter()
 
@@ -231,7 +231,7 @@ async function main() {
 
   toolCenter.register(createThinkingTools(), 'thinking')
 
-  // One unified set of trading tools — routes via `source` parameter at runtime
+  // One unified set of trading tools ג€” routes via `source` parameter at runtime
   toolCenter.register(
     createTradingTools(accountManager, fxService),
     'trading',
@@ -356,10 +356,10 @@ async function main() {
 
   // ==================== Plugins ====================
 
-  // Core plugins — always-on, not toggleable at runtime
+  // Core plugins ג€” always-on, not toggleable at runtime
   const corePlugins: Plugin[] = []
 
-  // MCP Server is always active when a port is set — Claude Code provider depends on it for tools
+  // MCP Server is always active when a port is set ג€” Claude Code provider depends on it for tools
   if (config.connectors.mcp.port) {
     corePlugins.push(new McpPlugin(toolCenter, config.connectors.mcp.port))
   }
@@ -369,7 +369,7 @@ async function main() {
     corePlugins.push(new WebPlugin({ port: config.connectors.web.port }))
   }
 
-  // Optional plugins — toggleable at runtime via reconnectConnectors()
+  // Optional plugins ג€” toggleable at runtime via reconnectConnectors()
   const optionalPlugins = new Map<string, Plugin>()
 
   if (config.connectors.mcpAsk.enabled && config.connectors.mcpAsk.port) {
@@ -425,7 +425,7 @@ async function main() {
       }
 
       if (changes.length > 0) {
-        console.log(`reconnect: connectors — ${changes.join(', ')}`)
+        console.log(`reconnect: connectors ג€” ${changes.join(', ')}`)
       }
       return { success: true, message: changes.length > 0 ? changes.join(', ') : 'no changes' }
     } catch (err) {
@@ -504,3 +504,4 @@ main().catch((err) => {
   console.error('fatal:', err)
   process.exit(1)
 })
+

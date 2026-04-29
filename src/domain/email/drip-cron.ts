@@ -1,11 +1,11 @@
-/**
+﻿/**
  * Drip email cron job.
  *
  * Sends timed onboarding emails (day 1 / day 7 / day 13) to users who have
  * been registered for exactly that many days. Runs once per day via the
  * built-in cron system.
  *
- * In file mode (no Supabase) this is a no-op — email drip requires the
+ * In file mode (no Supabase) this is a no-op ג€” email drip requires the
  * billing table to know signup dates.
  *
  * Email addresses live in `auth.users` (Supabase Auth), not in the public
@@ -51,7 +51,7 @@ export async function runDripCron(): Promise<void> {
     const windowEnd = new Date(windowStart)
     windowEnd.setUTCDate(windowEnd.getUTCDate() + 1)
 
-    // Auth users — paginate (up to 1000 per page should cover most cases)
+    // Auth users ג€” paginate (up to 1000 per page should cover most cases)
     const { data: authData, error: authError } = await supabase.auth.admin.listUsers({
       perPage: 1000,
     })
@@ -92,3 +92,4 @@ export async function runDripCron(): Promise<void> {
     }
   }
 }
+

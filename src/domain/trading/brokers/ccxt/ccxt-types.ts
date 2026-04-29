@@ -1,11 +1,11 @@
-export interface CcxtBrokerConfig {
+﻿export interface CcxtBrokerConfig {
   id?: string
   label?: string
   exchange: string
   sandbox: boolean
   demoTrading?: boolean
   options?: Record<string, unknown>
-  // CCXT standard credential fields (all optional — each exchange requires a different subset)
+  // CCXT standard credential fields (all optional ג€” each exchange requires a different subset)
   apiKey?: string
   secret?: string
   uid?: string
@@ -42,7 +42,7 @@ export const INIT_RETRY_BASE_MS = 500
 
 // ==================== CCXT-specific types (not part of IBroker) ====================
 
-import type { Contract } from '@traderalice/ibkr'
+import type { Contract } from '@lyratrade/ibkr'
 import type { Position } from '../types.js'
 
 /** Position with crypto-specific fields (leverage, margin, liquidation). */
@@ -69,3 +69,4 @@ export interface OrderBook {
   asks: OrderBookLevel[]
   timestamp: Date
 }
+

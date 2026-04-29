@@ -1,4 +1,4 @@
-/**
+﻿/**
  * Stub: plugins/runtime.ts
  *
  * Original is 42 lines but imports from ./registry.ts which is the explosion
@@ -49,3 +49,4 @@ export function requireActivePluginRegistry(): PluginRegistry {
 export function getActivePluginRegistryKey(): string | null {
   return state.key;
 }
+

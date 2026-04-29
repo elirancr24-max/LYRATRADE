@@ -1,7 +1,7 @@
-/**
- * Tool bridge — converts ToolCenter's Vercel AI SDK tools to OpenAI Responses API format.
+﻿/**
+ * Tool bridge ג€” converts ToolCenter's Vercel AI SDK tools to OpenAI Responses API format.
  *
- * Much simpler than the Agent SDK bridge (no MCP server needed) — just JSON Schema objects.
+ * Much simpler than the Agent SDK bridge (no MCP server needed) ג€” just JSON Schema objects.
  */
 
 import { z } from 'zod'
@@ -49,3 +49,4 @@ export function convertTools(
       }
     })
 }
+

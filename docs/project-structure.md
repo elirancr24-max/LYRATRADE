@@ -1,11 +1,11 @@
 # Project Structure
 
-OpenAlice is a pnpm monorepo with Turborepo build orchestration.
+LyraTrade is a pnpm monorepo with Turborepo build orchestration.
 
 ```
 packages/
-├── ibkr/                      # @traderalice/ibkr — IBKR TWS API TypeScript port
-└── opentypebb/                # @traderalice/opentypebb — OpenBB platform TS port
+├── ibkr/                      # @lyratrade/ibkr — IBKR TWS API TypeScript port
+└── opentypebb/                # @lyratrade/opentypebb — OpenBB platform TS port
 ui/                            # React frontend (Vite, 13 pages)
 src/
 ├── main.ts                    # Composition root — wires everything together

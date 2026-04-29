@@ -1,4 +1,4 @@
-import { Hono } from 'hono'
+﻿import { Hono } from 'hono'
 import type { Context } from 'hono'
 import type { EngineContext } from '../../../core/types.js'
 import { BrokerError } from '../../../domain/trading/brokers/types.js'
@@ -13,9 +13,9 @@ function resolveAccount(ctx: EngineContext, c: Context): UnifiedTradingAccount |
 
 /**
  * Execute a data query against a UTA with health-aware error handling.
- * - Offline → 503 + nudge recovery
- * - Transient error → 503
- * - Permanent error → 500
+ * - Offline ג†’ 503 + nudge recovery
+ * - Transient error ג†’ 503
+ * - Permanent error ג†’ 500
  */
 async function queryAccount<T>(
   c: Context,
@@ -41,7 +41,7 @@ async function queryAccount<T>(
   }
 }
 
-/** Unified trading routes — works with all account types via AccountManager */
+/** Unified trading routes ג€” works with all account types via AccountManager */
 export function createTradingRoutes(ctx: EngineContext) {
   const app = new Hono()
 
@@ -130,7 +130,7 @@ export function createTradingRoutes(ctx: EngineContext) {
     const account = resolveAccount(ctx, c)
     if (!account) return c.json({ error: 'Account not found' }, 404)
     return queryAccount(c, account, async () => {
-      const { Contract } = await import('@traderalice/ibkr')
+      const { Contract } = await import('@lyratrade/ibkr')
       const contract = new Contract()
       contract.symbol = c.req.param('symbol')
       return account.getQuote(contract)
@@ -176,7 +176,7 @@ export function createTradingRoutes(ctx: EngineContext) {
     }
   })
 
-  // Push (manual approval — the AI tool is hollowed out, only humans can push)
+  // Push (manual approval ג€” the AI tool is hollowed out, only humans can push)
   app.post('/accounts/:id/wallet/push', async (c) => {
     const uta = ctx.accountManager.get(c.req.param('id'))
     if (!uta) return c.json({ error: 'Account not found' }, 404)
@@ -279,3 +279,4 @@ export function createTradingRoutes(ctx: EngineContext) {
 
   return app
 }
+

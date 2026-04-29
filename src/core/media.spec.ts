@@ -1,4 +1,4 @@
-import { describe, it, expect } from 'vitest'
+﻿import { describe, it, expect } from 'vitest'
 import { extractMediaFromToolOutput, extractMediaFromToolResultContent } from './media.js'
 
 // ==================== extractMediaFromToolOutput ====================
@@ -139,3 +139,4 @@ describe('extractMediaFromToolResultContent', () => {
     expect(extractMediaFromToolResultContent('42')).toEqual([])
   })
 })
+

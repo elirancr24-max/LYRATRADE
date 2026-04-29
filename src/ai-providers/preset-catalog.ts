@@ -1,5 +1,5 @@
-/**
- * AI Provider Preset Catalog — Zod-defined preset declarations.
+﻿/**
+ * AI Provider Preset Catalog ג€” Zod-defined preset declarations.
  *
  * This file is the single source of truth for all preset definitions.
  * To add a new provider or update model versions, edit only this file.
@@ -46,7 +46,7 @@ export const CLAUDE_OAUTH: PresetDef = {
   description: 'Use your Claude Pro/Max subscription',
   category: 'official',
   defaultName: 'Claude (Pro/Max)',
-  hint: 'Requires Claude Code CLI login — run `claude login` in your terminal first. Model is switchable here or from the profile list anytime; Opus is most capable but burns subscription quota faster, so consider Sonnet for routine work.',
+  hint: 'Requires Claude Code CLI login ג€” run `claude login` in your terminal first. Model is switchable here or from the profile list anytime; Opus is most capable but burns subscription quota faster, so consider Sonnet for routine work.',
   zodSchema: z.object({
     backend: z.literal('agent-sdk'),
     loginMethod: z.literal('claudeai'),
@@ -65,7 +65,7 @@ export const CLAUDE_API: PresetDef = {
   description: 'Pay per token via Anthropic API',
   category: 'official',
   defaultName: 'Claude (API Key)',
-  hint: 'Model is switchable here or from the profile list anytime. Opus is ~5× the cost of Sonnet; Haiku is cheapest for high-volume work.',
+  hint: 'Model is switchable here or from the profile list anytime. Opus is ~5ֳ— the cost of Sonnet; Haiku is cheapest for high-volume work.',
   zodSchema: z.object({
     backend: z.literal('agent-sdk'),
     loginMethod: z.literal('api-key'),
@@ -149,7 +149,7 @@ export const MINIMAX: PresetDef = {
   description: 'MiniMax models via Claude Agent SDK (Anthropic-compatible)',
   category: 'third-party',
   defaultName: 'MiniMax',
-  hint: 'China console: minimaxi.com — International console: minimax.io. API keys are region-locked.',
+  hint: 'China console: minimaxi.com ג€” International console: minimax.io. API keys are region-locked.',
   zodSchema: z.object({
     backend: z.literal('agent-sdk'),
     loginMethod: z.literal('api-key'),
@@ -175,7 +175,7 @@ export const GLM: PresetDef = {
   description: 'Zhipu GLM models via Claude Agent SDK (Anthropic-compatible)',
   category: 'third-party',
   defaultName: 'GLM',
-  hint: 'China console: bigmodel.cn — International console: z.ai. API keys are region-locked. Latest GLM 5.1 is China-only for now.',
+  hint: 'China console: bigmodel.cn ג€” International console: z.ai. API keys are region-locked. Latest GLM 5.1 is China-only for now.',
   zodSchema: z.object({
     backend: z.literal('agent-sdk'),
     loginMethod: z.literal('api-key'),
@@ -190,7 +190,7 @@ export const GLM: PresetDef = {
   models: [
     { id: 'glm-5.1', label: 'GLM 5.1 (China only)' },
     { id: 'glm-4.7', label: 'GLM 4.7' },
-    { id: 'glm-4.6', label: 'GLM 4.6 — 200K (China only)' },
+    { id: 'glm-4.6', label: 'GLM 4.6 ג€” 200K (China only)' },
     { id: 'glm-4.5-air', label: 'GLM 4.5 Air' },
   ],
   writeOnlyFields: ['apiKey'],
@@ -209,7 +209,7 @@ export const KIMI: PresetDef = {
   description: 'Moonshot Kimi models via Claude Agent SDK (Anthropic-compatible)',
   category: 'third-party',
   defaultName: 'Kimi',
-  hint: 'China console: platform.moonshot.cn — International console: platform.moonshot.ai. API keys are region-locked.',
+  hint: 'China console: platform.moonshot.cn ג€” International console: platform.moonshot.ai. API keys are region-locked.',
   zodSchema: z.object({
     backend: z.literal('agent-sdk'),
     loginMethod: z.literal('api-key'),
@@ -236,7 +236,7 @@ export const DEEPSEEK: PresetDef = {
   description: 'DeepSeek models via Claude Agent SDK (Anthropic-compatible)',
   category: 'third-party',
   defaultName: 'DeepSeek',
-  hint: 'Get your API key at platform.deepseek.com. Single platform — no regional split. Cached prompt input is heavily discounted ($0.03/M).',
+  hint: 'Get your API key at platform.deepseek.com. Single platform ג€” no regional split. Cached prompt input is heavily discounted ($0.03/M).',
   zodSchema: z.object({
     backend: z.literal('agent-sdk'),
     loginMethod: z.literal('api-key'),
@@ -259,7 +259,7 @@ export const DEEPSEEK: PresetDef = {
 export const CUSTOM: PresetDef = {
   id: 'custom',
   label: 'Custom',
-  description: 'Full control — any provider, model, and endpoint',
+  description: 'Full control ג€” any provider, model, and endpoint',
   category: 'custom',
   defaultName: '',
   zodSchema: z.object({
@@ -287,3 +287,4 @@ export const PRESET_CATALOG: PresetDef[] = [
   DEEPSEEK,
   CUSTOM,
 ]
+

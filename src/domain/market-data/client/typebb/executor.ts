@@ -1,4 +1,4 @@
-/**
+﻿/**
  * SDK Executor Singleton
  *
  * Creates and caches a QueryExecutor instance from OpenTypeBB.
@@ -6,7 +6,7 @@
  * without HTTP overhead.
  */
 
-import { createExecutor, type QueryExecutor } from '@traderalice/opentypebb'
+import { createExecutor, type QueryExecutor } from '@lyratrade/opentypebb'
 
 let _executor: QueryExecutor | null = null
 
@@ -14,3 +14,4 @@ export function getSDKExecutor(): QueryExecutor {
   if (!_executor) _executor = createExecutor()
   return _executor
 }
+

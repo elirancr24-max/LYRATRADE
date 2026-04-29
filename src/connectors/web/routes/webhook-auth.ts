@@ -1,15 +1,15 @@
-/**
+﻿/**
  * Webhook ingest auth helpers.
  *
  * Tokens live in `data/config/webhook.json`. Each request to
  * `POST /api/events/ingest` must present a valid token via either
  *   - `Authorization: Bearer <token>`, or
- *   - `X-OpenAlice-Token: <token>` (for webhook sources that don't
- *     support the Authorization header — some legacy platforms).
+ *   - `X-LyraTrade-Token: <token>` (for webhook sources that don't
+ *     support the Authorization header ג€” some legacy platforms).
  *
  * Comparison is constant-time to avoid timing attacks on token guessing.
  * If no tokens are configured, the endpoint returns 503 rather than
- * silently accepting — default-deny.
+ * silently accepting ג€” default-deny.
  */
 
 import { timingSafeEqual } from 'node:crypto'
@@ -22,15 +22,15 @@ export type AuthResult =
   | { kind: 'invalid' }
 
 /** Read an auth token from request headers. Prefers Authorization: Bearer,
- *  falls back to X-OpenAlice-Token. Returns null if neither header is set. */
+ *  falls back to X-LyraTrade-Token. Returns null if neither header is set. */
 export function extractPresentedToken(headers: {
   authorization?: string | null
-  'x-openalice-token'?: string | null
+  'x-lyratrade-token'?: string | null
 }): string | null {
   const auth = headers.authorization ?? ''
   const m = /^Bearer\s+(\S+)\s*$/i.exec(auth)
   if (m) return m[1]
-  const alt = headers['x-openalice-token']
+  const alt = headers['x-lyratrade-token']
   if (alt && alt.length > 0) return alt
   return null
 }
@@ -52,8 +52,9 @@ export function checkAuth(cfg: WebhookConfig, presented: string | null): AuthRes
 
 function matchesConstantTime(presentedBuf: Buffer, candidate: WebhookToken): boolean {
   const candidateBuf = Buffer.from(candidate.token)
-  // timingSafeEqual requires equal lengths — a length mismatch leaks only
+  // timingSafeEqual requires equal lengths ג€” a length mismatch leaks only
   // the candidate length, which is not sensitive (fixed entropy budget).
   if (presentedBuf.length !== candidateBuf.length) return false
   return timingSafeEqual(presentedBuf, candidateBuf)
 }
+

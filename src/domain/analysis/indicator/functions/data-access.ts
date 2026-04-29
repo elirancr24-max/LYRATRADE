@@ -1,11 +1,11 @@
-/**
- * Data access functions — CLOSE, HIGH, LOW, OPEN, VOLUME
+﻿/**
+ * Data access functions ג€” CLOSE, HIGH, LOW, OPEN, VOLUME
  *
- * 公式语法：CLOSE('AAPL', '1d')
- * - 第一参数 symbol
- * - 第二参数 interval（K 线周期，如 '1d', '1w', '1h'）
+ * ו…¬ו¼ט¯­ז³•ן¼CLOSE('AAPL', '1d')
+ * - ח¬¬ה¸€ו‚ז•° symbol
+ * - ח¬¬ה÷ו‚ז•° intervalן¼ˆK ח÷¿ו‘¨זן¼ו¦‚ '1d', '1w', '1h'ן¼‰
  *
- * 数据拉取量由 adapter 层按 interval 决定，公式层不关心。
+ * ז•°ז®ז‹‰ו–י‡ח”± adapter ו±‚ז‰ interval ו†³ו®ן¼ו…¬ו¼ו±‚ה¸ו…³ו¿ƒד€‚
  */
 
 import type { IndicatorContext, TrackedValues } from '../types'
@@ -54,3 +54,4 @@ export async function VOLUME(
   const { data, meta } = await context.getHistoricalData(symbol, interval)
   return { values: data.map((d) => d.volume ?? 0), source: meta }
 }
+

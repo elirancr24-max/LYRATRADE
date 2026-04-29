@@ -1,10 +1,10 @@
-/**
- * IbkrBroker e2e — real calls against TWS/IB Gateway paper trading.
+﻿/**
+ * IbkrBroker e2e ג€” real calls against TWS/IB Gateway paper trading.
  *
  * Three groups:
  * - Connectivity: any time (account, positions, search, clock)
- * - Order lifecycle: any time (limit order place → query → cancel)
- * - Fill + position: market hours only (market order → fill → close)
+ * - Order lifecycle: any time (limit order place ג†’ query ג†’ cancel)
+ * - Fill + position: market hours only (market order ג†’ fill ג†’ close)
  *
  * Requires TWS or IB Gateway running with paper trading enabled.
  *
@@ -13,7 +13,7 @@
 
 import { describe, it, expect, beforeAll, beforeEach } from 'vitest'
 import Decimal from 'decimal.js'
-import { Contract, Order } from '@traderalice/ibkr'
+import { Contract, Order } from '@lyratrade/ibkr'
 import { getTestAccounts, filterByProvider } from './setup.js'
 import type { IBroker } from '../../brokers/types.js'
 import '../../contract-ext.js'
@@ -33,7 +33,7 @@ beforeAll(async () => {
 
 // ==================== Connectivity (any time) ====================
 
-describe('IbkrBroker — connectivity', () => {
+describe('IbkrBroker ג€” connectivity', () => {
   beforeEach(({ skip }) => { if (!broker) skip('no IBKR paper account') })
 
   it('fetches account info with positive equity', async () => {
@@ -85,7 +85,7 @@ describe('IbkrBroker — connectivity', () => {
 
 // ==================== Currency tracking (any time) ====================
 
-describe('IbkrBroker — currency tracking', () => {
+describe('IbkrBroker ג€” currency tracking', () => {
   beforeEach(({ skip }) => { if (!broker) skip('no IBKR paper account') })
 
   it('getAccount returns baseCurrency field', async () => {
@@ -99,7 +99,7 @@ describe('IbkrBroker — currency tracking', () => {
   it('positions carry currency field matching contract.currency', async () => {
     const positions = await broker!.getPositions()
     if (positions.length === 0) {
-      console.log('  no positions — skipping currency check')
+      console.log('  no positions ג€” skipping currency check')
       return
     }
     for (const p of positions) {
@@ -115,19 +115,19 @@ describe('IbkrBroker — currency tracking', () => {
   })
 })
 
-// ==================== Order lifecycle (any time — limit orders accepted outside market hours) ====================
+// ==================== Order lifecycle (any time ג€” limit orders accepted outside market hours) ====================
 
-describe('IbkrBroker — order lifecycle', () => {
+describe('IbkrBroker ג€” order lifecycle', () => {
   beforeEach(({ skip }) => { if (!broker) skip('no IBKR paper account') })
 
-  it('places limit buy → queries → cancels', async () => {
+  it('places limit buy ג†’ queries ג†’ cancels', async () => {
     // Discover contract via searchContracts to get conId
     const results = await broker!.searchContracts('AAPL')
     expect(results.length).toBeGreaterThan(0)
     const contract = results[0].contract
     console.log(`  resolved: symbol=${contract.symbol}, conId=${contract.conId}, secType=${contract.secType}`)
 
-    // Place a limit buy at $1 — will never fill, safe to leave open briefly
+    // Place a limit buy at $1 ג€” will never fill, safe to leave open briefly
     const order = new Order()
     order.action = 'BUY'
     order.orderType = 'LMT'
@@ -160,7 +160,7 @@ describe('IbkrBroker — order lifecycle', () => {
 
 // ==================== Fill + position (market hours only) ====================
 
-describe('IbkrBroker — fill + position (market hours)', () => {
+describe('IbkrBroker ג€” fill + position (market hours)', () => {
   beforeEach(({ skip }) => {
     if (!broker) skip('no IBKR paper account')
     if (!marketOpen) skip('market closed')
@@ -189,7 +189,7 @@ describe('IbkrBroker — fill + position (market hours)', () => {
     }
   })
 
-  it('places market buy 1 AAPL → success with numeric orderId', async () => {
+  it('places market buy 1 AAPL ג†’ success with numeric orderId', async () => {
     const contract = new Contract()
     contract.symbol = 'AAPL'
     contract.secType = 'STK'
@@ -248,3 +248,4 @@ describe('IbkrBroker — fill + position (market hours)', () => {
     expect(result.success).toBe(true)
   }, 20_000)
 })
+

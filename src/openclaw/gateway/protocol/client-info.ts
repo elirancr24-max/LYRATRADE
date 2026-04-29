@@ -1,4 +1,4 @@
-export const GATEWAY_CLIENT_IDS = {
+﻿export const GATEWAY_CLIENT_IDS = {
   WEBCHAT_UI: "webchat-ui",
   CONTROL_UI: "openclaw-control-ui",
   WEBCHAT: "webchat",
@@ -84,3 +84,4 @@ export function hasGatewayClientCap(
   }
   return caps.includes(cap);
 }
+

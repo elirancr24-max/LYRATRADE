@@ -1,4 +1,4 @@
-let pwAiLoaded = false;
+﻿let pwAiLoaded = false;
 
 export function markPwAiLoaded(): void {
   pwAiLoaded = true;
@@ -7,3 +7,4 @@ export function markPwAiLoaded(): void {
 export function isPwAiLoaded(): boolean {
   return pwAiLoaded;
 }
+

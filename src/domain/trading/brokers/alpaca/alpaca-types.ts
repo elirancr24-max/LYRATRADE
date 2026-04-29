@@ -1,4 +1,4 @@
-export interface AlpacaBrokerConfig {
+﻿export interface AlpacaBrokerConfig {
   id?: string
   label?: string
   apiKey: string
@@ -75,3 +75,4 @@ export interface AlpacaClockRaw {
   next_close: string
   timestamp: string
 }
+

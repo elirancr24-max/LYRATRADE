@@ -1,4 +1,4 @@
-export interface EiaReportQuery {
+﻿export interface EiaReportQuery {
   start_date?: string
   end_date?: string
   provider?: string
@@ -15,3 +15,4 @@ export interface EiaReportData {
   unit: string | null
   [key: string]: unknown
 }
+

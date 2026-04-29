@@ -1,4 +1,4 @@
-import fs from "node:fs";
+﻿import fs from "node:fs";
 import path from "node:path";
 import {
   DEFAULT_OPENCLAW_BROWSER_COLOR,
@@ -196,3 +196,4 @@ export function ensureProfileCleanExit(userDataDir: string) {
   setDeep(prefs, ["exited_cleanly"], true);
   safeWriteJson(preferencesPath, prefs);
 }
+

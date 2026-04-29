@@ -1,8 +1,8 @@
-/**
+﻿/**
  * Browser extension adapter
  *
  * Bridges the OpenClaw browser tool (pi-agent-core format) into the Vercel AI
- * SDK tool format used by Little-Pony. This is the only new code — everything
+ * SDK tool format used by Little-Pony. This is the only new code ג€” everything
  * underneath is the original OpenClaw browser subsystem, copied verbatim.
  *
  * The OpenClaw browser tool returns:
@@ -16,9 +16,9 @@ import { tool, type Tool } from "ai";
 import { z } from "zod";
 import { createBrowserTool } from "@/openclaw/agents/tools/browser-tool.js";
 
-// ── Zod schema mirroring BrowserToolSchema (TypeBox) ──────────────────
+// ג”€ג”€ Zod schema mirroring BrowserToolSchema (TypeBox) ג”€ג”€ג”€ג”€ג”€ג”€ג”€ג”€ג”€ג”€ג”€ג”€ג”€ג”€ג”€ג”€ג”€ג”€
 // Kept in sync with openclaw/agents/tools/browser-tool.schema.ts.
-// Flat object (no unions/anyOf) — same design choice as upstream,
+// Flat object (no unions/anyOf) ג€” same design choice as upstream,
 // because Claude API on Vertex AI rejects nested anyOf.
 
 const browserActKinds = [
@@ -101,7 +101,7 @@ const BrowserToolParameters = z.object({
   request:        BrowserActSchema.optional(),
 });
 
-// ── Public API ────────────────────────────────────────────────────────
+// ג”€ג”€ Public API ג”€ג”€ג”€ג”€ג”€ג”€ג”€ג”€ג”€ג”€ג”€ג”€ג”€ג”€ג”€ג”€ג”€ג”€ג”€ג”€ג”€ג”€ג”€ג”€ג”€ג”€ג”€ג”€ג”€ג”€ג”€ג”€ג”€ג”€ג”€ג”€ג”€ג”€ג”€ג”€ג”€ג”€ג”€ג”€ג”€ג”€ג”€ג”€ג”€ג”€ג”€ג”€ג”€ג”€ג”€ג”€
 
 export type BrowserToolOptions = {
   /** URL for the sandbox browser bridge (Docker mode). */
@@ -128,8 +128,8 @@ export function createBrowserTools(options?: BrowserToolOptions): Record<string,
 
   const descriptionPrefix =
     "IMPORTANT: Before first use, ask the user whether they have the OpenClaw Browser Relay Chrome extension installed. " +
-    'If YES → use profile="chrome" (operates on existing Chrome tabs; user must click the relay toolbar icon to attach a tab). ' +
-    'If NO → call action="start" first to launch a standalone Playwright browser (isolated, no existing cookies/sessions). ' +
+    'If YES ג†’ use profile="chrome" (operates on existing Chrome tabs; user must click the relay toolbar icon to attach a tab). ' +
+    'If NO ג†’ call action="start" first to launch a standalone Playwright browser (isolated, no existing cookies/sessions). ' +
     "Do NOT attempt browser actions without clarifying this first.\n\n";
 
   const browserTool = tool({
@@ -143,3 +143,4 @@ export function createBrowserTools(options?: BrowserToolOptions): Record<string,
 
   return { browser: browserTool };
 }
+

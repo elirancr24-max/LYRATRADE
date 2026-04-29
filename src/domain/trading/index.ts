@@ -1,4 +1,4 @@
-// Contract extension (aliceId on IBKR Contract)
+﻿// Contract extension (aliceId on IBKR Contract)
 import './contract-ext.js'
 
 // UTA
@@ -89,3 +89,4 @@ export type {
   OperationGuard,
   GuardRegistryEntry,
 } from './guards/index.js'
+

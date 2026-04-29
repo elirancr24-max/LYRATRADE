@@ -1,5 +1,5 @@
-/**
- * Equity Fundamental types — mirrors OpenBB standard_models for financial statements,
+﻿/**
+ * Equity Fundamental types ג€” mirrors OpenBB standard_models for financial statements,
  * ratios, metrics, dividends, EPS, filings, splits, transcripts, etc.
  *
  * Note: OpenBB standard models define minimal fields (period_ending, fiscal_period,
@@ -285,3 +285,4 @@ export interface HistoricalAttributesData {
   value: number | null
   [key: string]: unknown
 }
+

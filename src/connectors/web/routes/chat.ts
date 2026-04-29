@@ -1,4 +1,4 @@
-import { Hono } from 'hono'
+﻿import { Hono } from 'hono'
 import { streamSSE } from 'hono/streaming'
 import { readFile } from 'node:fs/promises'
 import { randomUUID } from 'node:crypto'
@@ -71,7 +71,7 @@ export function createChatRoutes({ ctx, sessions, sseByChannel }: ChatDeps) {
         }
       }
 
-      // Stream fully drained — await resolves immediately with cached result
+      // Stream fully drained ג€” await resolves immediately with cached result
       const result = await stream
 
       await ctx.connectorCenter.emitMessageSent({
@@ -79,7 +79,7 @@ export function createChatRoutes({ ctx, sessions, sseByChannel }: ChatDeps) {
         reply: result.text, durationMs: Date.now() - receivedEntry.ts,
       })
 
-      // Media already persisted by AgentCenter — use pre-built URLs
+      // Media already persisted by AgentCenter ג€” use pre-built URLs
       const media = (result.mediaUrls ?? []).map((url: string) => ({ type: 'image', url }))
 
       // Final event with result
@@ -109,7 +109,7 @@ export function createChatRoutes({ ctx, sessions, sseByChannel }: ChatDeps) {
 
     const window = sliced.slice(-limit)
     const messages = toChatHistory(window)
-    // hasMore reflects raw entry reality — more entries exist older than
+    // hasMore reflects raw entry reality ג€” more entries exist older than
     // the window even if toChatHistory merged some into fewer items.
     const hasMore = window.length < sliced.length
     return c.json({ messages, hasMore })
@@ -144,7 +144,7 @@ export function createChatRoutes({ ctx, sessions, sseByChannel }: ChatDeps) {
   return app
 }
 
-/** Media routes: GET /:name — serves from data/media/ */
+/** Media routes: GET /:name ג€” serves from data/media/ */
 export function createMediaRoutes() {
   const app = new Hono()
 
@@ -173,3 +173,4 @@ export function createMediaRoutes() {
 
   return app
 }
+

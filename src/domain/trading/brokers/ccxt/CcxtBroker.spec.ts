@@ -1,4 +1,4 @@
-/**
+﻿/**
  * CcxtBroker unit tests.
  *
  * We mock the ccxt module so the constructor doesn't try to reach real exchanges.
@@ -7,7 +7,7 @@
  */
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 import Decimal from 'decimal.js'
-import { Contract, Order, UNSET_DOUBLE, UNSET_DECIMAL } from '@traderalice/ibkr'
+import { Contract, Order, UNSET_DOUBLE, UNSET_DECIMAL } from '@lyratrade/ibkr'
 
 // Mock ccxt BEFORE importing CcxtBroker
 vi.mock('ccxt', () => {
@@ -90,7 +90,7 @@ function setInitialized(acc: CcxtBroker, markets: Record<string, any>) {
 
 // ==================== Constructor ====================
 
-describe('CcxtBroker — constructor', () => {
+describe('CcxtBroker ג€” constructor', () => {
   it('throws for unknown exchange', () => {
     expect(() => new CcxtBroker({ exchange: 'unknownxyz', apiKey: 'k', secret: 's', sandbox: false })).toThrow(
       'Unknown CCXT exchange',
@@ -110,7 +110,7 @@ describe('CcxtBroker — constructor', () => {
 
 // ==================== searchContracts ====================
 
-describe('CcxtBroker — searchContracts', () => {
+describe('CcxtBroker ג€” searchContracts', () => {
   let acc: CcxtBroker
 
   beforeEach(() => {
@@ -155,9 +155,9 @@ describe('CcxtBroker — searchContracts', () => {
   })
 })
 
-// ==================== cancelOrder — cache miss ====================
+// ==================== cancelOrder ג€” cache miss ====================
 
-describe('CcxtBroker — cancelOrder cache', () => {
+describe('CcxtBroker ג€” cancelOrder cache', () => {
   it('calls exchange.cancelOrder with undefined symbol when orderId is not in cache', async () => {
     const acc = makeAccount()
     setInitialized(acc, {})
@@ -188,9 +188,9 @@ describe('CcxtBroker — cancelOrder cache', () => {
   })
 })
 
-// ==================== placeOrder — notional conversion ====================
+// ==================== placeOrder ג€” notional conversion ====================
 
-describe('CcxtBroker — placeOrder notional', () => {
+describe('CcxtBroker ג€” placeOrder notional', () => {
   it('converts notional to size using ticker price when qty is not provided', async () => {
     const acc = makeAccount()
     setInitialized(acc, {
@@ -245,9 +245,9 @@ describe('CcxtBroker — placeOrder notional', () => {
   })
 })
 
-// ==================== placeOrder — async behavior ====================
+// ==================== placeOrder ג€” async behavior ====================
 
-describe('CcxtBroker — placeOrder async', () => {
+describe('CcxtBroker ג€” placeOrder async', () => {
   it('never returns execution (fill status comes from sync)', async () => {
     const acc = makeAccount()
     setInitialized(acc, {
@@ -267,14 +267,14 @@ describe('CcxtBroker — placeOrder async', () => {
     const result = await acc.placeOrder(contract, order)
     expect(result.success).toBe(true)
     expect(result.orderId).toBe('ord-42')
-    // No execution — exchanges are async, fill confirmed via sync
+    // No execution ג€” exchanges are async, fill confirmed via sync
     expect(result.execution).toBeUndefined()
   })
 })
 
-// ==================== getOrder — Bybit (tested exchange) ====================
+// ==================== getOrder ג€” Bybit (tested exchange) ====================
 
-describe('CcxtBroker — getOrder (bybit)', () => {
+describe('CcxtBroker ג€” getOrder (bybit)', () => {
   it('uses fetchOpenOrder for open orders', async () => {
     const acc = makeAccount()
     const market = makeSwapMarket('ETH', 'USDT', 'ETH/USDT:USDT')
@@ -405,9 +405,9 @@ describe('CcxtBroker — getOrder (bybit)', () => {
   })
 })
 
-// ==================== getOrder — default path (binance etc) ====================
+// ==================== getOrder ג€” default path (binance etc) ====================
 
-describe('CcxtBroker — getOrder (default/binance)', () => {
+describe('CcxtBroker ג€” getOrder (default/binance)', () => {
   it('uses fetchOrder for regular orders', async () => {
     const acc = makeAccount({ exchange: 'binance' })
     const market = makeSwapMarket('ETH', 'USDT', 'ETH/USDT:USDT')
@@ -460,7 +460,7 @@ describe('CcxtBroker — getOrder (default/binance)', () => {
 
 // ==================== getContractDetails ====================
 
-describe('CcxtBroker — getContractDetails', () => {
+describe('CcxtBroker ג€” getContractDetails', () => {
   it('returns ContractDetails for a resolvable contract via aliceId', async () => {
     const acc = makeAccount()
     const market = makeSwapMarket('BTC', 'USDT', 'BTC/USDT:USDT')
@@ -491,7 +491,7 @@ describe('CcxtBroker — getContractDetails', () => {
 
 // ==================== placeOrder (qty-based) ====================
 
-describe('CcxtBroker — placeOrder qty-based', () => {
+describe('CcxtBroker ג€” placeOrder qty-based', () => {
   let acc: CcxtBroker
 
   beforeEach(() => {
@@ -573,7 +573,7 @@ describe('CcxtBroker — placeOrder qty-based', () => {
 
 // ==================== modifyOrder ====================
 
-describe('CcxtBroker — modifyOrder', () => {
+describe('CcxtBroker ג€” modifyOrder', () => {
   it('calls exchange.editOrder with mapped fields', async () => {
     const acc = makeAccount()
     setInitialized(acc, { 'BTC/USDT:USDT': makeSwapMarket('BTC', 'USDT', 'BTC/USDT:USDT') })
@@ -617,9 +617,9 @@ describe('CcxtBroker — modifyOrder', () => {
   })
 })
 
-// ==================== modifyOrder — field forwarding ====================
+// ==================== modifyOrder ג€” field forwarding ====================
 
-describe('CcxtBroker — modifyOrder field forwarding', () => {
+describe('CcxtBroker ג€” modifyOrder field forwarding', () => {
   it('uses original price when lmtPrice not in changes (Partial<Order>)', async () => {
     const acc = makeAccount()
     setInitialized(acc, { 'ETH/USDT:USDT': makeSwapMarket('ETH', 'USDT', 'ETH/USDT:USDT') })
@@ -629,7 +629,7 @@ describe('CcxtBroker — modifyOrder field forwarding', () => {
     })
     ;(acc as any).exchange.editOrder = vi.fn().mockResolvedValue({ id: 'ord-200-edited', status: 'open' })
 
-    // Partial<Order> — only totalQuantity, no lmtPrice
+    // Partial<Order> ג€” only totalQuantity, no lmtPrice
     const changes: Partial<Order> = { totalQuantity: new Decimal(0.2) }
 
     await acc.modifyOrder('ord-200', changes)
@@ -686,7 +686,7 @@ describe('CcxtBroker — modifyOrder field forwarding', () => {
     })
     ;(acc as any).exchange.editOrder = vi.fn().mockResolvedValue({ id: 'ord-500-edited', status: 'open' })
 
-    // Only change qty — nothing else should appear in params
+    // Only change qty ג€” nothing else should appear in params
     const changes: Partial<Order> = { totalQuantity: new Decimal(0.5) }
 
     await acc.modifyOrder('ord-500', changes)
@@ -699,7 +699,7 @@ describe('CcxtBroker — modifyOrder field forwarding', () => {
 
 // ==================== closePosition ====================
 
-describe('CcxtBroker — closePosition', () => {
+describe('CcxtBroker ג€” closePosition', () => {
   it('reverses position with market order and correct side', async () => {
     const acc = makeAccount()
     const market = makeSwapMarket('BTC', 'USDT', 'BTC/USDT:USDT')
@@ -750,7 +750,7 @@ describe('CcxtBroker — closePosition', () => {
 
 // ==================== precision + reduceOnly behavior ====================
 
-describe('CcxtBroker — precision', () => {
+describe('CcxtBroker ג€” precision', () => {
   it('placeOrder sends precise quantity (no float corruption)', async () => {
     const acc = makeAccount()
     setInitialized(acc, { 'ETH/USDT:USDT': makeSwapMarket('ETH', 'USDT', 'ETH/USDT:USDT') })
@@ -774,7 +774,7 @@ describe('CcxtBroker — precision', () => {
     setInitialized(acc, { 'ETH/USDT:USDT': makeSwapMarket('ETH', 'USDT', 'ETH/USDT:USDT') })
     ;(acc as any).exchange.fetchPositions = vi.fn().mockResolvedValue([{
       symbol: 'ETH/USDT:USDT',
-      contracts: '0.51', // string from exchange — must not lose precision
+      contracts: '0.51', // string from exchange ג€” must not lose precision
       contractSize: '1',
       markPrice: 1920, entryPrice: 1900, unrealizedPnl: 10.2,
       side: 'long', leverage: 10, initialMargin: 100, liquidationPrice: 0,
@@ -790,7 +790,7 @@ describe('CcxtBroker — precision', () => {
     setInitialized(acc, { 'ETH/USDT:USDT': makeSwapMarket('ETH', 'USDT', 'ETH/USDT:USDT') })
     ;(acc as any).exchange.fetchPositions = vi.fn().mockResolvedValue([{
       symbol: 'ETH/USDT:USDT',
-      contracts: '51', // 51 contracts × 0.01 contractSize = 0.51
+      contracts: '51', // 51 contracts ֳ— 0.01 contractSize = 0.51
       contractSize: '0.01',
       markPrice: 1920, entryPrice: 1900, unrealizedPnl: 10.2,
       side: 'long', leverage: 10, initialMargin: 100, liquidationPrice: 0,
@@ -801,7 +801,7 @@ describe('CcxtBroker — precision', () => {
   })
 })
 
-describe('CcxtBroker — closePosition reduceOnly', () => {
+describe('CcxtBroker ג€” closePosition reduceOnly', () => {
   it('passes reduceOnly: true to createOrder params', async () => {
     const acc = makeAccount()
     const market = makeSwapMarket('ETH', 'USDT', 'ETH/USDT:USDT')
@@ -826,7 +826,7 @@ describe('CcxtBroker — closePosition reduceOnly', () => {
 
 // ==================== getAccount ====================
 
-describe('CcxtBroker — getAccount', () => {
+describe('CcxtBroker ג€” getAccount', () => {
   it('maps CCXT balance to AccountInfo', async () => {
     const acc = makeAccount()
     setInitialized(acc, {})
@@ -861,7 +861,7 @@ describe('CcxtBroker — getAccount', () => {
 
 // ==================== getPositions ====================
 
-describe('CcxtBroker — getPositions', () => {
+describe('CcxtBroker ג€” getPositions', () => {
   it('maps CCXT positions to Position[] with Decimal quantity', async () => {
     const acc = makeAccount()
     const market = makeSwapMarket('BTC', 'USDT', 'BTC/USDT:USDT')
@@ -941,7 +941,7 @@ describe('CcxtBroker — getPositions', () => {
 
 // ==================== getOrders ====================
 
-describe('CcxtBroker — getOrders', () => {
+describe('CcxtBroker ג€” getOrders', () => {
   it('queries each orderId via getOrder and returns results (bybit)', async () => {
     const acc = makeAccount()
     const market = makeSwapMarket('BTC', 'USDT', 'BTC/USDT:USDT')
@@ -985,7 +985,7 @@ describe('CcxtBroker — getOrders', () => {
 
 // ==================== getQuote ====================
 
-describe('CcxtBroker — getQuote', () => {
+describe('CcxtBroker ג€” getQuote', () => {
   it('returns mapped ticker data', async () => {
     const acc = makeAccount()
     const market = makeSwapMarket('BTC', 'USDT', 'BTC/USDT:USDT')
@@ -1023,7 +1023,7 @@ describe('CcxtBroker — getQuote', () => {
 
 // ==================== getMarketClock ====================
 
-describe('CcxtBroker — getMarketClock', () => {
+describe('CcxtBroker ג€” getMarketClock', () => {
   it('returns isOpen: true with current timestamp (crypto 24/7)', async () => {
     const acc = makeAccount()
     setInitialized(acc, {})
@@ -1040,7 +1040,7 @@ describe('CcxtBroker — getMarketClock', () => {
 
 // ==================== getCapabilities ====================
 
-describe('CcxtBroker — getCapabilities', () => {
+describe('CcxtBroker ג€” getCapabilities', () => {
   it('returns CRYPTO secType and MKT/LMT order types', () => {
     const acc = makeAccount()
     const caps = acc.getCapabilities()
@@ -1051,9 +1051,10 @@ describe('CcxtBroker — getCapabilities', () => {
 
 // ==================== close ====================
 
-describe('CcxtBroker — close', () => {
+describe('CcxtBroker ג€” close', () => {
   it('resolves without error (no-op)', async () => {
     const acc = makeAccount()
     await expect(acc.close()).resolves.toBeUndefined()
   })
 })
+

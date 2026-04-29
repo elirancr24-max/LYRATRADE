@@ -1,5 +1,5 @@
-/**
- * Typed environment configuration — single source of truth for process.env.
+﻿/**
+ * Typed environment configuration ג€” single source of truth for process.env.
  *
  * All phases of the SaaS build import from here, never from process.env directly.
  * Validated once at startup; fail-fast if required vars are missing.
@@ -10,22 +10,22 @@ import { z } from 'zod'
 const schema = z.object({
   STORAGE_BACKEND: z.enum(['file', 'supabase']).default('file'),
 
-  // Supabase — required when STORAGE_BACKEND=supabase
+  // Supabase ג€” required when STORAGE_BACKEND=supabase
   SUPABASE_URL: z.string().url().optional(),
   SUPABASE_ANON_KEY: z.string().optional(),
   SUPABASE_SERVICE_ROLE_KEY: z.string().optional(),
   SUPABASE_JWT_SECRET: z.string().optional(),
 
-  // Stripe — required when billing is enabled (Phase 3)
+  // Stripe ג€” required when billing is enabled (Phase 3)
   STRIPE_SECRET_KEY: z.string().optional(),
   STRIPE_WEBHOOK_SECRET: z.string().optional(),
   STRIPE_PRICE_PRO: z.string().optional(),
   STRIPE_PRICE_ENTERPRISE: z.string().optional(),
 
-  // Resend email — required for email drip campaign (Phase 3)
+  // Resend email ג€” required for email drip campaign (Phase 3)
   RESEND_API_KEY: z.string().optional(),
 
-  // Firebase Cloud Messaging — required for push notifications (Phase 4)
+  // Firebase Cloud Messaging ג€” required for push notifications (Phase 4)
   FIREBASE_SERVICE_ACCOUNT_JSON: z.string().optional(),
 })
 
@@ -57,3 +57,4 @@ function load() {
 
 export const env = load()
 export type Env = typeof env
+

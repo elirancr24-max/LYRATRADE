@@ -1,4 +1,4 @@
-import { describe, it, expect } from 'vitest'
+﻿import { describe, it, expect } from 'vitest'
 import { join } from 'node:path'
 import { tmpdir } from 'node:os'
 import { writeFile, mkdir } from 'node:fs/promises'
@@ -27,7 +27,7 @@ describe('persistMedia', () => {
     const result1 = await persistMedia(filePath)
     const result2 = await persistMedia(filePath)
 
-    // Same content → same name (content-addressable)
+    // Same content ג†’ same name (content-addressable)
     expect(result1).toBe(result2)
     // Format: YYYY-MM-DD/word-word-word.ext
     expect(result1).toMatch(/^\d{4}-\d{2}-\d{2}\/[a-z]+-[a-z]+-[a-z]+\.png$/)
@@ -67,7 +67,8 @@ describe('persistMedia', () => {
     const result1 = await persistMedia(file1)
     const result2 = await persistMedia(file2)
 
-    // Different content → different names (with high probability)
+    // Different content ג†’ different names (with high probability)
     expect(result1).not.toBe(result2)
   })
 })
+

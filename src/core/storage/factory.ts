@@ -1,5 +1,5 @@
-/**
- * Storage backend factory — returns the correct set of implementations based
+﻿/**
+ * Storage backend factory ג€” returns the correct set of implementations based
  * on the STORAGE_BACKEND environment variable.
  *
  * File mode:     all data lives in data/ as JSON/JSONL files (dev, self-hosted).
@@ -50,3 +50,4 @@ export function createStorageBackend(env: Env, eventLog: EventLog): StorageBacke
     cron: new FileCronStore(),
   }
 }
+

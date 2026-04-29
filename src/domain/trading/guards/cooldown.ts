@@ -1,4 +1,4 @@
-import type { OperationGuard, GuardContext } from './types.js'
+﻿import type { OperationGuard, GuardContext } from './types.js'
 import { getOperationSymbol } from '../git/types.js'
 
 const DEFAULT_MIN_INTERVAL_MS = 60_000
@@ -31,3 +31,4 @@ export class CooldownGuard implements OperationGuard {
     return null
   }
 }
+

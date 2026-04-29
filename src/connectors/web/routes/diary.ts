@@ -1,13 +1,13 @@
-/**
- * Diary route — exposes the heartbeat session as a read-only status feed.
+﻿/**
+ * Diary route ג€” exposes the heartbeat session as a read-only status feed.
  *
  * This is the "status" surface (as opposed to the Chat "notification" surface):
  * a passive view of what Alice has been thinking across recent heartbeat cycles,
  * including silent HEARTBEAT_OK acknowledgements that never reach Chat.
  *
  * Data sources (joined by timestamp proximity):
- *   - SessionStore('heartbeat')        → full AI turns (prompt, reasoning, tool calls, reply)
- *   - EventLog heartbeat.{done,skip,error} → outcome metadata (delivered, reason, durationMs)
+ *   - SessionStore('heartbeat')        ג†’ full AI turns (prompt, reasoning, tool calls, reply)
+ *   - EventLog heartbeat.{done,skip,error} ג†’ outcome metadata (delivered, reason, durationMs)
  *
  * Deliberately polling-only (no SSE). Heartbeat fires ~every 30min; the overhead
  * of a persistent subscription is not justified for this frequency.
@@ -26,12 +26,12 @@ import type {
 // ==================== Types ====================
 
 export type DiaryOutcome =
-  | 'delivered'      // heartbeat.done, delivered=true — CHAT_YES pushed to Chat
-  | 'silent-ok'      // heartbeat.done delivered=false, or skip.reason=ack — silent HEARTBEAT_OK
-  | 'duplicate'      // skip.reason=duplicate — same content as recent cycle
-  | 'empty'          // skip.reason=empty — AI produced no content
-  | 'outside-hours'  // skip.reason=outside-active-hours — quiet-hours guard tripped
-  | 'error'          // heartbeat.error — AI call threw
+  | 'delivered'      // heartbeat.done, delivered=true ג€” CHAT_YES pushed to Chat
+  | 'silent-ok'      // heartbeat.done delivered=false, or skip.reason=ack ג€” silent HEARTBEAT_OK
+  | 'duplicate'      // skip.reason=duplicate ג€” same content as recent cycle
+  | 'empty'          // skip.reason=empty ג€” AI produced no content
+  | 'outside-hours'  // skip.reason=outside-active-hours ג€” quiet-hours guard tripped
+  | 'error'          // heartbeat.error ג€” AI call threw
 
 export interface DiaryCycle {
   seq: number
@@ -51,7 +51,7 @@ export interface DiaryHistoryResponse {
 
 const HEARTBEAT_EVENT_TYPES = ['heartbeat.done', 'heartbeat.skip', 'heartbeat.error'] as const
 
-/** Slack when joining session entries to cycles by timestamp — covers cron.fire → session.appendUser → ... → event.append gaps. */
+/** Slack when joining session entries to cycles by timestamp ג€” covers cron.fire ג†’ session.appendUser ג†’ ... ג†’ event.append gaps. */
 const INCREMENTAL_SLACK_MS = 5_000
 
 /** Default cap on session entries returned on a full fetch. Each cycle yields ~1-3 entries. */
@@ -70,7 +70,7 @@ function getHeartbeatSession(): SessionStore {
   return heartbeatSession
 }
 
-// ==================== Event → cycle mapping ====================
+// ==================== Event ג†’ cycle mapping ====================
 
 /** Classify a heartbeat event into a user-visible outcome. */
 export function outcomeFromEvent(entry: EventLogEntry): DiaryOutcome {
@@ -124,8 +124,8 @@ export function createDiaryRoutes(ctx: EngineContext) {
   /**
    * GET /history?limit=100&afterSeq=123
    *
-   * - afterSeq omitted (or 0): full fetch — last `limit` cycles + recent session items.
-   * - afterSeq > 0: incremental — only cycles with seq > afterSeq and session items
+   * - afterSeq omitted (or 0): full fetch ג€” last `limit` cycles + recent session items.
+   * - afterSeq > 0: incremental ג€” only cycles with seq > afterSeq and session items
    *   timestamped after the oldest new cycle (minus slack for prompt-before-reply gap).
    */
   app.get('/history', async (c) => {
@@ -134,7 +134,7 @@ export function createDiaryRoutes(ctx: EngineContext) {
 
     // Read from disk, not the in-memory ring buffer.
     // The ring buffer (~500 entries) gets saturated by high-frequency events
-    // (snapshot.skipped, account.health), evicting older heartbeat entries —
+    // (snapshot.skipped, account.health), evicting older heartbeat entries ג€”
     // the activity we care about here fires only ~every 30min.
     // One disk scan with in-memory type filtering is cheaper than three.
     const allEvents = await ctx.eventLog.read({ afterSeq })
@@ -176,3 +176,4 @@ export function createDiaryRoutes(ctx: EngineContext) {
 function clamp(n: number, min: number, max: number): number {
   return Math.max(min, Math.min(max, n))
 }
+

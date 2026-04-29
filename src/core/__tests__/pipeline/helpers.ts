@@ -1,4 +1,4 @@
-/**
+﻿/**
  * Shared test infrastructure for message pipeline integration tests.
  *
  * MockAIProvider (aliased as FakeProvider), event builders, and helpers used
@@ -43,3 +43,4 @@ export async function collectEvents(stream: StreamableResult): Promise<ProviderE
   for await (const e of stream) events.push(e)
   return events
 }
+

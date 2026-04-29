@@ -1,4 +1,4 @@
-import { createRequire } from "node:module";
+﻿import { createRequire } from "node:module";
 import util from "node:util";
 import type { OpenClawConfig } from "../config/types.js";
 import { isVerbose } from "../globals.js";
@@ -308,3 +308,4 @@ export function enableConsoleCapture(): void {
   console.debug = forward("debug", original.debug);
   console.trace = forward("trace", original.trace);
 }
+

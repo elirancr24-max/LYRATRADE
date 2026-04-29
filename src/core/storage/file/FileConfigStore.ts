@@ -1,9 +1,9 @@
-import type { Config } from '../../config.js'
+﻿import type { Config } from '../../config.js'
 import { loadConfig, writeConfigSection, validSections } from '../../config.js'
 import type { IConfigStore } from '../interfaces.js'
 
 /**
- * File-based config store — thin wrapper around the existing loadConfig /
+ * File-based config store ג€” thin wrapper around the existing loadConfig /
  * writeConfigSection functions. userId is ignored in file mode (single-user).
  */
 export class FileConfigStore implements IConfigStore {
@@ -34,6 +34,7 @@ export class FileConfigStore implements IConfigStore {
   }
 
   async setPersonalApiKey(_userId: string, _key: string): Promise<void> {
-    // No-op in file mode — key is stored directly in the aiProvider profile config.
+    // No-op in file mode ג€” key is stored directly in the aiProvider profile config.
   }
 }
+

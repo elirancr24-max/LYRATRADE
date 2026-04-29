@@ -1,5 +1,5 @@
 /**
- * HTTP client for the OpenAlice API.
+ * HTTP client for the LyraTrade API.
  *
  * Token lifecycle:
  *   - setAccessToken(token) — called by useAuth whenever the session changes.

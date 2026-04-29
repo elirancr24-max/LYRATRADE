@@ -1,4 +1,4 @@
-import { describe, it, expect, beforeEach } from 'vitest'
+﻿import { describe, it, expect, beforeEach } from 'vitest'
 import { extractMedia, buildParsedMessage } from '../helpers.js'
 import {
   resetCounters,
@@ -17,7 +17,7 @@ beforeEach(() => {
   resetCounters()
 })
 
-// ── extractMedia ──────────────────────────────────────────────
+// ג”€ג”€ extractMedia ג”€ג”€ג”€ג”€ג”€ג”€ג”€ג”€ג”€ג”€ג”€ג”€ג”€ג”€ג”€ג”€ג”€ג”€ג”€ג”€ג”€ג”€ג”€ג”€ג”€ג”€ג”€ג”€ג”€ג”€ג”€ג”€ג”€ג”€ג”€ג”€ג”€ג”€ג”€ג”€ג”€ג”€ג”€ג”€ג”€ג”€
 
 describe('extractMedia', () => {
   it('picks the largest photo', () => {
@@ -84,7 +84,7 @@ describe('extractMedia', () => {
   })
 })
 
-// ── buildParsedMessage ───────────────────────────────────────
+// ג”€ג”€ buildParsedMessage ג”€ג”€ג”€ג”€ג”€ג”€ג”€ג”€ג”€ג”€ג”€ג”€ג”€ג”€ג”€ג”€ג”€ג”€ג”€ג”€ג”€ג”€ג”€ג”€ג”€ג”€ג”€ג”€ג”€ג”€ג”€ג”€ג”€ג”€ג”€ג”€ג”€ג”€ג”€
 
 describe('buildParsedMessage', () => {
   it('builds from a text message', () => {
@@ -175,3 +175,4 @@ describe('buildParsedMessage', () => {
     expect(p2.messageId).toBe(p1.messageId + 1)
   })
 })
+

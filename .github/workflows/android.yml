@@ -43,5 +43,5 @@ jobs:
       - name: Upload AAB
         uses: actions/upload-artifact@v4
         with:
-          name: openalice-${{ github.ref_name }}.aab
+          name: lyratrade-${{ github.ref_name }}.aab
           path: twa/app-release.aab

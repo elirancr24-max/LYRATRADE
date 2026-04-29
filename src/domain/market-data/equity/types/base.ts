@@ -1,5 +1,5 @@
-/**
- * OpenBB response envelope — mirrors OBBject from openbb_core.
+﻿/**
+ * OpenBB response envelope ג€” mirrors OBBject from openbb_core.
  * Every endpoint returns data wrapped in this structure.
  */
 export interface OBBjectResponse<T> {
@@ -9,3 +9,4 @@ export interface OBBjectResponse<T> {
   chart: unknown | null
   extra: Record<string, unknown>
 }
+

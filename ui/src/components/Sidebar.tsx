@@ -287,13 +287,13 @@ export function Sidebar({ sseConnected, open, onClose }: SidebarProps) {
         {/* Branding */}
         <div className="px-5 py-4 flex items-center gap-2.5">
           <img
-            src="/alice.ico"
-            alt="Alice"
+            src="/lyra.ico"
+            alt="Lyra"
             className="w-7 h-7 rounded-lg ring-1 ring-accent/25 shadow-[0_0_8px_rgba(88,166,255,0.15)]"
             draggable={false}
           />
           <h1 className="text-[15px] font-semibold text-text">
-            OpenLyra <span className="text-text-muted/60 font-normal text-[12px]">— לירה</span>
+            LyraTrade <span className="text-text-muted/60 font-normal text-[12px]">— לירה</span>
           </h1>
         </div>
 

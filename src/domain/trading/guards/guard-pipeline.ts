@@ -1,4 +1,4 @@
-/**
+﻿/**
  * Guard Pipeline
  *
  * The only place that touches the account: assembles a GuardContext,
@@ -35,3 +35,4 @@ export function createGuardPipeline(
     return dispatcher(op)
   }
 }
+

@@ -1,5 +1,5 @@
-/**
- * Risk — Portfolio risk management sub-agent.
+﻿/**
+ * Risk ג€” Portfolio risk management sub-agent.
  * Fires every 1h. Evaluates position concentration, drawdown, exposure, and correlation risk.
  */
 
@@ -34,7 +34,7 @@ REASON: Portfolio within normal parameters.
 STATUS: RISK_ALERT
 LEVEL: high
 REASON: BTC position exceeds 30% of total NAV.
-CONTENT: ⚠️ BTC position at 31% of NAV ($15,500 / $50,000). Consider reducing to <20%.`,
+CONTENT: ג ן¸ BTC position at 31% of NAV ($15,500 / $50,000). Consider reducing to <20%.`,
 }
 
 function parseRiskResponse(raw: string): ParsedSubAgentResponse {
@@ -94,3 +94,4 @@ export function createRisk(opts: RiskOpts) {
   }
   return createSubAgent(factoryOpts)
 }
+

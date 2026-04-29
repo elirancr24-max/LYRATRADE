@@ -1,5 +1,5 @@
-/**
- * AI Trading Tool Factory — pure tool shell layer
+﻿/**
+ * AI Trading Tool Factory ג€” pure tool shell layer
  *
  * Defines Zod schemas and AI tool descriptions.
  * All business logic lives in UnifiedTradingAccount.
@@ -9,7 +9,7 @@
 import { tool, type Tool } from 'ai'
 import { z } from 'zod'
 import Decimal from 'decimal.js'
-import { Contract, UNSET_DECIMAL } from '@traderalice/ibkr'
+import { Contract, UNSET_DECIMAL } from '@lyratrade/ibkr'
 import type { AccountManager } from '@/domain/trading/account-manager.js'
 import { BrokerError, type OpenOrder } from '@/domain/trading/brokers/types.js'
 import type { FxService } from '@/domain/trading/fx-service.js'
@@ -54,10 +54,10 @@ function summarizeOrder(o: OpenOrder, source: string, stringOrderId?: string) {
 }
 
 const sourceDesc = (required: boolean, extra?: string) => {
-  const base = `Account source — matches account id (e.g. "alpaca-paper") or provider (e.g. "alpaca", "ccxt").`
+  const base = `Account source ג€” matches account id (e.g. "alpaca-paper") or provider (e.g. "alpaca", "ccxt").`
   const req = required
     ? ' Required for this operation.'
-    : ' Optional — omit to query all accounts.'
+    : ' Optional ג€” omit to query all accounts.'
   return base + req + (extra ? ` ${extra}` : '')
 }
 
@@ -89,7 +89,7 @@ export function createTradingTools(manager: AccountManager, fxService?: FxServic
 
     searchContracts: tool({
       description: `Search broker accounts for tradeable contracts matching a pattern.
-This is a BROKER-LEVEL search — it queries your connected trading accounts.`,
+This is a BROKER-LEVEL search ג€” it queries your connected trading accounts.`,
       inputSchema: z.object({
         pattern: z.string().describe('Symbol or keyword to search'),
         source: z.string().optional().describe(sourceDesc(false)),
@@ -442,7 +442,7 @@ Optional: attach takeProfit and/or stopLoss for automatic exit orders.`,
     }),
 
     tradingPush: tool({
-      description: 'Trading push requires manual approval — call tradingStatus to show the user what is pending, then tell them to approve (via Web UI, Telegram /trading, or other connected channels).',
+      description: 'Trading push requires manual approval ג€” call tradingStatus to show the user what is pending, then tell them to approve (via Web UI, Telegram /trading, or other connected channels).',
       inputSchema: z.object({
         source: z.string().optional().describe(sourceDesc(false, 'If omitted, checks all accounts.')),
       }),
@@ -470,7 +470,7 @@ Optional: attach takeProfit and/or stopLoss for automatic exit orders.`,
     }),
 
     tradingSync: tool({
-      description: 'Sync pending order statuses from broker (like "git pull"). Use delayMs to wait before querying — exchanges may need a few seconds to settle after order placement.',
+      description: 'Sync pending order statuses from broker (like "git pull"). Use delayMs to wait before querying ג€” exchanges may need a few seconds to settle after order placement.',
       inputSchema: z.object({
         source: z.string().optional().describe(sourceDesc(false, 'If omitted, syncs all accounts with pending orders.')),
         delayMs: z.number().int().min(0).max(30_000).optional().describe('Wait this many ms before querying exchange. Default: 0. Recommended: 2000-5000 after market orders.'),
@@ -489,3 +489,4 @@ Optional: attach takeProfit and/or stopLoss for automatic exit orders.`,
     }),
   }
 }
+

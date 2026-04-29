@@ -1,8 +1,8 @@
-/**
- * Statistics functions — 纯数学计算
+﻿/**
+ * Statistics functions ג€” ח÷¯ז•°ו­¦ט®¡ח®—
  *
  * SMA, EMA, STDEV, MAX, MIN, SUM, AVERAGE
- * 接受 number[] 或 TrackedValues（自动提取 values）
+ * ז¥ו— number[] זˆ– TrackedValuesן¼ˆט‡×ו¨זו– valuesן¼‰
  */
 
 import { toValues, type TrackedValues } from '../types'
@@ -77,3 +77,4 @@ export function AVERAGE(data: NumericInput): number {
   }
   return v.reduce((acc, val) => acc + val, 0) / v.length
 }
+

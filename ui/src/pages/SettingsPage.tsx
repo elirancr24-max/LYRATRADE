@@ -85,7 +85,7 @@ function SettingsSection() {
         </ConfigSection>
 
         {/* Persona */}
-        <ConfigSection title="פרסונה" description="ה-System prompt שמגדיר את אישיות אליס והתנהגותה. השינויים יחולו לאחר הפעלה מחדש של השרת.">
+        <ConfigSection title="פרסונה" description="ה-System prompt שמגדיר את אישיות לירה והתנהגותה. השינויים יחולו לאחר הפעלה מחדש של השרת.">
           <PersonaEditor />
         </ConfigSection>
 
@@ -97,7 +97,7 @@ function SettingsSection() {
         {/* Telegram */}
         <ConfigSection
           title="Telegram"
-          description="חיבור בוט טלגרם — אליס תשלח ותקבל הודעות דרך הבוט. לא פעיל כרגע."
+          description="חיבור בוט טלגרם — לירה תשלח ותקבל הודעות דרך הבוט. לא פעיל כרגע."
         >
           <TelegramForm config={config.connectors} onSave={(next) => setConfig((c) => c ? { ...c, connectors: next } : c)} />
         </ConfigSection>

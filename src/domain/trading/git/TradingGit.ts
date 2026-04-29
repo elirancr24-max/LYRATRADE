@@ -1,12 +1,12 @@
-/**
- * TradingGit — Trading-as-Git implementation
+﻿/**
+ * TradingGit ג€” Trading-as-Git implementation
  *
  * Unified git-like operation tracking for all trading accounts.
  */
 
 import { createHash } from 'crypto'
 import Decimal from 'decimal.js'
-import { Order, UNSET_DECIMAL } from '@traderalice/ibkr'
+import { Order, UNSET_DECIMAL } from '@lyratrade/ibkr'
 import type { ITradingGit, TradingGitConfig } from './interfaces.js'
 import type {
   CommitHash,
@@ -150,7 +150,7 @@ export class TradingGit implements ITradingGit {
     }
 
     const operations = [...this.stagingArea]
-    const message = `[rejected] ${this.pendingMessage}${reason ? ` — ${reason}` : ''}`
+    const message = `[rejected] ${this.pendingMessage}${reason ? ` ג€” ${reason}` : ''}`
     const hash = this.pendingHash
 
     const results: OperationResult[] = operations.map((op) => ({
@@ -276,7 +276,7 @@ export class TradingGit implements ITradingGit {
         const price = result?.filledPrice ? ` @${result.filledPrice}`
           : result?.execution?.price ? ` @${result.execution.price}` : ''
         const qty = result?.filledQty ? ` (${result.filledQty} filled)` : ''
-        return `synced → ${status}${price}${qty}`
+        return `synced ג†’ ${status}${price}${qty}`
       }
     }
   }
@@ -336,7 +336,7 @@ export class TradingGit implements ITradingGit {
 
   private static rehydrateOrder(order: Order): Order {
     const rehydrated = Object.assign(new Order(), order)
-    // Decimal fields need re-wrapping after JSON.parse — strings or numbers
+    // Decimal fields need re-wrapping after JSON.parse ג€” strings or numbers
     // become plain JS values, not Decimal instances. `new Decimal(String(x))`
     // accepts both legacy (number) and current (string) persisted forms.
     if (order.totalQuantity != null) {
@@ -414,7 +414,7 @@ export class TradingGit implements ITradingGit {
   }
 
   getPendingOrderIds(): Array<{ orderId: string; symbol: string }> {
-    // Scan newest→oldest to find latest known status per orderId
+    // Scan newestג†’oldest to find latest known status per orderId
     const orderStatus = new Map<string, string>()
 
     for (let i = this.commits.length - 1; i >= 0; i--) {
@@ -474,7 +474,7 @@ export class TradingGit implements ITradingGit {
       }
     }
 
-    // Parse price changes → target price map
+    // Parse price changes ג†’ target price map
     const priceMap = new Map<string, Decimal>()
 
     for (const { symbol, change } of priceChanges) {
@@ -655,3 +655,4 @@ export class TradingGit implements ITradingGit {
     }
   }
 }
+

@@ -1,5 +1,5 @@
-/**
- * News Collector — Zero-dependency RSS / Atom parser
+﻿/**
+ * News Collector ג€” Zero-dependency RSS / Atom parser
  *
  * Handles standard RSS 2.0 (<item>) and Atom (<entry>) feeds.
  * Extracts: title, description/summary, link, guid/id, pubDate.
@@ -24,7 +24,7 @@ export async function fetchAndParseFeed(url: string, retries = 1): Promise<Parse
     try {
       const res = await fetch(url, {
         signal: AbortSignal.timeout(15_000),
-        headers: { 'User-Agent': 'OpenAlice/1.0 NewsCollector' },
+        headers: { 'User-Agent': 'LyraTrade/1.0 NewsCollector' },
       })
       if (!res.ok) throw new Error(`RSS fetch failed: ${res.status} ${res.statusText}`)
       const xml = await res.text()
@@ -98,7 +98,7 @@ function extractTagRaw(xml: string, tag: string): string | null {
 
 /**
  * Strip HTML tags first, then decode XML entities.
- * Order matters: &lt;tag&gt; → (strip: no-op) → decode → "<tag>" (preserved)
+ * Order matters: &lt;tag&gt; ג†’ (strip: no-op) ג†’ decode ג†’ "<tag>" (preserved)
  */
 function cleanText(raw: string): string {
   return decodeXmlEntities(stripHtml(raw))
@@ -127,7 +127,7 @@ function extractTag(xml: string, tag: string): string | null {
 
 /**
  * Extract an attribute value from a self-closing or opening tag.
- * e.g. <link href="https://..."/> → "https://..."
+ * e.g. <link href="https://..."/> ג†’ "https://..."
  */
 function extractAttr(xml: string, tag: string, attr: string): string | null {
   const regex = new RegExp(`<${escapeRegex(tag)}[^>]*${attr}="([^"]*)"`, 'i')
@@ -171,3 +171,4 @@ function stripHtml(html: string): string {
 function escapeRegex(s: string): string {
   return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
 }
+

@@ -1,4 +1,4 @@
-/**
+﻿/**
  * Stub: agents/workspace.ts
  * Upstream: openclaw/src/agents/workspace.ts
  *
@@ -13,3 +13,4 @@ export function resolveDefaultAgentWorkspaceDir(_env?: Record<string, string | u
 }
 
 export const DEFAULT_AGENT_WORKSPACE_DIR = resolveDefaultAgentWorkspaceDir();
+

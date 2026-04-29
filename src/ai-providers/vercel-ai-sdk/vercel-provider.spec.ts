@@ -1,4 +1,4 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest'
+﻿import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { VercelAIProvider } from './vercel-provider.js'
 
 vi.mock('./model-factory.js', () => ({
@@ -33,7 +33,7 @@ function makeProvider(overrides?: { getTools?: () => Promise<Record<string, any>
 
 // ==================== ask() ====================
 
-describe('VercelAIProvider — ask()', () => {
+describe('VercelAIProvider ג€” ask()', () => {
   beforeEach(() => {
     vi.clearAllMocks()
     mockCreateModelFromProfile.mockResolvedValue({ model: {} as any, key: 'gpt-4o' })
@@ -67,9 +67,9 @@ describe('VercelAIProvider — ask()', () => {
   })
 })
 
-// ==================== generate() — tool filtering ====================
+// ==================== generate() ג€” tool filtering ====================
 
-describe('VercelAIProvider — generate() tool filtering', () => {
+describe('VercelAIProvider ג€” generate() tool filtering', () => {
   beforeEach(() => {
     vi.clearAllMocks()
     mockCreateModelFromProfile.mockResolvedValue({ model: {} as any, key: 'gpt-4o' })
@@ -104,9 +104,9 @@ describe('VercelAIProvider — generate() tool filtering', () => {
   })
 })
 
-// ==================== generate() — events ====================
+// ==================== generate() ג€” events ====================
 
-describe('VercelAIProvider — generate() events', () => {
+describe('VercelAIProvider ג€” generate() events', () => {
   beforeEach(() => {
     vi.clearAllMocks()
     mockCreateModelFromProfile.mockResolvedValue({ model: {} as any, key: 'gpt-4o' })
@@ -148,3 +148,4 @@ describe('VercelAIProvider — generate() events', () => {
     expect(call.system).toBe('custom prompt')
   })
 })
+

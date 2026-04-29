@@ -1,4 +1,4 @@
-import { Hono } from 'hono'
+﻿import { Hono } from 'hono'
 import type { EngineContext } from '../../../core/types.js'
 
 const VALID_LOOKBACKS = new Set(['1h', '2h', '12h', '24h', '1d', '2d', '7d', '30d'])
@@ -61,3 +61,4 @@ export function createNewsRoutes(ctx: EngineContext) {
 
   return app
 }
+

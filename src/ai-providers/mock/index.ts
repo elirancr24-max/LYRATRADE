@@ -1,4 +1,4 @@
-/**
+﻿/**
  * MockAIProvider for testing.
  *
  * Implements the full AIProvider interface with configurable event sequences.
@@ -82,3 +82,4 @@ export function toolResultEvent(toolUseId: string, content: string): ProviderEve
 export function doneEvent(text: string, media: MediaAttachment[] = []): ProviderEvent {
   return { type: 'done', result: { text, media } }
 }
+

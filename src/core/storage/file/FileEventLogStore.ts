@@ -1,8 +1,8 @@
-import type { EventLog, EventLogEntry, EventLogQueryResult } from '../../event-log.js'
+﻿import type { EventLog, EventLogEntry, EventLogQueryResult } from '../../event-log.js'
 import type { IEventLogStore } from '../interfaces.js'
 
 /**
- * File-based event log store — thin wrapper around the existing EventLog instance.
+ * File-based event log store ג€” thin wrapper around the existing EventLog instance.
  * userId filtering is not supported in file mode (all events are visible to all).
  *
  * The EventLog instance is created externally (in main.ts) and passed in here
@@ -43,3 +43,4 @@ export class FileEventLogStore implements IEventLogStore {
     return this.log.subscribeType(type, listener as (entry: EventLogEntry) => void)
   }
 }
+

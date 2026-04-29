@@ -1,8 +1,8 @@
-/**
+﻿/**
  * Market data aggregation routes.
  *
  * `/api/market/*` is Alice's own namespace for cross-asset-class behaviour
- * that doesn't map 1:1 to an opentypebb fetcher — currently just the
+ * that doesn't map 1:1 to an opentypebb fetcher ג€” currently just the
  * heuristic symbol search. Quote / historical / fundamentals remain on the
  * raw opentypebb passthrough at `/api/market-data-v1/*`.
  */
@@ -22,7 +22,7 @@ export function createMarketRoutes(ctx: EngineContext): Hono {
     return c.json({ results, count: results.length })
   })
 
-  // Lightweight ticker endpoint — returns latest quotes for a comma-separated symbol list.
+  // Lightweight ticker endpoint ג€” returns latest quotes for a comma-separated symbol list.
   // Pairs come from engine.pairs config by default (e.g. BTC/USD, ETH/USD, SOL/USD).
   // Uses 2-day historical window to derive today's close + daily % change.
   app.get('/ticker', async (c) => {
@@ -65,3 +65,4 @@ export function createMarketRoutes(ctx: EngineContext): Hono {
 
   return app
 }
+

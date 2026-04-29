@@ -1,4 +1,4 @@
-import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest'
+﻿import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest'
 import { join } from 'node:path'
 import { tmpdir } from 'node:os'
 import { randomUUID } from 'node:crypto'
@@ -311,7 +311,7 @@ describe('heartbeat', () => {
 
       const jobId = cronEngine.list()[0].id
 
-      // First fire — should deliver. Wait for heartbeat.done to ensure
+      // First fire ג€” should deliver. Wait for heartbeat.done to ensure
       // the full handleFire cycle (including dedup.record) has completed
       // before triggering the second fire.
       await cronEngine.runNow(jobId)
@@ -319,7 +319,7 @@ describe('heartbeat', () => {
         expect(eventLog.recent({ type: 'heartbeat.done' })).toHaveLength(1)
       })
 
-      // Second fire (same response) — should be suppressed
+      // Second fire (same response) ג€” should be suppressed
       await cronEngine.runNow(jobId)
       await vi.waitFor(() => {
         const skips = eventLog.recent({ type: 'heartbeat.skip' })
@@ -474,7 +474,7 @@ describe('heartbeat', () => {
       // Enable heartbeat
       await heartbeat.setEnabled(true)
 
-      // Fire — should process since now enabled
+      // Fire ג€” should process since now enabled
       await cronEngine.runNow(cronEngine.list()[0].id)
 
       await vi.waitFor(() => {
@@ -565,7 +565,7 @@ describe('isWithinActiveHours', () => {
   })
 
   it('should return true within normal range', () => {
-    // 15:00 local → within 09:00-22:00
+    // 15:00 local ג†’ within 09:00-22:00
     const ts = todayAt(15, 0).getTime()
     expect(isWithinActiveHours(
       { start: '09:00', end: '22:00', timezone: 'local' },
@@ -574,7 +574,7 @@ describe('isWithinActiveHours', () => {
   })
 
   it('should return false outside normal range', () => {
-    // 03:00 local → outside 09:00-22:00
+    // 03:00 local ג†’ outside 09:00-22:00
     const ts = todayAt(3, 0).getTime()
     expect(isWithinActiveHours(
       { start: '09:00', end: '22:00', timezone: 'local' },
@@ -582,7 +582,7 @@ describe('isWithinActiveHours', () => {
     )).toBe(false)
   })
 
-  it('should handle overnight range (22:00 → 06:00)', () => {
+  it('should handle overnight range (22:00 ג†’ 06:00)', () => {
     const ts = todayAt(23, 0).getTime()
     expect(isWithinActiveHours(
       { start: '22:00', end: '06:00', timezone: 'local' },
@@ -644,3 +644,4 @@ function todayAt(h: number, m: number): Date {
   d.setHours(h, m, 0, 0)
   return d
 }
+

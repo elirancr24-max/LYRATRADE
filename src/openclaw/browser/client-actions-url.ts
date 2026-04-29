@@ -1,4 +1,4 @@
-export function buildProfileQuery(profile?: string): string {
+﻿export function buildProfileQuery(profile?: string): string {
   return profile ? `?profile=${encodeURIComponent(profile)}` : "";
 }
 
@@ -9,3 +9,4 @@ export function withBaseUrl(baseUrl: string | undefined, path: string): string {
   }
   return `${trimmed.replace(/\/$/, "")}${path}`;
 }
+

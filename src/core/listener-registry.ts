@@ -1,5 +1,5 @@
-/**
- * ListenerRegistry — centralized lifecycle management for Listeners.
+﻿/**
+ * ListenerRegistry ג€” centralized lifecycle management for Listeners.
  *
  * Each module that needs to listen owns its Listener and calls
  * `registry.register(...)` during its own setup. The registry activates
@@ -11,7 +11,7 @@
  * context also exposes the normalized `subscribes` / `emits` arrays so the
  * handler knows what can trigger it and what it can emit.
  *
- * Errors thrown inside a listener's `handle()` are caught and logged —
+ * Errors thrown inside a listener's `handle()` are caught and logged ג€”
  * they do not affect other listeners.
  */
 
@@ -60,9 +60,9 @@ export interface ListenerRegistry {
   start(): Promise<void>
   /** Deactivate all listeners (unsubscribe). Does not remove declarations. */
   stop(): Promise<void>
-  /** Introspection — registered listener names, subscribes, emits. */
+  /** Introspection ג€” registered listener names, subscribes, emits. */
   list(): ReadonlyArray<ListenerInfo>
-  /** Introspection — declared producer names + emit sets. */
+  /** Introspection ג€” declared producer names + emit sets. */
   listProducers(): ReadonlyArray<ProducerInfo>
 }
 
@@ -89,7 +89,7 @@ export function createListenerRegistry(eventLog: EventLog): ListenerRegistry {
   const listeners = new Map<string, AnyListener>()
   // Per listener we may have 1..N subscriptions (multi-sub / wildcard)
   const unsubscribes = new Map<string, Array<() => void>>()
-  // Producers share the same name space as listeners — a name cannot be both.
+  // Producers share the same name space as listeners ג€” a name cannot be both.
   type InternalProducerDecl = {
     name: string
     emits: EventTypeSet
@@ -310,3 +310,4 @@ export function createListenerRegistry(eventLog: EventLog): ListenerRegistry {
 
   return { register, unregister, declareProducer, start, stop, list, listProducers }
 }
+

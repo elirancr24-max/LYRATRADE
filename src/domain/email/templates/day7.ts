@@ -1,4 +1,4 @@
-function baseHtml(content: string): string {
+﻿function baseHtml(content: string): string {
   return `<!DOCTYPE html>
 <html lang="he" dir="rtl">
 <head>
@@ -19,31 +19,32 @@ function baseHtml(content: string): string {
 <body>
   <div class="container">
     <div class="card">${content}</div>
-    <div class="footer">OpenAlice &copy; 2026 &mdash; <a href="https://app.openalice.com" style="color: #58a6ff; text-decoration: none;">app.openalice.com</a></div>
+    <div class="footer">LyraTrade &copy; 2026 &mdash; <a href="https://app.lyratrade.com" style="color: #58a6ff; text-decoration: none;">app.lyratrade.com</a></div>
   </div>
 </body>
 </html>`
 }
 
 export function renderDay7(name?: string | null): { subject: string; html: string } {
-  const greeting = name ? `שלום ${name}` : 'שלום'
-  const subject = 'גלה את מערכת האוטומציה שלך 🤖'
+  const greeting = name ? `׳©׳׳•׳ ${name}` : '׳©׳׳•׳'
+  const subject = '׳’׳׳” ׳׳× ׳׳¢׳¨׳›׳× ׳”׳׳•׳˜׳•׳׳¦׳™׳” ׳©׳׳ נ₪–'
   const html = baseHtml(`
     <h1>${greeting},</h1>
-    <p>שבוע ראשון מאחוריך! הגיע הזמן להפעיל את כוחות האוטומציה האמיתיים של OpenAlice.</p>
+    <p>׳©׳‘׳•׳¢ ׳¨׳׳©׳•׳ ׳׳׳—׳•׳¨׳™׳! ׳”׳’׳™׳¢ ׳”׳–׳׳ ׳׳”׳₪׳¢׳™׳ ׳׳× ׳›׳•׳—׳•׳× ׳”׳׳•׳˜׳•׳׳¦׳™׳” ׳”׳׳׳™׳×׳™׳™׳ ׳©׳ LyraTrade.</p>
 
     <div class="feature-block">
-      <h2>⏰ מתזמן Cron</h2>
-      <p>הגדר משימות אוטומטיות שרצות בזמנים קבועים — ניתוח שוק בכל בוקר, דוח יומי בסוף היום, או כל לוגיקה שתרצה לפי לוח זמנים גמיש.</p>
+      <h2>ג° ׳׳×׳–׳׳ Cron</h2>
+      <p>׳”׳’׳“׳¨ ׳׳©׳™׳׳•׳× ׳׳•׳˜׳•׳׳˜׳™׳•׳× ׳©׳¨׳¦׳•׳× ׳‘׳–׳׳ ׳™׳ ׳§׳‘׳•׳¢׳™׳ ג€” ׳ ׳™׳×׳•׳— ׳©׳•׳§ ׳‘׳›׳ ׳‘׳•׳§׳¨, ׳“׳•׳— ׳™׳•׳׳™ ׳‘׳¡׳•׳£ ׳”׳™׳•׳, ׳׳• ׳›׳ ׳׳•׳’׳™׳§׳” ׳©׳×׳¨׳¦׳” ׳׳₪׳™ ׳׳•׳— ׳–׳׳ ׳™׳ ׳’׳׳™׳©.</p>
     </div>
 
     <div class="feature-block">
-      <h2>💓 Heartbeat</h2>
-      <p>Alice שולחת לך עדכונים יזומים בכל פרק זמן שתבחר. ללא שאלה, ללא טריגר — היא סורקת, מנתחת, ומדווחת אוטומטית.</p>
+      <h2>נ’“ Heartbeat</h2>
+      <p>Lyra ׳©׳•׳׳—׳× ׳׳ ׳¢׳“׳›׳•׳ ׳™׳ ׳™׳–׳•׳׳™׳ ׳‘׳›׳ ׳₪׳¨׳§ ׳–׳׳ ׳©׳×׳‘׳—׳¨. ׳׳׳ ׳©׳׳׳”, ׳׳׳ ׳˜׳¨׳™׳’׳¨ ג€” ׳”׳™׳ ׳¡׳•׳¨׳§׳×, ׳׳ ׳×׳—׳×, ׳•׳׳“׳•׳•׳—׳× ׳׳•׳˜׳•׳׳˜׳™׳×.</p>
     </div>
 
-    <p>כל אלה מוגדרים בממשק פשוט אחד, ללא קוד.</p>
-    <a href="https://app.openalice.com/automation" class="cta">פתח את מרכז האוטומציה</a>
+    <p>׳›׳ ׳׳׳” ׳׳•׳’׳“׳¨׳™׳ ׳‘׳׳׳©׳§ ׳₪׳©׳•׳˜ ׳׳—׳“, ׳׳׳ ׳§׳•׳“.</p>
+    <a href="https://app.lyratrade.com/automation" class="cta">׳₪׳×׳— ׳׳× ׳׳¨׳›׳– ׳”׳׳•׳˜׳•׳׳¦׳™׳”</a>
   `)
   return { subject, html }
 }
+

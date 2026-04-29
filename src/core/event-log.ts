@@ -1,5 +1,5 @@
-/**
- * Event Log — append-only persistent event log with in-memory ring buffer.
+﻿/**
+ * Event Log ג€” append-only persistent event log with in-memory ring buffer.
  *
  * Dual-write: every append goes to disk (JSONL) AND an in-memory buffer.
  * The memory buffer holds the most recent N entries (default 500) for fast
@@ -26,7 +26,7 @@ export interface EventLogEntry<T = unknown> {
   type: string
   /** Arbitrary JSON-serializable payload. */
   payload: T
-  /** Parent event's seq — present if this event was emitted in response to another. */
+  /** Parent event's seq ג€” present if this event was emitted in response to another. */
   causedBy?: number
 }
 
@@ -352,3 +352,4 @@ async function recoverState(
 function isENOENT(err: unknown): boolean {
   return err instanceof Error && 'code' in err && (err as NodeJS.ErrnoException).code === 'ENOENT'
 }
+

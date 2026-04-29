@@ -1,8 +1,8 @@
-/**
+﻿/**
  * Persistent media store with content-addressable 3-word filenames.
  *
- * Hash file content (SHA-256) → pick 3 words from a 256-word table
- * → deterministic, short, human-readable names like `bright-ocean-leaf.png`.
+ * Hash file content (SHA-256) ג†’ pick 3 words from a 256-word table
+ * ג†’ deterministic, short, human-readable names like `bright-ocean-leaf.png`.
  *
  * Same content always maps to the same name. Files stored in `data/media/`.
  */
@@ -11,7 +11,7 @@ import { readFile, copyFile, mkdir } from 'node:fs/promises'
 import { existsSync } from 'node:fs'
 import { extname, join } from 'node:path'
 
-/** 256 short, common English words — one per byte value. */
+/** 256 short, common English words ג€” one per byte value. */
 const WORDS = [
   'ace','aim','air','ant','ape','arc','arm','art','ash','axe',
   'bag','bar','bat','bay','bed','bee','big','bit','bow','box',
@@ -54,7 +54,7 @@ function datePath(): string {
 
 /**
  * Copy a file into the persistent media store.
- * Returns the relative path (e.g. `2026-02-28/pad-red-now.png`) — caller builds the URL.
+ * Returns the relative path (e.g. `2026-02-28/pad-red-now.png`) ג€” caller builds the URL.
  */
 export async function persistMedia(filePath: string): Promise<string> {
   const dateDir = datePath()
@@ -83,3 +83,4 @@ export async function persistMedia(filePath: string): Promise<string> {
 export function resolveMediaPath(name: string): string {
   return join(MEDIA_DIR, name)
 }
+

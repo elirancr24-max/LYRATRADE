@@ -5,7 +5,7 @@
       "dependsOn": ["^build"],
       "outputs": ["dist/**"]
     },
-    "open-alice-ui#build": {
+    "lyra-trade-ui#build": {
       "dependsOn": [],
       "outputs": []
     }

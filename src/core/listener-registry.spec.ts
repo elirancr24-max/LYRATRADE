@@ -1,4 +1,4 @@
-import { describe, it, expect, beforeEach, afterEach } from 'vitest'
+﻿import { describe, it, expect, beforeEach, afterEach } from 'vitest'
 import { randomUUID } from 'node:crypto'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
@@ -613,7 +613,7 @@ describe('ListenerRegistry', () => {
       handle.dispose()
       expect(registry.listProducers()).toHaveLength(0)
 
-      // Name is free again — can re-declare (or register as listener)
+      // Name is free again ג€” can re-declare (or register as listener)
       registry.declareProducer({ name: 'cron-engine', emits: ['cron.fire'] as const })
       expect(registry.listProducers()).toHaveLength(1)
     })
@@ -628,3 +628,4 @@ describe('ListenerRegistry', () => {
     })
   })
 })
+

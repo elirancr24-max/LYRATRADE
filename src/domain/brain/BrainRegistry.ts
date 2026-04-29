@@ -1,8 +1,8 @@
-/**
- * BrainRegistry — per-user Brain instances for the SaaS multi-tenant build.
+﻿/**
+ * BrainRegistry ג€” per-user Brain instances for the SaaS multi-tenant build.
  *
  * In file mode the server has one Brain instance (created in main.ts).
- * In Supabase mode there can be many users — each gets their own Brain,
+ * In Supabase mode there can be many users ג€” each gets their own Brain,
  * loaded lazily on first request and evicted after a TTL.
  *
  * Eviction is TTL-based (default 30 s idle). A user's Brain is removed
@@ -96,3 +96,4 @@ export class BrainRegistry {
     }, TTL_MS)
   }
 }
+

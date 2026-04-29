@@ -1,4 +1,4 @@
-/**
+﻿/**
  * SDK Commodity Client
  *
  * Drop-in replacement for OpenBBCommodityClient.
@@ -7,7 +7,7 @@
  * "No SDK route for: /commodity/..." until the corresponding fetchers are added.
  */
 
-import type { CommoditySpotPriceData, PetroleumStatusReportData, ShortTermEnergyOutlookData } from '@traderalice/opentypebb'
+import type { CommoditySpotPriceData, PetroleumStatusReportData, ShortTermEnergyOutlookData } from '@lyratrade/opentypebb'
 import { SDKBaseClient } from './base-client.js'
 
 export class SDKCommodityClient extends SDKBaseClient {
@@ -35,3 +35,4 @@ export class SDKCommodityClient extends SDKBaseClient {
     return this.request('/weather_bulletins', params)
   }
 }
+

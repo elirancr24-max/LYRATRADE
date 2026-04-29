@@ -1,4 +1,4 @@
-import { Hono } from 'hono'
+﻿import { Hono } from 'hono'
 import type { EngineContext } from '../../../core/types.js'
 import type { AgentEventMap } from '../../../core/agent-event.js'
 import { AgentEvents } from '../../../core/agent-event.js'
@@ -8,10 +8,10 @@ import { AgentEvents } from '../../../core/agent-event.js'
  *
  * Returns the static shape of the agent's event-driven nervous system:
  * every known event type (with `external` + optional `description`), every
- * declared producer (pure event source — no subscribes), and every registered
+ * declared producer (pure event source ג€” no subscribes), and every registered
  * listener (with its subscribes set, declared emits, and wildcard flags).
  *
- * Also returns `eventCounts` — how many times each event type fired in the
+ * Also returns `eventCounts` ג€” how many times each event type fired in the
  * most-recent ring-buffer window (up to 500 entries, capped at 24 h).
  * The frontend uses this to render activity badges on event nodes.
  */
@@ -56,3 +56,4 @@ export function createTopologyRoutes(ctx: EngineContext) {
 
   return app
 }
+

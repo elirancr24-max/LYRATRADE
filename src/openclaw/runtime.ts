@@ -1,4 +1,4 @@
-import { clearActiveProgressLine } from "./terminal/progress-line.js";
+﻿import { clearActiveProgressLine } from "./terminal/progress-line.js";
 import { restoreTerminalState } from "./terminal/restore.js";
 
 export type RuntimeEnv = {
@@ -55,3 +55,4 @@ export function createNonExitingRuntime(): RuntimeEnv {
     },
   };
 }
+

@@ -1,26 +1,26 @@
-/**
+﻿/**
  * Contract resolution helpers for CCXT exchanges.
  *
- * Pure functions parameterized by (markets, exchangeName) —
+ * Pure functions parameterized by (markets, exchangeName) ג€”
  * no dependency on the CcxtBroker instance.
  *
  * aliceId format: "{exchange}-{encodedSymbol}"
- * where encodedSymbol = market.symbol with / → _ and : → .
+ * where encodedSymbol = market.symbol with / ג†’ _ and : ג†’ .
  * e.g. "bybit-ETH_USDT.USDT" for "ETH/USDT:USDT"
  */
 
-import { Contract, OrderState } from '@traderalice/ibkr'
+import { Contract, OrderState } from '@lyratrade/ibkr'
 import '../../contract-ext.js'
 import type { CcxtMarket } from './ccxt-types.js'
 
 // ---- Symbol encoding for aliceId ----
 
-/** CCXT symbol → aliceId suffix (escape / and :) */
+/** CCXT symbol ג†’ aliceId suffix (escape / and :) */
 export function encodeSymbol(symbol: string): string {
   return symbol.replace(/\//g, '_').replace(/:/g, '.')
 }
 
-/** aliceId suffix → CCXT symbol (unescape) */
+/** aliceId suffix ג†’ CCXT symbol (unescape) */
 export function decodeSymbol(encoded: string): string {
   return encoded.replace(/_/g, '/').replace(/\./g, ':')
 }
@@ -56,7 +56,7 @@ export function makeOrderState(ccxtStatus: string | undefined): OrderState {
   return s
 }
 
-// ---- Contract ↔ CCXT symbol conversion ----
+// ---- Contract ג†” CCXT symbol conversion ----
 
 /**
  * Convert a CcxtMarket to an IBKR Contract.
@@ -73,7 +73,7 @@ export function marketToContract(market: CcxtMarket, exchangeName: string): Cont
   return c
 }
 
-/** Parse aliceId → CCXT unified symbol. */
+/** Parse aliceId ג†’ CCXT unified symbol. */
 export function aliceIdToCcxt(aliceId: string, exchangeName: string): string | null {
   const prefix = `${exchangeName}-`
   if (!aliceId.startsWith(prefix)) return null
@@ -82,7 +82,7 @@ export function aliceIdToCcxt(aliceId: string, exchangeName: string): string | n
 
 /**
  * Resolve a Contract to a CCXT symbol for API calls.
- * Tries: localSymbol → symbol as CCXT key → search by base+secType.
+ * Tries: localSymbol ג†’ symbol as CCXT key ג†’ search by base+secType.
  * aliceId is managed by UTA layer; broker uses localSymbol/symbol for resolution.
  */
 export function contractToCcxt(
@@ -105,7 +105,7 @@ export function contractToCcxt(
     const candidates = resolveContractSync(contract, markets)
     if (candidates.length === 1) return candidates[0]
     if (candidates.length > 1) {
-      // Ambiguous — caller should have resolved first
+      // Ambiguous ג€” caller should have resolved first
       return null
     }
   }
@@ -144,3 +144,4 @@ export function resolveContractSync(
 
   return results
 }
+

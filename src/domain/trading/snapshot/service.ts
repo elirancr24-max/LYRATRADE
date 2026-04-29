@@ -1,8 +1,8 @@
-/**
- * Snapshot service — orchestrates builder + store.
+﻿/**
+ * Snapshot service ג€” orchestrates builder + store.
  *
  * Only persists snapshots with real data. If the builder returns null
- * (offline, network error), the snapshot is skipped — never stored.
+ * (offline, network error), the snapshot is skipped ג€” never stored.
  * takeAllSnapshots retries failed accounts once after a short delay.
  *
  * Store instances are cached per account to ensure writes are serialized.
@@ -51,7 +51,7 @@ export function createSnapshotService(deps: {
         const snapshot = await buildSnapshot(uta, trigger)
 
         if (!snapshot) {
-          // Builder couldn't get real data — skip, don't store
+          // Builder couldn't get real data ג€” skip, don't store
           await eventLog?.append('snapshot.skipped', {
             accountId,
             trigger,
@@ -78,7 +78,7 @@ export function createSnapshotService(deps: {
     async takeAllSnapshots(trigger) {
       const accounts = accountManager.resolve()
 
-      // First round — try all accounts
+      // First round ג€” try all accounts
       const results = await Promise.allSettled(
         accounts.map(async uta => ({
           id: uta.id,
@@ -110,3 +110,4 @@ export function createSnapshotService(deps: {
     },
   }
 }
+

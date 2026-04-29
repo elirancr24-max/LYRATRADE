@@ -1,4 +1,4 @@
-/**
+﻿/**
  * Stub: config/sessions.ts
  * Upstream: openclaw/src/config/sessions.ts
  * Only the SessionEntry type is used (by gateway/session-utils.types.ts).
@@ -12,3 +12,4 @@ export type SessionEntry = {
   spawnDepth?: number;
   [key: string]: unknown;
 };
+

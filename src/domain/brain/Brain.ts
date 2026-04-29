@@ -1,7 +1,7 @@
-/**
+﻿/**
  * Brain - Git-like log of frontal-lobe updates
  *
- * Single-purpose now (emotion dimension was removed — see types.ts). Each
+ * Single-purpose now (emotion dimension was removed ג€” see types.ts). Each
  * `updateFrontalLobe` creates a commit so we can surface "when was this
  * written" context when injecting the note back into the system prompt.
  */
@@ -83,7 +83,7 @@ export class Brain {
     const brain = new Brain(config, {
       frontalLobe: state.state?.frontalLobe ?? '',
     });
-    // Legacy data may contain emotion-type commits — strip them so downstream
+    // Legacy data may contain emotion-type commits ג€” strip them so downstream
     // code (log viewer, timestamp queries) sees a uniform shape.
     brain.commits = (state.commits ?? []).filter((c) => c.type === 'frontal_lobe');
     const lastSurviving = brain.commits.at(-1);
@@ -117,3 +117,4 @@ export class Brain {
     this.config.onCommit?.(this.exportState());
   }
 }
+

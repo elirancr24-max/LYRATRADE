@@ -1,9 +1,9 @@
-/**
- * Listener — a "pointer" on the event tape.
+﻿/**
+ * Listener ג€” a "pointer" on the event tape.
  *
  * Each listener declares what set of event types can trigger it (`subscribes`)
  * and what set of event types it may emit (`emits`). Both sides share the
- * same grammar — a single type, an enumerated tuple, or the wildcard '*' —
+ * same grammar ג€” a single type, an enumerated tuple, or the wildcard '*' ג€”
  * which keeps input/output symmetric.
  *
  * The Registry passes a `ListenerContext` into `handle()` that:
@@ -51,7 +51,7 @@ export type EntryFor<Sub> =
 // ==================== Emit signature (constrained by `emits`) ====================
 
 /** Expands a declared emit set into the ctx.emit signature.
- *  Wrapped in `[...]` to prevent distribution over unions — we want
+ *  Wrapped in `[...]` to prevent distribution over unions ג€” we want
  *  a single function signature, not a union of them. */
 export type EmitSignature<Emit> =
   [Emit] extends [keyof AgentEventMap]
@@ -83,10 +83,10 @@ export type EmitSignature<Emit> =
 export interface ListenerContext<
   Emit extends EventTypeSet | undefined = EventTypeSet | undefined,
 > {
-  /** Normalized subscribes set — always a readonly array. */
+  /** Normalized subscribes set ג€” always a readonly array. */
   readonly subscribes: ReadonlyArray<keyof AgentEventMap>
 
-  /** Normalized emits set — always a readonly array (empty if listener emits nothing). */
+  /** Normalized emits set ג€” always a readonly array (empty if listener emits nothing). */
   readonly emits: ReadonlyArray<keyof AgentEventMap>
 
   /** Type-constrained emitter. `causedBy` defaults to the currently-handled entry's seq. */
@@ -119,3 +119,4 @@ export interface Listener<
     ctx: ListenerContext<Emit>,
   ): Promise<void>
 }
+

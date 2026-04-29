@@ -1,9 +1,9 @@
-/**
- * UTA — IBKR paper lifecycle e2e.
+﻿/**
+ * UTA ג€” IBKR paper lifecycle e2e.
  *
  * Two groups:
- * - Order lifecycle (any time): limit order stage → commit → push → cancel
- * - Full fill flow (market hours): market order → fill → verify → close
+ * - Order lifecycle (any time): limit order stage ג†’ commit ג†’ push ג†’ cancel
+ * - Full fill flow (market hours): market order ג†’ fill ג†’ verify ג†’ close
  *
  * Run: pnpm test:e2e
  */
@@ -32,10 +32,10 @@ beforeAll(async () => {
 
 // ==================== Order lifecycle (any time) ====================
 
-describe('UTA — IBKR order lifecycle', () => {
+describe('UTA ג€” IBKR order lifecycle', () => {
   beforeEach(({ skip }) => { if (!uta) skip('no IBKR paper account') })
 
-  it('limit order: stage → commit → push → cancel', async () => {
+  it('limit order: stage ג†’ commit ג†’ push ג†’ cancel', async () => {
     // Discover AAPL contract to get conId-based aliceId
     const results = await broker!.searchContracts('AAPL')
     expect(results.length).toBeGreaterThan(0)
@@ -81,7 +81,7 @@ describe('UTA — IBKR order lifecycle', () => {
 
 // ==================== TPSL param pass-through (any time) ====================
 
-describe('UTA — IBKR TPSL pass-through', () => {
+describe('UTA ג€” IBKR TPSL pass-through', () => {
   beforeEach(({ skip }) => { if (!uta) skip('no IBKR paper account') })
 
   it('tpsl param does not break order placement', async () => {
@@ -89,7 +89,7 @@ describe('UTA — IBKR TPSL pass-through', () => {
     const nativeKey = broker!.getNativeKey(results[0].contract)
     const aliceId = `${uta!.id}|${nativeKey}`
 
-    // Stage limit order with TPSL — IBKR ignores tpsl but it should not error
+    // Stage limit order with TPSL ג€” IBKR ignores tpsl but it should not error
     uta!.stagePlaceOrder({
       aliceId, symbol: 'AAPL', action: 'BUY', orderType: 'LMT',
       lmtPrice: 1.00, totalQuantity: 1, tif: 'GTC',
@@ -112,13 +112,13 @@ describe('UTA — IBKR TPSL pass-through', () => {
 
 // ==================== Full fill flow (market hours only) ====================
 
-describe('UTA — IBKR fill flow (AAPL)', () => {
+describe('UTA ג€” IBKR fill flow (AAPL)', () => {
   beforeEach(({ skip }) => {
     if (!uta) skip('no IBKR paper account')
     if (!marketOpen) skip('market closed')
   })
 
-  it('buy → sync → verify → close → sync → verify', async () => {
+  it('buy ג†’ sync ג†’ verify ג†’ close ג†’ sync ג†’ verify', async () => {
     // Discover AAPL contract to get conId-based aliceId
     const results = await broker!.searchContracts('AAPL')
     const nativeKey = broker!.getNativeKey(results[0].contract)
@@ -187,3 +187,4 @@ describe('UTA — IBKR fill flow (AAPL)', () => {
     expect(uta!.log().length).toBeGreaterThanOrEqual(2)
   }, 60_000)
 })
+

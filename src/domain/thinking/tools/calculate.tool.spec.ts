@@ -1,4 +1,4 @@
-import { describe, it, expect } from 'vitest';
+﻿import { describe, it, expect } from 'vitest';
 import { calculate } from './calculate.tool';
 
 describe('calculate tool', () => {
@@ -71,3 +71,4 @@ describe('calculate tool', () => {
     });
   });
 });
+

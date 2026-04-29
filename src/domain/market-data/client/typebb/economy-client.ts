@@ -1,4 +1,4 @@
-/**
+﻿/**
  * SDK Economy Client
  *
  * Drop-in replacement for OpenBBEconomyClient.
@@ -19,7 +19,7 @@ import type {
   EconomicConditionsChicagoData, ManufacturingOutlookTexasData, ManufacturingOutlookNYData,
   NonfarmPayrollsData, InflationExpectationsData,
   PortInfoData, PortVolumeData, ChokepointInfoData, ChokepointVolumeData,
-} from '@traderalice/opentypebb'
+} from '@lyratrade/opentypebb'
 
 export class SDKEconomyClient extends SDKBaseClient {
   // ==================== Core ====================
@@ -200,3 +200,4 @@ export class SDKEconomyClient extends SDKBaseClient {
     return this.request<ChokepointVolumeData>('/shipping/chokepoint_volume', params)
   }
 }
+

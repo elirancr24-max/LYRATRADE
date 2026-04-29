@@ -1,5 +1,5 @@
-/**
- * UnifiedTradingAccount (UTA) — the business entity for trading.
+﻿/**
+ * UnifiedTradingAccount (UTA) ג€” the business entity for trading.
  *
  * Owns: broker connection (IBroker), operation history (TradingGit), and strategy guards.
  * AI and frontend interact with this class, never with IBroker directly.
@@ -8,7 +8,7 @@
  */
 
 import Decimal from 'decimal.js'
-import { Contract, Order, ContractDescription, ContractDetails, UNSET_DECIMAL } from '@traderalice/ibkr'
+import { Contract, Order, ContractDescription, ContractDetails, UNSET_DECIMAL } from '@lyratrade/ibkr'
 import { BrokerError, type IBroker, type AccountInfo, type Position, type OpenOrder, type PlaceOrderResult, type Quote, type MarketClock, type AccountCapabilities, type BrokerHealth, type BrokerHealthInfo, type TpSlParams } from './brokers/types.js'
 import { TradingGit } from './git/TradingGit.js'
 import type {
@@ -167,7 +167,7 @@ export class UnifiedTradingAccount {
       ? TradingGit.restore(options.savedState, gitConfig)
       : new TradingGit(gitConfig)
 
-    // Kick off broker connection asynchronously — UTA is usable immediately,
+    // Kick off broker connection asynchronously ג€” UTA is usable immediately,
     // broker queries will fail (tracked by health) until init succeeds.
     const p = this._connect()
     // Silence unhandled rejection in fire-and-forget path.
@@ -207,7 +207,7 @@ export class UnifiedTradingAccount {
     }
   }
 
-  /** Initial broker connection — fire-and-forget from constructor. */
+  /** Initial broker connection ג€” fire-and-forget from constructor. */
   private async _connect(): Promise<void> {
     try {
       await this.broker.init()
@@ -218,7 +218,7 @@ export class UnifiedTradingAccount {
     } catch (err) {
       const msg = err instanceof Error ? err.message : String(err)
       if (err instanceof BrokerError && err.permanent) {
-        console.warn(`UTA[${this.id}]: disabled — ${msg}`)
+        console.warn(`UTA[${this.id}]: disabled ג€” ${msg}`)
         this._disabled = true
         this._lastError = msg
         this._emitHealthChange()
@@ -307,7 +307,7 @@ export class UnifiedTradingAccount {
       } catch (err) {
         const msg = err instanceof Error ? err.message : String(err)
         if (err instanceof BrokerError && err.permanent) {
-          console.warn(`UTA[${this.id}]: disabled — ${msg}`)
+          console.warn(`UTA[${this.id}]: disabled ג€” ${msg}`)
           this._disabled = true
           this._recovering = false
           this._emitHealthChange()
@@ -327,7 +327,7 @@ export class UnifiedTradingAccount {
     contract.aliceId = `${this.id}|${nativeKey}`
   }
 
-  /** Parse aliceId → { utaId, nativeKey }, or null if invalid. */
+  /** Parse aliceId ג†’ { utaId, nativeKey }, or null if invalid. */
   static parseAliceId(aliceId: string): { utaId: string; nativeKey: string } | null {
     const sep = aliceId.indexOf('|')
     if (sep === -1) return null
@@ -337,7 +337,7 @@ export class UnifiedTradingAccount {
   // ==================== Stage operations ====================
 
   stagePlaceOrder(params: StagePlaceOrderParams): AddResult {
-    // Resolve aliceId → full contract via broker (fills secType, exchange, currency, conId, etc.)
+    // Resolve aliceId ג†’ full contract via broker (fills secType, exchange, currency, conId, etc.)
     const parsed = UnifiedTradingAccount.parseAliceId(params.aliceId)
     if (!parsed) {
       throw new Error(`Invalid aliceId "${params.aliceId}". Use searchContracts to get a valid contract identifier (expected format: "accountId|nativeKey").`)
@@ -448,7 +448,7 @@ export class UnifiedTradingAccount {
       return { hash: '', updatedCount: 0, updates: [] }
     }
 
-    // Optional delay — gives exchange APIs time to settle before querying
+    // Optional delay ג€” gives exchange APIs time to settle before querying
     if (opts?.delayMs) await new Promise(r => setTimeout(r, opts.delayMs))
 
     const updates: OrderStatusUpdate[] = []
@@ -561,3 +561,4 @@ export class UnifiedTradingAccount {
     return this.broker.close()
   }
 }
+

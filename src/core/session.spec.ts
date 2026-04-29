@@ -1,4 +1,4 @@
-import { describe, it, expect, beforeEach, afterEach } from 'vitest'
+﻿import { describe, it, expect, beforeEach, afterEach } from 'vitest'
 import { toModelMessages, toTextHistory, toChatHistory, SessionStore, MemorySessionStore, type SessionEntry, type ContentBlock } from './session.js'
 import { mkdtemp, rm } from 'node:fs/promises'
 import { join } from 'node:path'
@@ -137,9 +137,9 @@ describe('toModelMessages', () => {
         { type: 'tool_use', id: 'w1', name: 'WeatherLookup', input: { city: 'NYC' } },
       ]),
       userBlocks([
-        { type: 'tool_result', tool_use_id: 'w1', content: '72°F sunny' },
+        { type: 'tool_result', tool_use_id: 'w1', content: '72ֲ°F sunny' },
       ]),
-      assistantText('It is 72°F and sunny in NYC.'),
+      assistantText('It is 72ֲ°F and sunny in NYC.'),
     ])
     expect(msgs).toHaveLength(4)
     expect(msgs[0].role).toBe('user')
@@ -156,7 +156,7 @@ describe('toModelMessages', () => {
         { type: 'tool_use', id: 't1', name: 'ToolA', input: {} },
         { type: 'tool_use', id: 't2', name: 'ToolB', input: {} },
       ]),
-      // Only t1 has a result — t2 is orphaned (e.g. session interrupted)
+      // Only t1 has a result ג€” t2 is orphaned (e.g. session interrupted)
       userBlocks([
         { type: 'tool_result', tool_use_id: 't1', content: 'result A' },
       ]),
@@ -272,7 +272,7 @@ describe('toChatHistory', () => {
   it('should pair tool_use with tool_result from next entry', () => {
     const items = toChatHistory([
       assistantBlocks([
-        { type: 'tool_use', id: 't1', name: 'mcp__open-alice__Read', input: { path: '/tmp' } },
+        { type: 'tool_use', id: 't1', name: 'mcp__lyra-trade__Read', input: { path: '/tmp' } },
       ]),
       userBlocks([
         { type: 'tool_result', tool_use_id: 't1', content: 'file contents here' },
@@ -310,7 +310,7 @@ describe('toChatHistory', () => {
         { type: 'tool_use', id: 't1', name: 'Search', input: { q: 'test' } },
       ]),
     ])
-    // Should produce text before tool_calls (边想边做)
+    // Should produce text before tool_calls (ט¾¹זƒ³ט¾¹ו)
     expect(items).toHaveLength(2)
     expect(items[0].kind).toBe('text')
     expect(items[1].kind).toBe('tool_calls')
@@ -497,3 +497,4 @@ describe('SessionStore', () => {
     expect(await store.readAll()).toEqual([])
   })
 })
+

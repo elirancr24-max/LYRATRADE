@@ -1,6 +1,6 @@
 {
-  "name": "OpenAlice",
-  "short_name": "OpenAlice",
+  "name": "LyraTrade",
+  "short_name": "LyraTrade",
   "description": "סוכן מסחר AI — AI Trading Agent",
   "start_url": "/",
   "display": "standalone",

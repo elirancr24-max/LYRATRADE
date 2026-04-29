@@ -1,9 +1,9 @@
-/**
- * UTA — Alpaca paper lifecycle e2e.
+﻿/**
+ * UTA ג€” Alpaca paper lifecycle e2e.
  *
  * Two groups:
- * - Order lifecycle (any time): limit order stage → commit → push → cancel
- * - Full fill flow (market hours): market order → fill → verify → close
+ * - Order lifecycle (any time): limit order stage ג†’ commit ג†’ push ג†’ cancel
+ * - Full fill flow (market hours): market order ג†’ fill ג†’ verify ג†’ close
  *
  * Run: pnpm test:e2e
  */
@@ -32,10 +32,10 @@ beforeAll(async () => {
 
 // ==================== Order lifecycle (any time) ====================
 
-describe('UTA — Alpaca order lifecycle', () => {
+describe('UTA ג€” Alpaca order lifecycle', () => {
   beforeEach(({ skip }) => { if (!uta) skip('no Alpaca paper account') })
 
-  it('limit order: stage → commit → push → cancel', async () => {
+  it('limit order: stage ג†’ commit ג†’ push ג†’ cancel', async () => {
     const nativeKey = broker!.getNativeKey({ symbol: 'AAPL' } as any)
     const aliceId = `${uta!.id}|${nativeKey}`
 
@@ -77,13 +77,13 @@ describe('UTA — Alpaca order lifecycle', () => {
 
 // ==================== TPSL bracket order (market hours only) ====================
 
-describe('UTA — Alpaca TPSL bracket', () => {
+describe('UTA ג€” Alpaca TPSL bracket', () => {
   beforeEach(({ skip }) => {
     if (!uta) skip('no Alpaca paper account')
     if (!marketOpen) skip('market closed')
   })
 
-  it('market buy with TPSL → getOrder returns bracket legs', async () => {
+  it('market buy with TPSL ג†’ getOrder returns bracket legs', async () => {
     const nativeKey = broker!.getNativeKey({ symbol: 'AAPL' } as any)
     const aliceId = `${uta!.id}|${nativeKey}`
 
@@ -111,7 +111,7 @@ describe('UTA — Alpaca TPSL bracket', () => {
       console.log('  NOTE: Alpaca did not return legs on fetched bracket order')
     }
 
-    // Clean up — cancel the bracket legs then close position
+    // Clean up ג€” cancel the bracket legs then close position
     uta!.stageClosePosition({ aliceId, qty: 1 })
     uta!.commit('e2e: close TPSL AAPL')
     await uta!.push()
@@ -120,13 +120,13 @@ describe('UTA — Alpaca TPSL bracket', () => {
 
 // ==================== Full fill flow (market hours only) ====================
 
-describe('UTA — Alpaca fill flow (AAPL)', () => {
+describe('UTA ג€” Alpaca fill flow (AAPL)', () => {
   beforeEach(({ skip }) => {
     if (!uta) skip('no Alpaca paper account')
     if (!marketOpen) skip('market closed')
   })
 
-  it('buy → sync → verify → close → sync → verify', async () => {
+  it('buy ג†’ sync ג†’ verify ג†’ close ג†’ sync ג†’ verify', async () => {
     const nativeKey = broker!.getNativeKey({ symbol: 'AAPL' } as any)
     const aliceId = `${uta!.id}|${nativeKey}`
 
@@ -191,3 +191,4 @@ describe('UTA — Alpaca fill flow (AAPL)', () => {
     expect(uta!.log().length).toBeGreaterThanOrEqual(2)
   }, 60_000)
 })
+

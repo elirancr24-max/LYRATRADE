@@ -1,9 +1,9 @@
-/**
- * Session compaction — modeled after Claude Code CLI's internal compact mechanism.
+﻿/**
+ * Session compaction ג€” modeled after Claude Code CLI's internal compact mechanism.
  *
  * Two-phase approach:
  *   1. Microcompact: strip large old tool results (no LLM call, in-memory only)
- *   2. Full compact:  LLM summarization → compact_boundary + summary written to JSONL
+ *   2. Full compact:  LLM summarization ג†’ compact_boundary + summary written to JSONL
  *
  * The caller decides which model to use for summarization by providing a `summarize` function.
  */
@@ -234,9 +234,9 @@ export interface CompactionResult {
 /**
  * Check if compaction is needed and perform it.
  *
- * - If below threshold → returns { compacted: false, method: 'none' }
- * - If microcompact is enough → returns microcompacted entries (in-memory, not written to disk)
- * - If full compact needed → writes boundary + summary to JSONL, future readActive() will pick them up
+ * - If below threshold ג†’ returns { compacted: false, method: 'none' }
+ * - If microcompact is enough ג†’ returns microcompacted entries (in-memory, not written to disk)
+ * - If full compact needed ג†’ writes boundary + summary to JSONL, future readActive() will pick them up
  */
 export async function compactIfNeeded(
   session: ISessionStore,
@@ -257,7 +257,7 @@ export async function compactIfNeeded(
   // Phase 1: try microcompact
   const { entries: microcompacted, savedTokens } = microcompact(activeEntries, config)
   if (savedTokens >= MIN_MICROCOMPACT_SAVINGS && estimateSessionTokens(microcompacted) < threshold) {
-    console.log(`compaction: microcompact saved ~${savedTokens} tokens (${currentTokens} → ${estimateSessionTokens(microcompacted)} tokens, ${activeEntries.length} entries)`)
+    console.log(`compaction: microcompact saved ~${savedTokens} tokens (${currentTokens} ג†’ ${estimateSessionTokens(microcompacted)} tokens, ${activeEntries.length} entries)`)
     return { compacted: true, method: 'microcompact', activeEntries: microcompacted }
   }
 
@@ -273,7 +273,7 @@ export async function compactIfNeeded(
   await session.appendRaw(boundary)
   await session.appendRaw(summary)
 
-  console.log(`compaction: full compact done. ${activeEntries.length} entries → summary`)
+  console.log(`compaction: full compact done. ${activeEntries.length} entries ג†’ summary`)
   return { compacted: true, method: 'full' }
 }
 
@@ -303,6 +303,7 @@ export async function forceCompact(
   await session.appendRaw(boundary)
   await session.appendRaw(summary)
 
-  console.log(`compaction: manual compact done. ${activeEntries.length} entries → summary`)
+  console.log(`compaction: manual compact done. ${activeEntries.length} entries ג†’ summary`)
   return { preTokens: currentTokens }
 }
+

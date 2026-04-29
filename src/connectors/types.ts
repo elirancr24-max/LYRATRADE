@@ -1,4 +1,4 @@
-import type { MediaAttachment } from '../core/types.js'
+﻿import type { MediaAttachment } from '../core/types.js'
 import type { StreamableResult } from '../core/ai-provider-manager.js'
 
 // ==================== Send Types ====================
@@ -56,3 +56,4 @@ export interface Connector {
    */
   sendStream?(stream: StreamableResult, meta?: Pick<SendPayload, 'kind' | 'source'>): Promise<SendResult>
 }
+

@@ -1,4 +1,4 @@
-import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest'
+﻿import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest'
 import { join } from 'node:path'
 import { tmpdir } from 'node:os'
 import { randomUUID } from 'node:crypto'
@@ -388,7 +388,7 @@ describe('ConnectorCenter', () => {
       cc.stop()
       expect(listenerRegistry.listProducers().some((p) => p.name === 'connectors')).toBe(false)
 
-      // Name is free — a fresh center on the same registry can be constructed again
+      // Name is free ג€” a fresh center on the same registry can be constructed again
       const cc2 = new ConnectorCenter({ eventLog, listenerRegistry })
       expect(listenerRegistry.listProducers().some((p) => p.name === 'connectors')).toBe(true)
       cc2.stop()
@@ -424,3 +424,4 @@ describe('ConnectorCenter', () => {
     })
   })
 })
+

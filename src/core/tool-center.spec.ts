@@ -1,4 +1,4 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest'
+﻿import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { ToolCenter } from './tool-center.js'
 import type { Tool } from 'ai'
 
@@ -147,3 +147,4 @@ describe('ToolCenter', () => {
     })
   })
 })
+

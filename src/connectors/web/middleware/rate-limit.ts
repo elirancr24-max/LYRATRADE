@@ -1,4 +1,4 @@
-/**
+﻿/**
  * Per-user message quota middleware.
  *
  * Applies only to POST /api/chat. Uses an in-memory sliding-window counter
@@ -32,7 +32,7 @@ export const DAILY_QUOTA: Record<UserRole, number> = {
 
 interface Counter {
   count: number
-  resetAt: number // epoch ms — midnight UTC of current day
+  resetAt: number // epoch ms ג€” midnight UTC of current day
 }
 
 const counters = new Map<string, Counter>()
@@ -111,3 +111,4 @@ export const rateLimitChat = createMiddleware(async (c, next) => {
     counter.count++
   }
 })
+

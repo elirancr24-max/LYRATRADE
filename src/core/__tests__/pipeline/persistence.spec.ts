@@ -1,5 +1,5 @@
-/**
- * A. AgentCenter — Session Persistence Tests
+﻿/**
+ * A. AgentCenter ג€” Session Persistence Tests
  *
  * Verifies that all event types (text, tool_use, tool_result, media)
  * are correctly persisted to the session store with proper providerTag,
@@ -56,7 +56,7 @@ function blocksOf(entry: SessionEntry): ContentBlock[] {
 
 // ==================== Tests ====================
 
-describe('AgentCenter — session persistence', () => {
+describe('AgentCenter ג€” session persistence', () => {
   beforeEach(() => {
     vi.clearAllMocks()
   })
@@ -87,9 +87,9 @@ describe('AgentCenter — session persistence', () => {
   it('A2: tool loop persists intermediate tool_use/tool_result + final text', async () => {
     const provider = new FakeProvider([
       toolUseEvent('t1', 'get_weather', { city: 'Tokyo' }),
-      toolResultEvent('t1', '72°F'),
-      textEvent('The weather is 72°F'),
-      doneEvent('The weather is 72°F'),
+      toolResultEvent('t1', '72ֲ°F'),
+      textEvent('The weather is 72ֲ°F'),
+      doneEvent('The weather is 72ֲ°F'),
     ])
     const ac = makeAgentCenter(provider)
     const session = new MemorySessionStore()
@@ -111,7 +111,7 @@ describe('AgentCenter — session persistence', () => {
     expect(blocksOf(toolResultEntry!)[0]).toEqual({
       type: 'tool_result',
       tool_use_id: 't1',
-      content: '72°F',
+      content: '72ֲ°F',
     })
 
     // Intermediate tool_use + final text = 2 assistant entries
@@ -127,7 +127,7 @@ describe('AgentCenter — session persistence', () => {
     })
 
     const finalEntry = assistants[assistants.length - 1]
-    expect(blocksOf(finalEntry)).toEqual([{ type: 'text', text: 'The weather is 72°F' }])
+    expect(blocksOf(finalEntry)).toEqual([{ type: 'text', text: 'The weather is 72ֲ°F' }])
   })
 
   it('A3: multi-turn tools produce correct flush ordering', async () => {
@@ -293,7 +293,7 @@ describe('AgentCenter — session persistence', () => {
 
     const toolResultBlock = blocksOf(toolResultEntry!).find(b => b.type === 'tool_result')!
     const parsed = JSON.parse((toolResultBlock as { content: string }).content)
-    expect(parsed[0]).toEqual({ type: 'text', text: '[Image saved to disk — use Read tool to view the file]' })
+    expect(parsed[0]).toEqual({ type: 'text', text: '[Image saved to disk ג€” use Read tool to view the file]' })
     expect(parsed[1]).toEqual({ type: 'text', text: 'Screenshot captured' })
   })
 
@@ -337,7 +337,7 @@ describe('AgentCenter — session persistence', () => {
 
     const assistants = assistantEntries(await session.readAll())
 
-    // Only one assistant entry — the authoritative final text (no duplicate intermediate flush)
+    // Only one assistant entry ג€” the authoritative final text (no duplicate intermediate flush)
     expect(assistants).toHaveLength(1)
     expect(blocksOf(assistants[0])).toEqual([{ type: 'text', text: 'first second third' }])
   })
@@ -418,7 +418,7 @@ describe('AgentCenter — session persistence', () => {
       (u.message.content as ContentBlock[]).some(b => b.type === 'tool_result'),
     )
 
-    // All 3 results must be in a single user message — not 3 separate ones.
+    // All 3 results must be in a single user message ג€” not 3 separate ones.
     // This is required by Vercel AI SDK: toModelMessages() will throw
     // MissingToolResultsError if results are spread across multiple messages.
     expect(toolResultEntries).toHaveLength(1)
@@ -438,7 +438,7 @@ describe('AgentCenter — session persistence', () => {
     // Simulates fixed ClaudeCode/AgentSdk provider behavior:
     // - tool_result content contains MEDIA marker (raw content passed through)
     // - done event carries empty media (provider does NOT extract from tool_result)
-    // AgentCenter is the sole extractor — must call persistMedia exactly once.
+    // AgentCenter is the sole extractor ג€” must call persistMedia exactly once.
     const provider = new FakeProvider([
       toolUseEvent('t1', 'browser', {}),
       toolResultEvent('t1', toolResultContent),
@@ -450,7 +450,7 @@ describe('AgentCenter — session persistence', () => {
 
     await ac.askWithSession('take screenshot', session)
 
-    // persistMedia must be called exactly once — single extraction path
+    // persistMedia must be called exactly once ג€” single extraction path
     expect(vi.mocked(persistMedia)).toHaveBeenCalledTimes(1)
 
     const assistants = assistantEntries(await session.readAll())
@@ -489,3 +489,4 @@ describe('AgentCenter — session persistence', () => {
     }
   })
 })
+

@@ -1,7 +1,7 @@
-/**
- * UTA e2e — Trading-as-Git lifecycle against Bybit demo (crypto perps).
+﻿/**
+ * UTA e2e ג€” Trading-as-Git lifecycle against Bybit demo (crypto perps).
  *
- * Tests: stage → commit → push → sync → reject → log
+ * Tests: stage ג†’ commit ג†’ push ג†’ sync ג†’ reject ג†’ log
  * Crypto markets are 24/7, so this test is always runnable.
  *
  * Run: pnpm test:e2e
@@ -13,7 +13,7 @@ import { UnifiedTradingAccount } from '../../UnifiedTradingAccount.js'
 import type { IBroker } from '../../brokers/types.js'
 import '../../contract-ext.js'
 
-describe('UTA — Bybit demo (ETH perp)', () => {
+describe('UTA ג€” Bybit demo (ETH perp)', () => {
   let broker: IBroker | null = null
   let uta: UnifiedTradingAccount | null = null
   let ethAliceId = ''
@@ -42,7 +42,7 @@ describe('UTA — Bybit demo (ETH perp)', () => {
 
   beforeEach(({ skip }) => { if (!uta) skip('no Bybit demo account') })
 
-  it('buy → sync → close → sync (full lifecycle)', async () => {
+  it('buy ג†’ sync ג†’ close ג†’ sync (full lifecycle)', async () => {
     const initialPositions = await broker!.getPositions()
     const initialQty = initialPositions.find(p => p.contract.localSymbol?.includes('USDT:USDT'))?.quantity.toNumber() ?? 0
     console.log(`  initial ETH qty=${initialQty}`)
@@ -97,7 +97,7 @@ describe('UTA — Bybit demo (ETH perp)', () => {
     console.log(`  log: ${log.length} commits`)
   }, 60_000)
 
-  it('buy with TPSL → getOrder returns tpsl', async () => {
+  it('buy with TPSL ג†’ getOrder returns tpsl', async () => {
     const quote = await broker!.getQuote(broker!.resolveNativeKey(ethAliceId.split('|')[1]))
     const tpPrice = Math.round(quote.last * 1.5)
     const slPrice = Math.round(quote.last * 0.5)
@@ -173,9 +173,10 @@ describe('UTA — Bybit demo (ETH perp)', () => {
     const result = await uta!.reject()
     expect(result.operationCount).toBe(1)
     expect(result.message).toContain('[rejected]')
-    expect(result.message).not.toContain('—')
+    expect(result.message).not.toContain('ג€”')
 
     const fullCommit = uta!.show(result.hash)
     expect(fullCommit!.results[0].error).toBe('Rejected by user')
   }, 15_000)
 })
+

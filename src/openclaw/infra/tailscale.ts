@@ -1,4 +1,4 @@
-import { existsSync } from "node:fs";
+﻿import { existsSync } from "node:fs";
 import { formatCliCommand } from "../cli/command-format.js";
 import { promptYesNo } from "../cli/prompt.js";
 import { danger, info, logVerbose, shouldLogVerbose, warn } from "../globals.js";
@@ -195,7 +195,7 @@ export async function ensureGoInstalled(
     runtime.error("Go is required to build tailscaled from source. Aborting.");
     runtime.exit(1);
   }
-  logVerbose("Installing Go via Homebrew…");
+  logVerbose("Installing Go via Homebrewג€¦");
   await exec("brew", ["install", "go"]);
 }
 
@@ -221,7 +221,7 @@ export async function ensureTailscaledInstalled(
     runtime.error("tailscaled is required for user-space funnel. Aborting.");
     runtime.exit(1);
   }
-  logVerbose("Installing tailscaled via Homebrew…");
+  logVerbose("Installing tailscaled via Homebrewג€¦");
   await exec("brew", ["install", "tailscale"]);
 }
 
@@ -331,7 +331,7 @@ export async function ensureFunnel(
       await ensureTailscaledInstalled(exec, prompt, runtime);
     }
 
-    logVerbose(`Enabling funnel on port ${port}…`);
+    logVerbose(`Enabling funnel on port ${port}ג€¦`);
     // Attempt with fallback
     const { stdout } = await execWithSudoFallback(
       exec,
@@ -498,3 +498,4 @@ export async function readTailscaleWhoisIdentity(
     return null;
   }
 }
+

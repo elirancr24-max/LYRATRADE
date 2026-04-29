@@ -1,4 +1,4 @@
-import type { Message, User, Chat } from 'grammy/types'
+﻿import type { Message, User, Chat } from 'grammy/types'
 
 let nextMessageId = 1
 
@@ -24,7 +24,7 @@ export function baseMessage(overrides?: Partial<Message>): Message {
   } as Message
 }
 
-// ── Message factories ──
+// ג”€ג”€ Message factories ג”€ג”€
 
 export function textMessage(text: string, overrides?: Partial<Message>): Message {
   return baseMessage({ text, ...overrides })
@@ -124,3 +124,4 @@ export function groupMessage(text: string, chatId = -100999, threadId?: number):
     ...(threadId !== undefined ? { message_thread_id: threadId } : {}),
   })
 }
+

@@ -1,11 +1,11 @@
-/**
+﻿/**
  * Contract helpers and IBKR error classification.
  *
- * Unlike Alpaca/CCXT, IBKR contracts ARE our native Contract type —
+ * Unlike Alpaca/CCXT, IBKR contracts ARE our native Contract type ג€”
  * no translation layer is needed. Helpers just ensure required fields are set.
  */
 
-import { Contract } from '@traderalice/ibkr'
+import { Contract } from '@lyratrade/ibkr'
 import { BrokerError, type BrokerErrorCode } from '../types.js'
 import '../../contract-ext.js'
 
@@ -58,7 +58,7 @@ function classifyCode(code: number, msg: string): BrokerErrorCode {
   // Authentication
   if (code === 326) return 'AUTH'      // Unable to connect as client ID is already in use
 
-  // Market closed — check message content for TWS order warnings
+  // Market closed ג€” check message content for TWS order warnings
   if (code === 399 && /outside.*trading.*hours/i.test(msg)) return 'MARKET_CLOSED'
   if (/market.*closed|not.*open|trading.*halt/i.test(msg)) return 'MARKET_CLOSED'
 
@@ -78,3 +78,4 @@ function classifyCode(code: number, msg: string): BrokerErrorCode {
 
   return 'UNKNOWN'
 }
+

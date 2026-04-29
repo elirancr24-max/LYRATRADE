@@ -1,4 +1,4 @@
-import { describe, it, expect, vi } from 'vitest'
+﻿import { describe, it, expect, vi } from 'vitest'
 import {
   estimateTokens,
   estimateEntryTokens,
@@ -71,7 +71,7 @@ describe('estimateTokens', () => {
   })
 
   it('should ceil fractional tokens', () => {
-    // 1 char / 3.5 = 0.28... → 1
+    // 1 char / 3.5 = 0.28... ג†’ 1
     expect(estimateTokens('a')).toBe(1)
   })
 })
@@ -80,7 +80,7 @@ describe('estimateTokens', () => {
 
 describe('estimateEntryTokens', () => {
   it('should estimate string content', () => {
-    const entry = userText('hello') // 5 chars / 3.5 ≈ 2
+    const entry = userText('hello') // 5 chars / 3.5 ג‰ˆ 2
     expect(estimateEntryTokens(entry)).toBe(2)
   })
 
@@ -95,7 +95,7 @@ describe('estimateEntryTokens', () => {
         ],
       },
     })
-    // 10 chars / 3.5 ≈ 3
+    // 10 chars / 3.5 ג‰ˆ 3
     expect(estimateEntryTokens(entry)).toBe(3)
   })
 
@@ -109,13 +109,13 @@ describe('estimateEntryTokens', () => {
         ],
       },
     })
-    // name "Read" (4) + JSON.stringify({path:"/tmp"}) (15) = 19 / 3.5 ≈ 6
+    // name "Read" (4) + JSON.stringify({path:"/tmp"}) (15) = 19 / 3.5 ג‰ˆ 6
     const result = estimateEntryTokens(entry)
     expect(result).toBeGreaterThan(0)
   })
 
   it('should estimate tool_result blocks', () => {
-    const entry = toolResultEntry('some result content') // 19 chars / 3.5 ≈ 6
+    const entry = toolResultEntry('some result content') // 19 chars / 3.5 ג‰ˆ 6
     expect(estimateEntryTokens(entry)).toBe(6)
   })
 })
@@ -372,7 +372,7 @@ const SMALL_CONFIG: CompactionConfig = {
   autoCompactBuffer: 100,
   microcompactKeepRecent: 1,
 }
-// threshold = 1000 - 100 - 100 = 800 tokens ≈ 2800 chars
+// threshold = 1000 - 100 - 100 = 800 tokens ג‰ˆ 2800 chars
 
 describe('compactIfNeeded', () => {
   it('returns { compacted: false } when session is below threshold', async () => {
@@ -386,7 +386,7 @@ describe('compactIfNeeded', () => {
 
   it('returns microcompact result when large old tool result saves enough tokens', async () => {
     const session = new MemorySessionStore('test-s2')
-    // Two tool result entries — microcompactKeepRecent=1 truncates the old one
+    // Two tool result entries ג€” microcompactKeepRecent=1 truncates the old one
     const hugeContent = 'x'.repeat(72_000) // ~20571 tokens, well above MIN_MICROCOMPACT_SAVINGS=20000
     await session.appendUser([{ type: 'tool_result', tool_use_id: 't0', content: hugeContent }])
     await session.appendUser([{ type: 'tool_result', tool_use_id: 't1', content: 'small result' }])
@@ -467,3 +467,4 @@ describe('forceCompact', () => {
     await expect(forceCompact(session, summarize)).rejects.toThrow('timeout')
   })
 })
+

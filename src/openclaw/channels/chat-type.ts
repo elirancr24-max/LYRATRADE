@@ -1,4 +1,4 @@
-export type ChatType = "direct" | "group" | "channel";
+﻿export type ChatType = "direct" | "group" | "channel";
 
 export function normalizeChatType(raw?: string): ChatType | undefined {
   const value = raw?.trim().toLowerCase();
@@ -16,3 +16,4 @@ export function normalizeChatType(raw?: string): ChatType | undefined {
   }
   return undefined;
 }
+

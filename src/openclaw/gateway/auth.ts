@@ -1,4 +1,4 @@
-import type { IncomingMessage } from "node:http";
+﻿import type { IncomingMessage } from "node:http";
 import type {
   GatewayAuthConfig,
   GatewayTailscaleMode,
@@ -384,3 +384,4 @@ export async function authorizeGatewayConnect(params: {
   limiter?.recordFailure(ip, rateLimitScope);
   return { ok: false, reason: "unauthorized" };
 }
+

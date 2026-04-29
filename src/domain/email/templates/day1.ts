@@ -1,4 +1,4 @@
-function baseHtml(content: string): string {
+﻿function baseHtml(content: string): string {
   return `<!DOCTYPE html>
 <html lang="he" dir="rtl">
 <head>
@@ -20,26 +20,27 @@ function baseHtml(content: string): string {
 <body>
   <div class="container">
     <div class="card">${content}</div>
-    <div class="footer">OpenAlice &copy; 2026 &mdash; <a href="https://app.openalice.com" style="color: #58a6ff; text-decoration: none;">app.openalice.com</a></div>
+    <div class="footer">LyraTrade &copy; 2026 &mdash; <a href="https://app.lyratrade.com" style="color: #58a6ff; text-decoration: none;">app.lyratrade.com</a></div>
   </div>
 </body>
 </html>`
 }
 
 export function renderDay1(name?: string | null): { subject: string; html: string } {
-  const greeting = name ? `שלום ${name}` : 'שלום'
-  const subject = 'ברוך הבא ל-OpenAlice 🎯'
+  const greeting = name ? `׳©׳׳•׳ ${name}` : '׳©׳׳•׳'
+  const subject = '׳‘׳¨׳•׳ ׳”׳‘׳ ׳-LyraTrade נ¯'
   const html = baseHtml(`
-    <h1>${greeting} 👋</h1>
-    <p>ברוך הבא ל-OpenAlice — סוכן המסחר האוטומטי שלך מבוסס AI.</p>
-    <p style="font-size: 17px; color: #e6edf3; font-weight: 600;">חשבונך מוכן לשימוש.</p>
-    <p>כדי להתחיל, הנה 3 צעדים ראשונים:</p>
+    <h1>${greeting} נ‘‹</h1>
+    <p>׳‘׳¨׳•׳ ׳”׳‘׳ ׳-LyraTrade ג€” ׳¡׳•׳›׳ ׳”׳׳¡׳—׳¨ ׳”׳׳•׳˜׳•׳׳˜׳™ ׳©׳׳ ׳׳‘׳•׳¡׳¡ AI.</p>
+    <p style="font-size: 17px; color: #e6edf3; font-weight: 600;">׳—׳©׳‘׳•׳ ׳ ׳׳•׳›׳ ׳׳©׳™׳׳•׳©.</p>
+    <p>׳›׳“׳™ ׳׳”׳×׳—׳™׳, ׳”׳ ׳” 3 ׳¦׳¢׳“׳™׳ ׳¨׳׳©׳•׳ ׳™׳:</p>
     <ol class="steps">
-      <li>💬 <strong>פתח שיחה עם Alice</strong> — <a href="https://app.openalice.com/chat" style="color: #58a6ff; text-decoration: none;">/chat</a></li>
-      <li>🔗 <strong>חבר חשבון ברוקר</strong> — <a href="https://app.openalice.com/connectors" style="color: #58a6ff; text-decoration: none;">/connectors</a></li>
-      <li>⏱️ <strong>הפעל לוח הזמנים האוטומטי</strong> — <a href="https://app.openalice.com/automation" style="color: #58a6ff; text-decoration: none;">/automation</a></li>
+      <li>נ’¬ <strong>׳₪׳×׳— ׳©׳™׳—׳” ׳¢׳ Lyra</strong> ג€” <a href="https://app.lyratrade.com/chat" style="color: #58a6ff; text-decoration: none;">/chat</a></li>
+      <li>נ”— <strong>׳—׳‘׳¨ ׳—׳©׳‘׳•׳ ׳‘׳¨׳•׳§׳¨</strong> ג€” <a href="https://app.lyratrade.com/connectors" style="color: #58a6ff; text-decoration: none;">/connectors</a></li>
+      <li>ג±ן¸ <strong>׳”׳₪׳¢׳ ׳׳•׳— ׳”׳–׳׳ ׳™׳ ׳”׳׳•׳˜׳•׳׳˜׳™</strong> ג€” <a href="https://app.lyratrade.com/automation" style="color: #58a6ff; text-decoration: none;">/automation</a></li>
     </ol>
-    <a href="https://app.openalice.com" class="cta">התחל עכשיו</a>
+    <a href="https://app.lyratrade.com" class="cta">׳”׳×׳—׳ ׳¢׳›׳©׳™׳•</a>
   `)
   return { subject, html }
 }
+

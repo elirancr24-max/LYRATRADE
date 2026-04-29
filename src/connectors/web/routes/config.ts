@@ -1,4 +1,4 @@
-import { Hono } from 'hono'
+﻿import { Hono } from 'hono'
 import {
   loadConfig, writeConfigSection, readAIProviderConfig, validSections,
   writeProfile, deleteProfile, setActiveProfile,
@@ -28,7 +28,7 @@ export function createConfigRoutes(opts?: ConfigRouteOpts) {
 
   // ==================== Profile CRUD ====================
 
-  /** GET /profiles — list all profiles */
+  /** GET /profiles ג€” list all profiles */
   app.get('/profiles', async (c) => {
     try {
       const config = await readAIProviderConfig()
@@ -38,7 +38,7 @@ export function createConfigRoutes(opts?: ConfigRouteOpts) {
     }
   })
 
-  /** POST /profiles — create a new profile */
+  /** POST /profiles ג€” create a new profile */
   app.post('/profiles', async (c) => {
     try {
       const body = await c.req.json<{ slug: string; profile: Profile }>()
@@ -70,7 +70,7 @@ export function createConfigRoutes(opts?: ConfigRouteOpts) {
     }
   })
 
-  /** PUT /profiles/:slug — update a profile */
+  /** PUT /profiles/:slug ג€” update a profile */
   app.put('/profiles/:slug', async (c) => {
     try {
       const slug = c.req.param('slug')
@@ -86,7 +86,7 @@ export function createConfigRoutes(opts?: ConfigRouteOpts) {
     }
   })
 
-  /** DELETE /profiles/:slug — delete a profile */
+  /** DELETE /profiles/:slug ג€” delete a profile */
   app.delete('/profiles/:slug', async (c) => {
     try {
       const slug = c.req.param('slug')
@@ -97,7 +97,7 @@ export function createConfigRoutes(opts?: ConfigRouteOpts) {
     }
   })
 
-  /** PUT /active-profile — set the active profile */
+  /** PUT /active-profile ג€” set the active profile */
   app.put('/active-profile', async (c) => {
     try {
       const { slug } = await c.req.json<{ slug: string }>()
@@ -110,12 +110,12 @@ export function createConfigRoutes(opts?: ConfigRouteOpts) {
 
   // ==================== Presets ====================
 
-  /** GET /presets — built-in preset templates for profile creation */
+  /** GET /presets ג€” built-in preset templates for profile creation */
   app.get('/presets', (c) => c.json({ presets: BUILTIN_PRESETS }))
 
   // ==================== Profile Test ====================
 
-  /** POST /profiles/test — test profile config by sending "Hi" (without saving) */
+  /** POST /profiles/test ג€” test profile config by sending "Hi" (without saving) */
   app.post('/profiles/test', async (c) => {
     if (!opts?.ctx) return c.json({ ok: false, error: 'Test not available' }, 500)
     try {
@@ -139,9 +139,9 @@ export function createConfigRoutes(opts?: ConfigRouteOpts) {
       const body = await c.req.json()
       const validated = await writeConfigSection(section, body)
       // Keep the in-memory ctx.config in sync with disk so any code path
-      // reading it (opentypebb resolver, market-data helpers, …) picks up
+      // reading it (opentypebb resolver, market-data helpers, ג€¦) picks up
       // edits without a restart. Object.assign preserves ctx.config's
-      // object identity — we just swap its contents.
+      // object identity ג€” we just swap its contents.
       if (opts?.ctx) {
         const fresh = await loadConfig()
         Object.assign(opts.ctx.config, fresh)
@@ -190,7 +190,7 @@ export function createMarketDataRoutes(ctx: EngineContext) {
       )
       const data = result as unknown[]
       if (data && data.length > 0) return c.json({ ok: true })
-      return c.json({ ok: false, error: 'API returned empty data — key may be invalid or endpoint restricted' })
+      return c.json({ ok: false, error: 'API returned empty data ג€” key may be invalid or endpoint restricted' })
     } catch (err) {
       const msg = err instanceof Error ? err.message : String(err)
       return c.json({ ok: false, error: msg })
@@ -199,3 +199,4 @@ export function createMarketDataRoutes(ctx: EngineContext) {
 
   return app
 }
+

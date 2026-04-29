@@ -1,5 +1,5 @@
-import { describe, it, expect, beforeEach, vi } from 'vitest'
-import { ContractDescription } from '@traderalice/ibkr'
+﻿import { describe, it, expect, beforeEach, vi } from 'vitest'
+import { ContractDescription } from '@lyratrade/ibkr'
 import { AccountManager } from './account-manager.js'
 import { UnifiedTradingAccount } from './UnifiedTradingAccount.js'
 import {
@@ -91,7 +91,7 @@ describe('AccountManager', () => {
     })
 
     it('resolveOne throws on multiple matches via resolve override', () => {
-      // resolveOne only gets multiple if resolve returns multiple —
+      // resolveOne only gets multiple if resolve returns multiple ג€”
       // with id-only matching this can't happen, but test the guard
       manager.add(makeUta(new MockBroker({ id: 'a1' })))
       const result = manager.resolveOne('a1')
@@ -224,3 +224,4 @@ describe('AccountManager', () => {
     })
   })
 })
+

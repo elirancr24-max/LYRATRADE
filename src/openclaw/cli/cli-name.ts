@@ -1,4 +1,4 @@
-import path from "node:path";
+﻿import path from "node:path";
 
 export const DEFAULT_CLI_NAME = "openclaw";
 
@@ -28,3 +28,4 @@ export function replaceCliName(command: string, cliName = resolveCliName()): str
     return `${runner ?? ""}${cliName}`;
   });
 }
+

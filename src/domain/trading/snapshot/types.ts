@@ -1,4 +1,4 @@
-/**
+﻿/**
  * UTA Snapshot types.
  *
  * Captures the full state of a UnifiedTradingAccount at a point in time,
@@ -68,3 +68,4 @@ export interface SnapshotIndex {
   version: 1
   chunks: SnapshotChunkEntry[]
 }
+

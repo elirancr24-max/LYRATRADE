@@ -1,4 +1,4 @@
-import { formatCliCommand } from "../cli/command-format.js";
+﻿import { formatCliCommand } from "../cli/command-format.js";
 import { loadConfig } from "../config/config.js";
 import { getBridgeAuthForPort } from "./bridge-auth-registry.js";
 import { resolveBrowserControlAuth } from "./control-auth.js";
@@ -98,7 +98,7 @@ function enhanceBrowserFetchError(url: string, err: unknown, timeoutMs: number):
   // Model-facing suffix: explicitly tell the LLM NOT to retry.
   // Without this, models see "try again" and enter an infinite tool-call loop.
   const modelHint =
-    "Do NOT retry the browser tool — it will keep failing. " +
+    "Do NOT retry the browser tool ג€” it will keep failing. " +
     "Use an alternative approach or inform the user that the browser is currently unavailable.";
   const msg = String(err);
   const msgLower = msg.toLowerCase();
@@ -246,3 +246,4 @@ export async function fetchBrowserJson<T>(
 export const __test = {
   withLoopbackBrowserAuth: withLoopbackBrowserAuthImpl,
 };
+

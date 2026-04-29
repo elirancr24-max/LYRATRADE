@@ -1,12 +1,12 @@
 {
-  "name": "open-alice",
+  "name": "lyra-trade",
   "version": "0.9.0-beta.13",
   "description": "File-based trading agent engine",
   "type": "module",
   "scripts": {
     "dev": "tsx watch src/main.ts",
-    "dev:ui": "pnpm --filter open-alice-ui dev",
-    "predev": "turbo run build --filter=@traderalice/opentypebb --filter=@traderalice/ibkr",
+    "dev:ui": "pnpm --filter lyra-trade-ui dev",
+    "predev": "turbo run build --filter=@lyratrade/opentypebb --filter=@lyratrade/ibkr",
     "build": "turbo run build && tsup src/main.ts --format esm --dts",
     "start": "node dist/main.js",
     "test": "vitest run",
@@ -21,13 +21,13 @@
     "securities",
     "file-driven"
   ],
-  "author": "OpenAlice Contributors",
+  "author": "LyraTrade Contributors",
   "license": "AGPL-3.0-only",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/TraderAlice/OpenAlice.git"
+    "url": "git+https://github.com/elirancr24-max/LYRATRADE.git"
   },
-  "homepage": "https://traderalice.com",
+  "homepage": "https://lyratrade.com",
   "packageManager": "pnpm@10.29.2",
   "dependencies": {
     "@ai-sdk/anthropic": "^3.0.44",
@@ -41,8 +41,8 @@
     "@modelcontextprotocol/sdk": "^1.27.1",
     "@sinclair/typebox": "0.34.48",
     "@supabase/supabase-js": "^2.105.1",
-    "@traderalice/ibkr": "workspace:*",
-    "@traderalice/opentypebb": "workspace:*",
+    "@lyratrade/ibkr": "workspace:*",
+    "@lyratrade/opentypebb": "workspace:*",
     "@types/jsonwebtoken": "^9.0.10",
     "ai": "^6.0.86",
     "ajv": "^8.18.0",

@@ -1,8 +1,8 @@
-/**
+﻿/**
  * D. End-to-End Flow Tests
  *
- * Verifies complete message paths: user chat (AgentCenter → session + stream),
- * notification (AgentCenter → ConnectorCenter → connector.send),
+ * Verifies complete message paths: user chat (AgentCenter ג†’ session + stream),
+ * notification (AgentCenter ג†’ ConnectorCenter ג†’ connector.send),
  * streaming notification, and media end-to-end flow.
  */
 import { describe, it, expect, vi, beforeEach } from 'vitest'
@@ -57,7 +57,7 @@ describe('End-to-end flows', () => {
     vi.clearAllMocks()
   })
 
-  it('D1: user chat path — askWithSession produces correct session writes + stream events', async () => {
+  it('D1: user chat path ג€” askWithSession produces correct session writes + stream events', async () => {
     const provider = new FakeProvider([
       toolUseEvent('t1', 'lookup', { symbol: 'AAPL' }),
       toolResultEvent('t1', 'price: $185'),
@@ -90,7 +90,7 @@ describe('End-to-end flows', () => {
     expect(finalAssistant.provider).toBe('vercel-ai')
   })
 
-  it('D2: notification path — agent result delivered via connector.send', async () => {
+  it('D2: notification path ג€” agent result delivered via connector.send', async () => {
     const provider = new FakeProvider([
       textEvent('market alert: AAPL up 5%'),
       doneEvent('market alert: AAPL up 5%'),
@@ -116,7 +116,7 @@ describe('End-to-end flows', () => {
     expect(hbAssistants.length).toBeGreaterThanOrEqual(1)
   })
 
-  it('D3: streaming notification path — askWithSession result streamed via connector.sendStream', async () => {
+  it('D3: streaming notification path ג€” askWithSession result streamed via connector.sendStream', async () => {
     const provider = new FakeProvider([
       textEvent('streaming notification'),
       doneEvent('streaming notification'),
@@ -173,3 +173,4 @@ describe('End-to-end flows', () => {
     expect(payload.media).toEqual([{ type: 'image', path: '/tmp/chart.png' }])
   })
 })
+

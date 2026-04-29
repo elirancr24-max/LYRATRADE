@@ -1,4 +1,4 @@
-/**
+﻿/**
  * In-memory sliding-window rate limiter for gateway authentication attempts.
  *
  * Tracks failed auth attempts by {scope, clientIp}. A scope lets callers keep
@@ -7,7 +7,7 @@
  * limiter instance.
  *
  * Design decisions:
- * - Pure in-memory Map – no external dependencies; suitable for a single
+ * - Pure in-memory Map ג€“ no external dependencies; suitable for a single
  *   gateway process.  The Map is periodically pruned to avoid unbounded
  *   growth.
  * - Loopback addresses (127.0.0.1 / ::1) are exempt by default so that local
@@ -148,7 +148,7 @@ export function createAuthRateLimiter(config?: RateLimitConfig): AuthRateLimiter
       };
     }
 
-    // Lockout expired – clear it.
+    // Lockout expired ג€“ clear it.
     if (entry.lockedUntil && now >= entry.lockedUntil) {
       entry.lockedUntil = undefined;
       entry.attempts = [];
@@ -216,3 +216,4 @@ export function createAuthRateLimiter(config?: RateLimitConfig): AuthRateLimiter
 
   return { check, recordFailure, reset, size, prune, dispose };
 }
+

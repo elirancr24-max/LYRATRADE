@@ -1,4 +1,4 @@
-/**
+﻿/**
  * Minimal Supabase database type definitions for Phase 1+2.
  * Full generated types will replace this in production after running:
  *   npx supabase gen types typescript --project-id <id> > src/types/supabase.ts
@@ -191,3 +191,4 @@ export interface Database {
     CompositeTypes: Record<string, never>
   }
 }
+

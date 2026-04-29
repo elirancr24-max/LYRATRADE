@@ -1,17 +1,17 @@
-/**
+﻿/**
  * Stub: channels/plugins/types.ts
  *
  * The original re-exports from types.adapters.ts, types.core.ts, and
- * types.plugin.ts — each pulling in deep deps. The browser subsystem only
+ * types.plugin.ts ג€” each pulling in deep deps. The browser subsystem only
  * needs: ChannelMessageActionName (runtime), ChannelId, ChannelMeta (types).
  *
  * Upstream: openclaw/src/channels/plugins/types.ts
  */
 
-// Runtime re-export — original
+// Runtime re-export ג€” original
 export { CHANNEL_MESSAGE_ACTION_NAMES } from "./message-action-names.js";
 
-// Type re-exports — only the ones actually used by the browser chain
+// Type re-exports ג€” only the ones actually used by the browser chain
 export type ChannelMessageActionName = import("./message-action-names.js").ChannelMessageActionName;
 
 export type ChannelId = string;
@@ -36,3 +36,4 @@ export type ChannelPlugin = {
   meta: ChannelMeta;
   [key: string]: any;
 };
+

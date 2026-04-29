@@ -1,8 +1,8 @@
-/**
- * Technical indicator functions — 纯数学计算
+﻿/**
+ * Technical indicator functions ג€” ח÷¯ז•°ו­¦ט®¡ח®—
  *
  * RSI, BBANDS, MACD, ATR
- * 接受 number[] 或 TrackedValues（自动提取 values）
+ * ז¥ו— number[] זˆ– TrackedValuesן¼ˆט‡×ו¨זו– valuesן¼‰
  */
 
 import { toValues, type TrackedValues } from '../types'
@@ -131,3 +131,4 @@ export function ATR(
 
   return atr
 }
+

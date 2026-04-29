@@ -1,4 +1,4 @@
-import { describe, it, expect } from 'vitest'
+﻿import { describe, it, expect } from 'vitest'
 import { createChannel } from './async-channel.js'
 
 /** Collect all items from an async iterable. */
@@ -108,7 +108,7 @@ describe('AsyncChannel', () => {
   it('should wake waiter when value is pushed', async () => {
     const ch = createChannel<number>()
 
-    // Start iterating — will block
+    // Start iterating ג€” will block
     const iter = ch[Symbol.asyncIterator]()
     const p = iter.next()
 
@@ -136,3 +136,4 @@ describe('AsyncChannel', () => {
     expect(result).toEqual(['x', 'y'])
   })
 })
+

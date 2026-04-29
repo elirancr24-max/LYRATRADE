@@ -1,5 +1,5 @@
-/**
- * Raw CCXT diagnostic — uses the shared broker's exchange instance.
+﻿/**
+ * Raw CCXT diagnostic ג€” uses the shared broker's exchange instance.
  * Purpose: understand what Bybit demoTrading actually returns.
  */
 
@@ -20,10 +20,10 @@ beforeAll(async () => {
 describe('Raw CCXT Bybit diagnostic', () => {
   beforeEach(({ skip }) => { if (!exchange) skip('no Bybit account') })
 
-  /** Narrow exchange type — beforeEach guarantees non-null via skip(). */
+  /** Narrow exchange type ג€” beforeEach guarantees non-null via skip(). */
   function e(): Exchange { return exchange! }
 
-  it('createOrder → inspect full response', async () => {
+  it('createOrder ג†’ inspect full response', async () => {
 
     const result = await e().createOrder('ETH/USDT:USDT', 'market', 'buy', 0.01)
     console.log('\n=== createOrder response ===')
@@ -50,7 +50,7 @@ describe('Raw CCXT Bybit diagnostic', () => {
     await e().createOrder('ETH/USDT:USDT', 'market', 'sell', 0.01, undefined, { reduceOnly: true }).catch(() => {})
   }, 15_000)
 
-  it('fetchClosedOrders → inspect ids and format', async () => {
+  it('fetchClosedOrders ג†’ inspect ids and format', async () => {
 
 
     const closed = await e().fetchClosedOrders('ETH/USDT:USDT', undefined, 5)
@@ -70,7 +70,7 @@ describe('Raw CCXT Bybit diagnostic', () => {
     }
   }, 15_000)
 
-  it('fetchOpenOrders → inspect', async () => {
+  it('fetchOpenOrders ג†’ inspect', async () => {
 
 
     const open = await e().fetchOpenOrders('ETH/USDT:USDT')
@@ -123,7 +123,7 @@ describe('Raw CCXT Bybit diagnostic', () => {
   it('fetchClosedOrders: no limit vs with since', async () => {
 
 
-    // 1. No limit — how many do we get?
+    // 1. No limit ג€” how many do we get?
     const noLimit = await e().fetchClosedOrders('ETH/USDT:USDT')
     console.log(`\n=== fetchClosedOrders (no limit): ${noLimit.length} orders ===`)
     if (noLimit.length > 0) {
@@ -153,3 +153,4 @@ describe('Raw CCXT Bybit diagnostic', () => {
     await e().createOrder('ETH/USDT:USDT', 'market', 'sell', 0.01, undefined, { reduceOnly: true }).catch(() => {})
   }, 30_000)
 })
+

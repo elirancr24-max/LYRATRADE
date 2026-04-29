@@ -1,4 +1,4 @@
-import { replaceCliName, resolveCliName } from "./cli-name.js";
+﻿import { replaceCliName, resolveCliName } from "./cli-name.js";
 import { normalizeProfileName } from "./profile-utils.js";
 
 const CLI_PREFIX_RE = /^(?:pnpm|npm|bunx|npx)\s+openclaw\b|^openclaw\b/;
@@ -23,3 +23,4 @@ export function formatCliCommand(
   }
   return normalizedCommand.replace(CLI_PREFIX_RE, (match) => `${match} --profile ${profile}`);
 }
+

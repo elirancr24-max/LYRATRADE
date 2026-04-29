@@ -1,5 +1,5 @@
-/**
- * Agent SDK query wrapper — encapsulates `query()` with env injection and result collection.
+﻿/**
+ * Agent SDK query wrapper ג€” encapsulates `query()` with env injection and result collection.
  *
  * API key comes from `readAIProviderConfig().apiKeys.anthropic`, injected via
  * `env: { ANTHROPIC_API_KEY }`. Per-channel overrides take precedence.
@@ -16,7 +16,7 @@ import type { ContentBlock } from '../../core/session.js'
 // Resolve the bundled Claude Code CLI installed as a dependency, so the SDK
 // does not need `claude` on PATH. Order: platform-specific native binary
 // (always real); the wrapper bin (only real if postinstall ran, otherwise a
-// 500-byte stub that produces "spawn UNKNOWN" on Windows); else undefined →
+// 500-byte stub that produces "spawn UNKNOWN" on Windows); else undefined ג†’
 // SDK falls back to PATH.
 function resolveClaudeCodeExecutable(): string | undefined {
   try {
@@ -43,7 +43,7 @@ function resolveClaudeCodeExecutable(): string | undefined {
     const exeWin = join(pkgDir, 'bin', 'claude.exe')
     const exePosix = join(pkgDir, 'bin', 'claude')
     if (platform === 'win32' && existsSync(exeWin)) {
-      // Skip the wrapper stub — its size is ~500 bytes when postinstall didn't run.
+      // Skip the wrapper stub ג€” its size is ~500 bytes when postinstall didn't run.
       // A real exe would be > 1 MB.
       try {
         const { statSync } = require('node:fs') as typeof import('node:fs')
@@ -58,7 +58,7 @@ function resolveClaudeCodeExecutable(): string | undefined {
 
 const CLAUDE_CODE_EXECUTABLE = resolveClaudeCodeExecutable()
 
-// Config is now resolved via profile system — override carries all needed values
+// Config is now resolved via profile system ג€” override carries all needed values
 
 const logger = pino({
   transport: { target: 'pino/file', options: { destination: 'logs/agent-sdk.log', mkdir: true } },
@@ -104,12 +104,12 @@ export interface AgentSdkResult {
 
 const NORMAL_ALLOWED_TOOLS = [
   'Read', 'Write', 'Edit', 'Glob', 'Grep', 'WebSearch', 'WebFetch',
-  'mcp__open-alice__*',
+  'mcp__lyra-trade__*',
 ]
 
 const EVOLUTION_ALLOWED_TOOLS = [
   'Read', 'Write', 'Edit', 'Bash', 'Glob', 'Grep', 'WebSearch', 'WebFetch',
-  'mcp__open-alice__*',
+  'mcp__lyra-trade__*',
 ]
 
 const NORMAL_EXTRA_DISALLOWED = ['Bash']
@@ -125,7 +125,7 @@ function stripImageData(raw: string): string {
     const cleaned = parsed.map((item: Record<string, unknown>) => {
       if (item.type === 'image' && (item.source as Record<string, unknown>)?.data) {
         changed = true
-        return { type: 'text', text: '[Image saved to disk — use Read tool to view the file]' }
+        return { type: 'text', text: '[Image saved to disk ג€” use Read tool to view the file]' }
       }
       return item
     })
@@ -194,7 +194,7 @@ export async function askAgentSdk(
   const finalAllowed = allowedTools.length > 0 ? allowedTools : modeAllowed
   const finalDisallowed = [...disallowedTools, ...modeDisallowed]
 
-  // Build env with authentication — override carries resolved profile values
+  // Build env with authentication ג€” override carries resolved profile values
   const loginMethod = override?.loginMethod ?? 'api-key'
   const isOAuthMode = loginMethod === 'claudeai'
 
@@ -206,16 +206,16 @@ export async function askAgentSdk(
   } else {
     const apiKey = override?.apiKey
     if (apiKey) env.ANTHROPIC_API_KEY = apiKey
-    // Force API key mode — disable OAuth even if local login exists
+    // Force API key mode ג€” disable OAuth even if local login exists
     env.CLAUDE_CODE_SIMPLE = '1'
   }
   const baseUrl = override?.baseUrl
   if (baseUrl) env.ANTHROPIC_BASE_URL = baseUrl
 
-  // Opt-in debug: set ALICE_SDK_DEBUG=1 to turn on the SDK's verbose stderr
+  // Opt-in debug: set LYRA_SDK_DEBUG=1 to turn on the SDK's verbose stderr
   // + capture every child-process stderr chunk into logs/agent-sdk-debug.log.
   // This is what surfaces the actual outbound HTTP URLs the CLI hits.
-  const debugEnabled = process.env.ALICE_SDK_DEBUG === '1'
+  const debugEnabled = process.env.LYRA_SDK_DEBUG === '1'
   let debugStream: ReturnType<typeof createWriteStream> | null = null
   if (debugEnabled) {
     env.DEBUG_CLAUDE_AGENT_SDK = '1'
@@ -230,7 +230,7 @@ export async function askAgentSdk(
   // MCP servers
   const mcpServers: Record<string, any> = {}
   if (mcpServer) {
-    mcpServers['open-alice'] = mcpServer
+    mcpServers['lyra-trade'] = mcpServer
   }
 
   const messages: AgentSdkMessage[] = []
@@ -257,7 +257,7 @@ export async function askAgentSdk(
         ...(debugStream ? { stderr: (chunk: string) => debugStream!.write(chunk) } : {}),
       },
     })) {
-      // assistant message — extract tool_use + text blocks
+      // assistant message ג€” extract tool_use + text blocks
       if (event.type === 'assistant' && 'message' in event) {
         const msg = (event as any).message
         if (msg?.content) {
@@ -278,7 +278,7 @@ export async function askAgentSdk(
         }
       }
 
-      // user message — extract tool_result blocks
+      // user message ג€” extract tool_result blocks
       else if (event.type === 'user' && 'message' in event) {
         const msg = (event as any).message
         const content = msg?.content
@@ -301,7 +301,7 @@ export async function askAgentSdk(
         }
       }
 
-      // result — final text
+      // result ג€” final text
       else if (event.type === 'result') {
         const result = event as any
         if (result.subtype === 'success') {
@@ -317,14 +317,14 @@ export async function askAgentSdk(
           })
           logger.error({ ...resultDetail, classification, turns: result.num_turns, durationMs: result.duration_ms }, 'result_error')
           if (classification === 'auth') {
-            console.warn('[agent-sdk] Auth failed — check your API key / baseUrl in the active profile')
+            console.warn('[agent-sdk] Auth failed ג€” check your API key / baseUrl in the active profile')
           } else if (classification === 'model') {
-            console.warn('[agent-sdk] Model not available on this endpoint — check the region / model combo')
+            console.warn('[agent-sdk] Model not available on this endpoint ג€” check the region / model combo')
           } else {
             console.error('[agent-sdk] Non-success result:', resultDetail)
           }
         }
-        // Full result metadata — surfaces the model the server actually ran,
+        // Full result metadata ג€” surfaces the model the server actually ran,
         // so we can verify provider routing against the configured profile.
         const modelUsed = result.model ?? result.response?.model ?? result.usage?.model
         logger.info({
@@ -359,9 +359,9 @@ export async function askAgentSdk(
     logger.error({ ...details, classification }, 'query_error')
     if (classification === 'auth') {
       // User-fixable: don't scream, just hint. Full detail already in logs/agent-sdk.log.
-      console.warn('[agent-sdk] Auth failed — check your API key / baseUrl in the active profile')
+      console.warn('[agent-sdk] Auth failed ג€” check your API key / baseUrl in the active profile')
     } else if (classification === 'model') {
-      console.warn('[agent-sdk] Model not available on this endpoint — check the region / model combo')
+      console.warn('[agent-sdk] Model not available on this endpoint ג€” check the region / model combo')
     } else {
       console.error('[agent-sdk] Claude Code process error:', details)
     }
@@ -391,3 +391,4 @@ export async function askAgentSdk(
     messages,
   }
 }
+

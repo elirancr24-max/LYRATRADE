@@ -1,6 +1,6 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest'
+﻿import { describe, it, expect, vi, beforeEach } from 'vitest'
 import Decimal from 'decimal.js'
-import { Contract, Order, OrderState } from '@traderalice/ibkr'
+import { Contract, Order, OrderState } from '@lyratrade/ibkr'
 import { TradingGit } from './TradingGit.js'
 import type { TradingGitConfig } from './interfaces.js'
 import type { Operation, GitState } from './types.js'
@@ -300,7 +300,7 @@ describe('TradingGit', () => {
       gitInactive.commit('rejected by exchange')
       const result = await gitInactive.push()
 
-      // Inactive maps to rejected — but success is still true from broker
+      // Inactive maps to rejected ג€” but success is still true from broker
       // so it lands in submitted (success-based), with status 'rejected'
       expect(result.submitted).toHaveLength(1)
       expect(result.submitted[0].status).toBe('rejected')
@@ -463,7 +463,7 @@ describe('TradingGit', () => {
       git.commit('precise eth order')
       await git.push()
 
-      // Simulate persist → reload by going through JSON.
+      // Simulate persist ג†’ reload by going through JSON.
       const exported = JSON.parse(JSON.stringify(git.exportState()))
       const restored = TradingGit.restore(exported, config)
       const commit = restored.show(restored.status().head!)
@@ -617,7 +617,7 @@ describe('TradingGit', () => {
       gitP.commit('market buy')
       await gitP.push()
 
-      // Filled at push time → should NOT appear as pending
+      // Filled at push time ג†’ should NOT appear as pending
       expect(gitP.getPendingOrderIds()).toHaveLength(0)
     })
   })
@@ -735,3 +735,4 @@ describe('TradingGit', () => {
     })
   })
 })
+

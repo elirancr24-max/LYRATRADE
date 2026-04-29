@@ -1,5 +1,5 @@
-/**
- * News Collector — Persistent JSONL store with in-memory index
+﻿/**
+ * News Collector ג€” Persistent JSONL store with in-memory index
  *
  * Follows the EventLog pattern (src/core/event-log.ts):
  * - Append-only JSONL on disk
@@ -68,7 +68,7 @@ export class NewsCollectorStore implements INewsProvider {
     try {
       raw = await readFile(this.logPath, 'utf-8')
     } catch (err: unknown) {
-      if (isENOENT(err)) return // No file yet — fresh start
+      if (isENOENT(err)) return // No file yet ג€” fresh start
       throw err
     }
 
@@ -270,3 +270,4 @@ export function computeDedupKey(item: {
     .slice(0, 16)
   return `hash:${hash}`
 }
+

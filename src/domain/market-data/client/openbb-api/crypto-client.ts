@@ -1,4 +1,4 @@
-/**
+﻿/**
  * OpenBB Crypto REST API Client
  *
  * Wraps the OpenBB sidecar API (default: http://localhost:6900).
@@ -7,7 +7,7 @@
 
 import type { OBBjectResponse } from '../../crypto/types/index'
 import { buildCredentialsHeader } from '../../credential-map'
-import type { CryptoHistoricalData, CryptoSearchData } from '@traderalice/opentypebb'
+import type { CryptoHistoricalData, CryptoSearchData } from '@lyratrade/opentypebb'
 
 export class OpenBBCryptoClient {
   private baseUrl: string
@@ -71,3 +71,4 @@ export class OpenBBCryptoClient {
     return envelope.results ?? []
   }
 }
+

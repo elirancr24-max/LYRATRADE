@@ -1,4 +1,4 @@
-/**
+﻿/**
  * Safe mathematical expression evaluation
  *
  * Only allows numbers and basic operators, preventing code injection
@@ -25,3 +25,4 @@ export function calculate(expression: string): number {
     );
   }
 }
+

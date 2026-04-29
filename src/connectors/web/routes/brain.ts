@@ -1,8 +1,8 @@
-/**
- * Brain route — exposes Alice's frontal-lobe state + commit history.
+﻿/**
+ * Brain route ג€” exposes Alice's frontal-lobe state + commit history.
  *
  * Read-only dashboard feed. Reads `data/brain/commit.json` (written by
- * `brainOnCommit` in main.ts) so the data is session-agnostic — brain changes
+ * `brainOnCommit` in main.ts) so the data is session-agnostic ג€” brain changes
  * from chat sessions show up alongside heartbeat ones.
  */
 
@@ -26,7 +26,7 @@ export function createBrainRoutes() {
     try {
       const raw = await readFile(BRAIN_FILE, 'utf-8')
       const parsed = JSON.parse(raw) as BrainExportState
-      // Legacy data may include emotion-type commits — strip them so the UI
+      // Legacy data may include emotion-type commits ג€” strip them so the UI
       // doesn't have to know about the retired dimension.
       const commits = (parsed.commits ?? []).filter((c) => c.type === 'frontal_lobe')
       const res: BrainStateResponse = {
@@ -44,3 +44,4 @@ export function createBrainRoutes() {
 
   return app
 }
+

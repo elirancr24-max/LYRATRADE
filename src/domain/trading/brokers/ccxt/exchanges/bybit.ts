@@ -1,4 +1,4 @@
-/**
+﻿/**
  * Bybit-specific overrides for CcxtBroker.
  *
  * Bybit quirks:
@@ -12,7 +12,7 @@ import type { CcxtExchangeOverrides } from '../overrides.js'
 
 export const bybitOverrides: CcxtExchangeOverrides = {
   async fetchOrderById(exchange: Exchange, orderId: string, symbol: string, _defaultImpl): Promise<CcxtOrder> {
-    // Try open regular → open conditional → closed regular → closed conditional
+    // Try open regular ג†’ open conditional ג†’ closed regular ג†’ closed conditional
     try {
       return await (exchange as any).fetchOpenOrder(orderId, symbol)
     } catch { /* not an open regular order */ }
@@ -28,5 +28,6 @@ export const bybitOverrides: CcxtExchangeOverrides = {
     throw new Error(`Order ${orderId} not found`)
   },
 
-  // cancelOrderById: not overridden — default { stop: true } fallback works for Bybit
+  // cancelOrderById: not overridden ג€” default { stop: true } fallback works for Bybit
 }
+

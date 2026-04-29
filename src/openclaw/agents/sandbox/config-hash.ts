@@ -1,4 +1,4 @@
-import type { SandboxBrowserConfig, SandboxDockerConfig, SandboxWorkspaceAccess } from "./types.js";
+﻿import type { SandboxBrowserConfig, SandboxDockerConfig, SandboxWorkspaceAccess } from "./types.js";
 import { hashTextSha256 } from "./hash.js";
 
 type SandboxHashInput = {
@@ -53,3 +53,4 @@ function computeHash(input: unknown): string {
   const raw = JSON.stringify(payload);
   return hashTextSha256(raw);
 }
+

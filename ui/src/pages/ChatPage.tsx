@@ -398,15 +398,15 @@ export function ChatPage({ onSSEStatus }: ChatPageProps) {
         {messages.length === 0 && !isWaiting && (
           <div className="flex-1 flex flex-col items-center justify-center h-full gap-4 select-none">
             <img
-              src="/alice.ico"
-              alt="Alice"
+              src="/lyra.ico"
+              alt="Lyra"
               className="w-14 h-14 rounded-2xl ring-1 ring-accent/20 shadow-[0_0_16px_rgba(88,166,255,0.12)]"
               draggable={false}
             />
             <div className="text-center">
               {activeChannel === 'default' ? (
                 <>
-                  <h2 className="text-lg font-semibold text-text mb-1">שלום, אני אליס</h2>
+                  <h2 className="text-lg font-semibold text-text mb-1">שלום, אני לירה</h2>
                   <p className="text-sm text-text-muted">שלחו הודעה כדי להתחיל לשוחח</p>
                 </>
               ) : (

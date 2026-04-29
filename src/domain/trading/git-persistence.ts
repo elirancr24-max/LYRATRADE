@@ -1,5 +1,5 @@
-/**
- * Git state persistence — load/save Trading-as-Git commit history.
+﻿/**
+ * Git state persistence ג€” load/save Trading-as-Git commit history.
  *
  * Extracted from main.ts. Pure functions + file IO, no instance dependencies.
  */
@@ -46,3 +46,4 @@ export function createGitPersister(accountId: string): (state: GitExportState) =
     await writeFile(filePath, JSON.stringify(state, null, 2))
   }
 }
+

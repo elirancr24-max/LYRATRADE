@@ -1,4 +1,4 @@
-import type { OperationGuard, GuardContext } from './types.js'
+﻿import type { OperationGuard, GuardContext } from './types.js'
 import { getOperationSymbol } from '../git/types.js'
 
 export class SymbolWhitelistGuard implements OperationGuard {
@@ -23,3 +23,4 @@ export class SymbolWhitelistGuard implements OperationGuard {
     return null
   }
 }
+

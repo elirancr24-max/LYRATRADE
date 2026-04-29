@@ -1,4 +1,4 @@
-export interface CurrencyHistoricalQuery {
+﻿export interface CurrencyHistoricalQuery {
   symbol: string
   start_date?: string
   end_date?: string
@@ -60,3 +60,4 @@ export interface CurrencySnapshotsData {
   prev_close: number | null
   [key: string]: unknown
 }
+

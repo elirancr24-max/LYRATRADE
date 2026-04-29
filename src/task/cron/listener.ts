@@ -1,11 +1,11 @@
-/**
- * Cron Listener — subscribes to `cron.fire` events from the EventLog
+﻿/**
+ * Cron Listener ג€” subscribes to `cron.fire` events from the EventLog
  * and routes them through the AgentCenter for processing.
  *
  * Flow:
- *   eventLog 'cron.fire' → agentCenter.askWithSession(payload, session)
- *                         → connectorCenter.notify(reply)
- *                         → ctx.emit 'cron.done' / 'cron.error'
+ *   eventLog 'cron.fire' ג†’ agentCenter.askWithSession(payload, session)
+ *                         ג†’ connectorCenter.notify(reply)
+ *                         ג†’ ctx.emit 'cron.done' / 'cron.error'
  *
  * The listener owns a dedicated SessionStore for cron conversations,
  * independent of user chat sessions (Telegram, Web, etc.).
@@ -131,3 +131,4 @@ export function createCronListener(opts: CronListenerOpts): CronListener {
     },
   }
 }
+

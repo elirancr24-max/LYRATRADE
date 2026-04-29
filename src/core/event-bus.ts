@@ -1,9 +1,9 @@
-/**
- * EventBus — ergonomic in-process producer helper.
+﻿/**
+ * EventBus ג€” ergonomic in-process producer helper.
  *
  * In-process code (plugins, hacks, custom tools) fires events through this
  * facade instead of standing up an HTTP client or plumbing the raw EventLog
- * through deep callers. Semantically identical to `eventLog.append` — writes
+ * through deep callers. Semantically identical to `eventLog.append` ג€” writes
  * to the same JSONL log, fans out through the same ListenerRegistry.
  */
 
@@ -29,3 +29,4 @@ export function createEventBus(eventLog: EventLog): EventBus {
     return eventLog.append(type, payload, opts)
   }) as EventBus
 }
+

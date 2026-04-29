@@ -1,12 +1,12 @@
-/**
+﻿/**
  * MCP Ask Connector
  *
- * Exposes Alice's conversation ability via a standalone MCP server on a
+ * Exposes Lyra's conversation ability via a standalone MCP server on a
  * dedicated port. External agents (e.g. OpenClaw) call `askWithSession`
- * to talk to Alice as an agent — not to use her tools directly.
+ * to talk to Lyra as an agent ג€” not to use her tools directly.
  *
  * Deliberately separated from the main MCP server (which exposes internal
- * tools) to prevent circular calls: Alice's own AI provider never sees
+ * tools) to prevent circular calls: Lyra's own AI provider never sees
  * these tools because they are not registered in ToolCenter.
  */
 
@@ -50,13 +50,13 @@ export class McpAskPlugin implements Plugin {
     const plugin = this
 
     const createMcpServer = () => {
-      const mcp = new McpServer({ name: 'open-alice-ask', version: '1.0.0' })
+      const mcp = new McpServer({ name: 'lyra-trade-ask', version: '1.0.0' })
 
-      // ── askWithSession ──
+      // ג”€ג”€ askWithSession ג”€ג”€
       mcp.tool(
         'askWithSession',
-        'Send a message to Alice and get a response within a persistent session.',
-        { message: z.string().describe('The message to send to Alice'), sessionId: z.string().describe('Session identifier (caller-managed)') },
+        'Send a message to Lyra and get a response within a persistent session.',
+        { message: z.string().describe('The message to send to Lyra'), sessionId: z.string().describe('Session identifier (caller-managed)') },
         async ({ message, sessionId }) => {
           const session = await plugin.getSession(sessionId)
 
@@ -70,7 +70,7 @@ export class McpAskPlugin implements Plugin {
         },
       )
 
-      // ── listSessions ──
+      // ג”€ג”€ listSessions ג”€ג”€
       mcp.tool(
         'listSessions',
         'List all mcp-ask sessions.',
@@ -91,7 +91,7 @@ export class McpAskPlugin implements Plugin {
         },
       )
 
-      // ── getSessionHistory ──
+      // ג”€ג”€ getSessionHistory ג”€ג”€
       mcp.tool(
         'getSessionHistory',
         'Read conversation history for a session.',
@@ -140,3 +140,4 @@ export class McpAskPlugin implements Plugin {
     this.server?.close()
   }
 }
+

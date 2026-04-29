@@ -32,7 +32,7 @@ Contract 不是"合约"，是**金融工具的唯一标识**。它描述"你要�
 
 ### 类型来源
 
-所有交易类型（Contract、Order、Execution、OrderState）来自 `@traderalice/ibkr`，这是 IBKR TWS API 的 TypeScript 移植。选择 IBKR 作为类型真理来源是因为它覆盖了所有金融品种（股票、期权、期货、外汇、加密货币），是最完整的类型系统。Alpaca 和 CCXT 的 broker 实现负责把各自的 API 类型适配到 IBKR 类型。
+所有交易类型（Contract、Order、Execution、OrderState）来自 `@lyratrade/ibkr`，这是 IBKR TWS API 的 TypeScript 移植。选择 IBKR 作为类型真理来源是因为它覆盖了所有金融品种（股票、期权、期货、外汇、加密货币），是最完整的类型系统。Alpaca 和 CCXT 的 broker 实现负责把各自的 API 类型适配到 IBKR 类型。
 
 ## Trading-as-Git
 

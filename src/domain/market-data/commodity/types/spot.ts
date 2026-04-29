@@ -1,4 +1,4 @@
-export interface CommoditySpotQuery {
+﻿export interface CommoditySpotQuery {
   start_date?: string
   end_date?: string
   provider?: string
@@ -13,3 +13,4 @@ export interface CommoditySpotData {
   unit: string | null
   [key: string]: unknown
 }
+

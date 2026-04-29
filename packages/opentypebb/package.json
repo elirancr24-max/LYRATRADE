@@ -1,5 +1,5 @@
 {
-  "name": "@traderalice/opentypebb",
+  "name": "@lyratrade/opentypebb",
   "version": "0.1.3",
   "description": "TypeScript port of OpenBB Platform — financial data infrastructure",
   "type": "module",
@@ -18,7 +18,7 @@
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/TraderAlice/OpenAlice.git",
+    "url": "git+https://github.com/elirancr24-max/LYRATRADE.git",
     "directory": "packages/opentypebb"
   },
   "publishConfig": {

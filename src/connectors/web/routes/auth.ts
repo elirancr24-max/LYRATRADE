@@ -1,5 +1,5 @@
-/**
- * Auth routes — thin wrappers around Supabase Auth.
+﻿/**
+ * Auth routes ג€” thin wrappers around Supabase Auth.
  *
  * In file mode these routes return 501 (not implemented) because Supabase is
  * not configured. The UI hides the login/signup pages entirely in file mode.
@@ -32,7 +32,7 @@ function notAvailable(c: { json: (v: unknown, s: number) => Response }) {
 export function createAuthRoutes() {
   const app = new Hono()
 
-  // POST /api/auth/signup — register with email + password
+  // POST /api/auth/signup ג€” register with email + password
   app.post('/signup', async (c) => {
     if (env.STORAGE_BACKEND === 'file') return notAvailable(c)
     const { email, password, name, referralCode } = await c.req.json<{
@@ -72,7 +72,7 @@ export function createAuthRoutes() {
     })
   })
 
-  // POST /api/auth/signin — sign in with email + password
+  // POST /api/auth/signin ג€” sign in with email + password
   app.post('/signin', async (c) => {
     if (env.STORAGE_BACKEND === 'file') return notAvailable(c)
     const { email, password } = await c.req.json<{ email: string; password: string }>()
@@ -88,7 +88,7 @@ export function createAuthRoutes() {
     })
   })
 
-  // POST /api/auth/magic-link — send passwordless email
+  // POST /api/auth/magic-link ג€” send passwordless email
   app.post('/magic-link', async (c) => {
     if (env.STORAGE_BACKEND === 'file') return notAvailable(c)
     const { email } = await c.req.json<{ email: string }>()
@@ -99,7 +99,7 @@ export function createAuthRoutes() {
     return c.json({ ok: true, message: 'Magic link sent' })
   })
 
-  // POST /api/auth/refresh — exchange refresh token for new access token
+  // POST /api/auth/refresh ג€” exchange refresh token for new access token
   app.post('/refresh', async (c) => {
     if (env.STORAGE_BACKEND === 'file') return notAvailable(c)
     const { refreshToken } = await c.req.json<{ refreshToken: string }>()
@@ -114,7 +114,7 @@ export function createAuthRoutes() {
     })
   })
 
-  // POST /api/auth/signout — invalidate session server-side
+  // POST /api/auth/signout ג€” invalidate session server-side
   app.post('/signout', async (c) => {
     if (env.STORAGE_BACKEND === 'file') return c.json({ ok: true })
     const authHeader = c.req.header('Authorization')
@@ -127,7 +127,7 @@ export function createAuthRoutes() {
     return c.json({ ok: true })
   })
 
-  // GET /api/auth/me — return current user profile
+  // GET /api/auth/me ג€” return current user profile
   app.get('/me', async (c) => {
     if (env.STORAGE_BACKEND === 'file') {
       return c.json({
@@ -165,7 +165,7 @@ export function createAuthRoutes() {
     })
   })
 
-  // PUT /api/auth/profile — update user profile fields
+  // PUT /api/auth/profile ג€” update user profile fields
   app.put('/profile', async (c) => {
     if (env.STORAGE_BACKEND === 'file') return c.json({ ok: true })
 
@@ -193,3 +193,4 @@ export function createAuthRoutes() {
 
   return app
 }
+

@@ -1,4 +1,4 @@
-/**
+﻿/**
  * OpenBB Currency REST API Client
  *
  * Wraps the OpenBB sidecar API (default: http://localhost:6900).
@@ -7,7 +7,7 @@
 
 import type { OBBjectResponse } from '../../currency/types/index'
 import { buildCredentialsHeader } from '../../credential-map'
-import type { CurrencyHistoricalData, CurrencySnapshotsData } from '@traderalice/opentypebb'
+import type { CurrencyHistoricalData, CurrencySnapshotsData } from '@lyratrade/opentypebb'
 
 export class OpenBBCurrencyClient {
   private baseUrl: string
@@ -83,3 +83,4 @@ export class OpenBBCurrencyClient {
     return envelope.results ?? []
   }
 }
+

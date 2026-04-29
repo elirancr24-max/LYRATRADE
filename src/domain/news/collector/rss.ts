@@ -1,5 +1,5 @@
-/**
- * News Collector — RSS fetch service
+﻿/**
+ * News Collector ג€” RSS fetch service
  *
  * A code-level setInterval service (not AI-driven cron) that periodically
  * fetches configured RSS feeds and ingests new items into the store.
@@ -110,3 +110,4 @@ export class NewsCollector {
     return { fetched: items.length, ingested }
   }
 }
+

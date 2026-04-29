@@ -182,7 +182,7 @@ export function ConnectorsPage() {
                         telegram: { ...config.telegram, botUsername: e.target.value || undefined },
                       })
                     }
-                    placeholder="my_alice_bot"
+                    placeholder="my_lyra_bot"
                   />
                 </Field>
                 <Field label="Chat IDs מאושרים">

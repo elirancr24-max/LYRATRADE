@@ -1,11 +1,11 @@
-/**
- * AI Provider Presets — serialization layer.
+﻿/**
+ * AI Provider Presets ג€” serialization layer.
  *
  * Reads preset definitions from preset-catalog.ts and converts
  * their Zod schemas to JSON Schema for the frontend.
  *
  * Post-processing:
- *   - Model fields: enum → oneOf + const + title (labeled dropdowns)
+ *   - Model fields: enum ג†’ oneOf + const + title (labeled dropdowns)
  *   - API key fields: marked writeOnly (password inputs)
  */
 
@@ -63,3 +63,4 @@ export const BUILTIN_PRESETS: SerializedPreset[] = PRESET_CATALOG.map(def => ({
   defaultName: def.defaultName,
   schema: buildJsonSchema(def),
 }))
+

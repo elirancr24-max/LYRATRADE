@@ -1,5 +1,5 @@
-/**
- * Agent Event Type System — typed event registry with runtime validation.
+﻿/**
+ * Agent Event Type System ג€” typed event registry with runtime validation.
  *
  * `AgentEvents` is the single source of truth: each event type maps to a
  * metadata record holding its TypeBox schema, whether it's externally
@@ -71,7 +71,7 @@ export interface TaskRequestedPayload {
   prompt: string
   /** Route this task to an isolated session instead of the shared `task/default`. */
   sessionId?: string
-  /** Suppress connector notification — useful for headless/background callers. */
+  /** Suppress connector notification ג€” useful for headless/background callers. */
   silent?: boolean
 }
 
@@ -283,7 +283,7 @@ const AutopilotDoneSchema = Type.Object({
   delivered: Type.Boolean(),
 })
 
-// ==================== AgentEvents — metadata registry ====================
+// ==================== AgentEvents ג€” metadata registry ====================
 
 export interface AgentEventMeta {
   /** TypeBox schema for runtime payload validation. */
@@ -292,11 +292,11 @@ export interface AgentEventMeta {
    *  (HTTP webhook, external API). Internal-only types cannot be
    *  forged by external callers. Default: false. */
   external?: boolean
-  /** Optional human-readable description — surfaced in topology UI tooltips. */
+  /** Optional human-readable description ג€” surfaced in topology UI tooltips. */
   description?: string
 }
 
-/** Single source of truth — metadata for every registered event type. */
+/** Single source of truth ג€” metadata for every registered event type. */
 export const AgentEvents: { [K in keyof AgentEventMap]: AgentEventMeta } = {
   'cron.fire': {
     schema: CronFireSchema,
@@ -374,7 +374,7 @@ export const AgentEvents: { [K in keyof AgentEventMap]: AgentEventMeta } = {
 
 // ==================== Derived views ====================
 
-/** Schemas-only map — derived for Ajv compilation and existing consumers. */
+/** Schemas-only map ג€” derived for Ajv compilation and existing consumers. */
 export const AgentEventSchemas: { [K in keyof AgentEventMap]: TSchema } =
   Object.fromEntries(
     (Object.keys(AgentEvents) as Array<keyof AgentEventMap>).map(
@@ -405,9 +405,9 @@ for (const [type, meta] of Object.entries(AgentEvents)) {
 
 /**
  * Validate a payload against its registered schema.
- * - Registered type + valid payload → returns silently
- * - Registered type + invalid payload → throws Error
- * - Unregistered type → returns silently (no schema to check)
+ * - Registered type + valid payload ג†’ returns silently
+ * - Registered type + invalid payload ג†’ throws Error
+ * - Unregistered type ג†’ returns silently (no schema to check)
  */
 export function validateEventPayload(type: string, payload: unknown): void {
   const validate = validators.get(type)
@@ -417,3 +417,4 @@ export function validateEventPayload(type: string, payload: unknown): void {
     throw new Error(`Invalid payload for event "${type}": ${errors}`)
   }
 }
+

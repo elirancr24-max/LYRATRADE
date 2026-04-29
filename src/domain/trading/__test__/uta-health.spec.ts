@@ -1,5 +1,5 @@
-/**
- * UTA health tracking + auto-recovery — TDD tests.
+﻿/**
+ * UTA health tracking + auto-recovery ג€” TDD tests.
  *
  * Covers the full lifecycle: initial connect, runtime disconnect,
  * auto-recovery, and health state transitions.
@@ -21,7 +21,7 @@ function createUTA(broker?: MockBroker) {
   return { uta, broker: b }
 }
 
-describe('UTA health — initial connect', () => {
+describe('UTA health ג€” initial connect', () => {
   beforeEach(() => { vi.useFakeTimers() })
   afterEach(() => { vi.useRealTimers() })
 
@@ -47,19 +47,19 @@ describe('UTA health — initial connect', () => {
   })
 })
 
-describe('UTA health — auto-recovery from initial connect failure', () => {
+describe('UTA health ג€” auto-recovery from initial connect failure', () => {
   beforeEach(() => { vi.useFakeTimers() })
   afterEach(() => { vi.useRealTimers() })
 
   it('recovers when broker comes back after first attempt', async () => {
     const broker = new MockBroker()
-    broker.setFailMode(1) // _connect → init() fails
+    broker.setFailMode(1) // _connect ג†’ init() fails
     const { uta } = createUTA(broker)
     await flush()
 
     expect(uta.health).toBe('offline')
 
-    // failMode exhausted — recovery at 5s should succeed
+    // failMode exhausted ג€” recovery at 5s should succeed
     await vi.advanceTimersByTimeAsync(5_000)
 
     expect(uta.health).toBe('healthy')
@@ -74,15 +74,15 @@ describe('UTA health — auto-recovery from initial connect failure', () => {
 
     expect(uta.health).toBe('offline')
 
-    // 1st recovery at 5s — still fails
+    // 1st recovery at 5s ג€” still fails
     await vi.advanceTimersByTimeAsync(5_000)
     expect(uta.health).toBe('offline')
 
-    // 2nd recovery at 10s — still fails
+    // 2nd recovery at 10s ג€” still fails
     await vi.advanceTimersByTimeAsync(10_000)
     expect(uta.health).toBe('offline')
 
-    // 3rd recovery at 20s — still fails
+    // 3rd recovery at 20s ג€” still fails
     await vi.advanceTimersByTimeAsync(20_000)
     expect(uta.health).toBe('offline')
     expect(uta.getHealthInfo().recovering).toBe(true)
@@ -99,21 +99,21 @@ describe('UTA health — auto-recovery from initial connect failure', () => {
     await flush()
     expect(uta.health).toBe('offline')
 
-    // 1st recovery at 5s — init still fails (consumes fail #2)
+    // 1st recovery at 5s ג€” init still fails (consumes fail #2)
     await vi.advanceTimersByTimeAsync(5_000)
     expect(uta.health).toBe('offline')
 
-    // 2nd recovery at 5s + 10s = 15s — failMode exhausted, init + getAccount succeed
+    // 2nd recovery at 5s + 10s = 15s ג€” failMode exhausted, init + getAccount succeed
     await vi.advanceTimersByTimeAsync(10_000)
     expect(uta.health).toBe('healthy')
   })
 })
 
-describe('UTA health — runtime disconnect and recovery', () => {
+describe('UTA health ג€” runtime disconnect and recovery', () => {
   beforeEach(() => { vi.useFakeTimers() })
   afterEach(() => { vi.useRealTimers() })
 
-  it('healthy → degraded after 3 consecutive failures', async () => {
+  it('healthy ג†’ degraded after 3 consecutive failures', async () => {
     const { uta, broker } = createUTA()
     await flush()
     expect(uta.health).toBe('healthy')
@@ -126,7 +126,7 @@ describe('UTA health — runtime disconnect and recovery', () => {
     expect(uta.health).toBe('degraded')
   })
 
-  it('healthy → offline after 6 consecutive failures, triggers recovery', async () => {
+  it('healthy ג†’ offline after 6 consecutive failures, triggers recovery', async () => {
     const { uta, broker } = createUTA()
     await flush()
 
@@ -151,7 +151,7 @@ describe('UTA health — runtime disconnect and recovery', () => {
     }
     expect(uta.health).toBe('offline')
 
-    // failMode exhausted — recovery should succeed
+    // failMode exhausted ג€” recovery should succeed
     await vi.advanceTimersByTimeAsync(5_000)
 
     expect(uta.health).toBe('healthy')
@@ -168,7 +168,7 @@ describe('UTA health — runtime disconnect and recovery', () => {
     }
     expect(uta.health).toBe('degraded')
 
-    // failMode exhausted — next call succeeds
+    // failMode exhausted ג€” next call succeeds
     await uta.getAccount()
     expect(uta.health).toBe('healthy')
     expect(uta.getHealthInfo().consecutiveFailures).toBe(0)
@@ -188,7 +188,7 @@ describe('UTA health — runtime disconnect and recovery', () => {
   })
 })
 
-describe('UTA health — offline behavior', () => {
+describe('UTA health ג€” offline behavior', () => {
   beforeEach(() => { vi.useFakeTimers() })
   afterEach(() => { vi.useRealTimers() })
 
@@ -201,7 +201,7 @@ describe('UTA health — offline behavior', () => {
       await expect(uta.getAccount()).rejects.toThrow()
     }
 
-    // Now offline — should fail fast without hitting broker
+    // Now offline ג€” should fail fast without hitting broker
     await expect(uta.getAccount()).rejects.toThrow(/offline and reconnecting/)
     await uta.close()
   })
@@ -230,7 +230,7 @@ describe('UTA health — offline behavior', () => {
       await expect(uta.getAccount()).rejects.toThrow()
     }
 
-    // Staging is a local operation — should work even when offline
+    // Staging is a local operation ג€” should work even when offline
     const result = uta.stagePlaceOrder({ aliceId: 'mock-paper|AAPL', action: 'BUY', orderType: 'MKT', totalQuantity: 10 })
     expect(result.staged).toBe(true)
 
@@ -241,7 +241,7 @@ describe('UTA health — offline behavior', () => {
   })
 })
 
-describe('UTA health — close() cleanup', () => {
+describe('UTA health ג€” close() cleanup', () => {
   beforeEach(() => { vi.useFakeTimers() })
   afterEach(() => { vi.useRealTimers() })
 
@@ -256,3 +256,4 @@ describe('UTA health — close() cleanup', () => {
     expect(uta.getHealthInfo().recovering).toBe(false)
   })
 })
+

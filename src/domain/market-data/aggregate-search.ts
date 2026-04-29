@@ -1,14 +1,14 @@
-/**
+﻿/**
  * Aggregate Symbol Search
  *
  * Cross-asset-class heuristic search that respects Alice's per-asset-class
  * provider config. Used both by the AI tool (marketSearchForResearch) and the
- * HTTP route (/api/market/search) — both surfaces must return the same thing.
+ * HTTP route (/api/market/search) ג€” both surfaces must return the same thing.
  *
- * equity    — SymbolIndex (SEC/TMX local cache, regex, zero-latency)
- * commodity — CommodityCatalog (canonical catalog, ~25 items)
- * crypto    — cryptoClient.search on yfinance (online fuzzy)
- * currency  — currencyClient.search on yfinance (online fuzzy, XXXUSD filter)
+ * equity    ג€” SymbolIndex (SEC/TMX local cache, regex, zero-latency)
+ * commodity ג€” CommodityCatalog (canonical catalog, ~25 items)
+ * crypto    ג€” cryptoClient.search on yfinance (online fuzzy)
+ * currency  ג€” currencyClient.search on yfinance (online fuzzy, XXXUSD filter)
  */
 import type { SymbolIndex } from './equity/symbol-index.js'
 import type { CommodityCatalog } from './commodity/commodity-catalog.js'
@@ -36,12 +36,12 @@ export interface MarketSearchResult {
  * Score a result against the query. Higher is better.
  * Tiers:
  *   100  exact match on symbol, id, or name (case-insensitive)
- *    90  exact match on a commodity alias (e.g. "xau" → gold)
+ *    90  exact match on a commodity alias (e.g. "xau" ג†’ gold)
  *    80  symbol/id starts with the query
  *    70  name starts with the query (at a word boundary)
  *    50  name contains the query as a whole word
  *    30  name contains the query as a substring
- *    10  fallback — matched upstream but nothing we can explain
+ *    10  fallback ג€” matched upstream but nothing we can explain
  */
 function matchScore(query: string, r: MarketSearchResult): number {
   const q = query.toLowerCase()
@@ -53,7 +53,7 @@ function matchScore(query: string, r: MarketSearchResult): number {
   if (aliases.includes(q)) return 90
   if (sym && sym.startsWith(q)) return 80
   // Name starts with query only counts as a strong match when the match
-  // ends at a word boundary — otherwise "gold" would rank "goldman" above
+  // ends at a word boundary ג€” otherwise "gold" would rank "goldman" above
   // "SPDR gold trust".
   if (name.startsWith(q) && (name.length === q.length || !/[a-z0-9]/i.test(name[q.length]))) return 70
   if (new RegExp(`\\b${q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'i').test(name)) return 50
@@ -106,3 +106,4 @@ export async function aggregateSymbolSearch(
     .sort((a, b) => b.s - a.s || a.i - b.i)
     .map((x) => x.r)
 }
+

@@ -1,4 +1,4 @@
-/**
+﻿/**
  * Stub: config/config.ts
  *
  * Replaces the original barrel re-export that pulls in the massive config IO
@@ -27,7 +27,7 @@ export {
 // --- Type re-exports ---
 export type { OpenClawConfig } from "./types.js";
 export type { BrowserConfig, BrowserProfileConfig } from "./types.browser.js";
-// Re-export ALL gateway types — gateway/*.ts imports many of them through this barrel
+// Re-export ALL gateway types ג€” gateway/*.ts imports many of them through this barrel
 export type {
   GatewayAuthConfig,
   GatewayAuthMode,
@@ -72,9 +72,10 @@ export function loadConfig(): OpenClawConfig {
 }
 
 export function writeConfigFile(_config: OpenClawConfig): void {
-  // Stub — implement when config persistence is needed
+  // Stub ג€” implement when config persistence is needed
 }
 
 export function createConfigIO() {
   return { load: loadConfig, loadConfig, save: writeConfigFile };
 }
+

@@ -1,10 +1,10 @@
-/**
+﻿/**
  * SDK Currency Client
  *
  * Drop-in replacement for OpenBBCurrencyClient.
  */
 
-import type { CurrencyHistoricalData, CurrencySnapshotsData } from '@traderalice/opentypebb'
+import type { CurrencyHistoricalData, CurrencySnapshotsData } from '@lyratrade/opentypebb'
 import { SDKBaseClient } from './base-client.js'
 
 export class SDKCurrencyClient extends SDKBaseClient {
@@ -24,3 +24,4 @@ export class SDKCurrencyClient extends SDKBaseClient {
     return this.request<CurrencySnapshotsData>('/snapshots', params)
   }
 }
+

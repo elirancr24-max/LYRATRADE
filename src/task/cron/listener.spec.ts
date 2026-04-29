@@ -1,4 +1,4 @@
-import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest'
+﻿import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest'
 import { join } from 'node:path'
 import { tmpdir } from 'node:os'
 import { randomUUID } from 'node:crypto'
@@ -23,7 +23,7 @@ function createMockEngine(response = 'AI reply') {
     calls,
     setResponse(text: string) { response = text },
     setShouldFail(val: boolean) { shouldFail = val },
-    // Partial Engine mock — only askWithSession is needed
+    // Partial Engine mock ג€” only askWithSession is needed
     askWithSession: vi.fn(async (prompt: string, session: SessionStore) => {
       calls.push({ prompt, session })
       if (shouldFail) throw new Error('engine error')
@@ -229,8 +229,9 @@ describe('cron listener', () => {
     })
 
     it('should be idempotent on repeated start()', async () => {
-      await cronListener.start()  // second call — should be a no-op
+      await cronListener.start()  // second call ג€” should be a no-op
       // No error
     })
   })
 })
+

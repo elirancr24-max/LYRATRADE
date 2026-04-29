@@ -1,5 +1,5 @@
-/**
- * Snapshot scheduler — periodic snapshots via cron engine.
+﻿/**
+ * Snapshot scheduler ג€” periodic snapshots via cron engine.
  *
  * Registers a cron job (`__snapshot__`) and registers a `cron.fire` listener
  * with the ListenerRegistry. When fired, captures snapshots for all accounts
@@ -107,3 +107,4 @@ export function createSnapshotScheduler(deps: {
     },
   }
 }
+

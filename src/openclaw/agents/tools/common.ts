@@ -1,6 +1,6 @@
-/**
+﻿/**
  * Local type stubs for @mariozechner/pi-agent-core.
- * Avoids pulling in the external package — these are the only shapes used.
+ * Avoids pulling in the external package ג€” these are the only shapes used.
  */
 export type AgentToolResultContent =
   | { type: "text"; text: string }
@@ -275,3 +275,4 @@ export async function imageResultFromFile(params: {
     details: params.details,
   });
 }
+

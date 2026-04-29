@@ -1,5 +1,5 @@
-/**
- * C. ConnectorCenter — Delivery Tests
+﻿/**
+ * C. ConnectorCenter ג€” Delivery Tests
  *
  * Verifies notify/notifyStream/broadcast routing, sendStream delegation,
  * fallback to send, interaction tracking, and error resilience.
@@ -38,7 +38,7 @@ vi.mock('@/ai-providers/utils.js', async (importOriginal) => ({
 
 // ==================== Tests ====================
 
-describe('ConnectorCenter — delivery', () => {
+describe('ConnectorCenter ג€” delivery', () => {
   beforeEach(() => {
     vi.clearAllMocks()
   })
@@ -95,7 +95,7 @@ describe('ConnectorCenter — delivery', () => {
     expect(connector.calls).toHaveLength(1)
     expect(connector.calls[0].method).toBe('sendStream')
     expect(connector.calls[0].meta).toEqual({ kind: 'notification', source: 'cron' })
-    // No send calls — only sendStream
+    // No send calls ג€” only sendStream
     expect(connector.calls.filter(c => c.method === 'send')).toHaveLength(0)
   })
 
@@ -290,3 +290,4 @@ describe('ConnectorCenter — delivery', () => {
     expect(connector.calls[0].meta).toEqual({ kind: 'message', source: 'manual' })
   })
 })
+

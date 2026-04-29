@@ -1,10 +1,10 @@
-import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest'
+﻿import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest'
 import { join } from 'node:path'
 import { tmpdir } from 'node:os'
 import { readFile, rm } from 'node:fs/promises'
 import { randomUUID } from 'node:crypto'
 import Decimal from 'decimal.js'
-import { Order, OrderState } from '@traderalice/ibkr'
+import { Order, OrderState } from '@lyratrade/ibkr'
 import { UnifiedTradingAccount } from '../UnifiedTradingAccount.js'
 import type { UnifiedTradingAccountOptions } from '../UnifiedTradingAccount.js'
 import { MockBroker, makeContract, makePosition, makeOpenOrder } from '../brokers/mock/index.js'
@@ -419,12 +419,12 @@ describe('Snapshot Service', () => {
     const broker2 = new MockBroker({ id: 'acc2', label: 'Failing' })
     const uta2 = new UnifiedTradingAccount(broker2)
     manager.add(uta2)
-    // Make uta2 disabled — builder returns null, not stored
+    // Make uta2 disabled ג€” builder returns null, not stored
     ;(uta2 as any)._disabled = true
 
     await service.takeAllSnapshots('scheduled')
 
-    // Only acc1 gets stored; acc2 is skipped (disabled → null)
+    // Only acc1 gets stored; acc2 is skipped (disabled ג†’ null)
     const taken = eventLog.recent({ type: 'snapshot.taken' })
     expect(taken).toHaveLength(1)
     expect((taken[0].payload as any).accountId).toBe('acc1')
@@ -579,7 +579,7 @@ describe('Snapshot Scheduler', () => {
 
 // ==================== UTA Hook Tests ====================
 
-describe('UTA — post-push/reject hooks', () => {
+describe('UTA ג€” post-push/reject hooks', () => {
   // #32
   it('calls onPostPush after successful push', async () => {
     const onPostPush = vi.fn()
@@ -634,3 +634,4 @@ describe('UTA — post-push/reject hooks', () => {
     expect(result.hash).toBeTruthy()
   })
 })
+

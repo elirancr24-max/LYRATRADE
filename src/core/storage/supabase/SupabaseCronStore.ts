@@ -1,4 +1,4 @@
-import { createClient } from '@supabase/supabase-js'
+﻿import { createClient } from '@supabase/supabase-js'
 import type { ICronStore } from '../interfaces.js'
 import type { CronJob } from '../../../task/cron/engine.js'
 import type { Database } from '../../../types/supabase.js'
@@ -35,3 +35,4 @@ export class SupabaseCronStore implements ICronStore {
     if (error) throw new Error(`SupabaseCronStore.saveJobs: ${error.message}`)
   }
 }
+

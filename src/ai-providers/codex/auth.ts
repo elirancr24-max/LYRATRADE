@@ -1,5 +1,5 @@
-/**
- * Codex OAuth authentication — reads ~/.codex/auth.json and manages token refresh.
+﻿/**
+ * Codex OAuth authentication ג€” reads ~/.codex/auth.json and manages token refresh.
  *
  * Users authenticate via `codex login` (OpenAI Codex CLI). This module reads
  * the cached OAuth tokens and refreshes them when expired, writing updates back
@@ -166,7 +166,7 @@ export async function getAccessToken(): Promise<string> {
       }
 
       if (!isTokenExpired(auth)) {
-        // Token is still valid — cache it
+        // Token is still valid ג€” cache it
         const exp = getJwtExpiration(auth.tokens.access_token)
         cachedToken = {
           token: auth.tokens.access_token,
@@ -175,7 +175,7 @@ export async function getAccessToken(): Promise<string> {
         return cachedToken.token
       }
 
-      // Token expired — refresh
+      // Token expired ג€” refresh
       logger.info('refreshing_codex_token')
       const refreshed = await refreshTokens(auth.tokens.refresh_token)
 
@@ -206,3 +206,4 @@ export async function getAccessToken(): Promise<string> {
 export function clearTokenCache(): void {
   cachedToken = null
 }
+

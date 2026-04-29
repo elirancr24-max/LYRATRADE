@@ -1,5 +1,5 @@
-/**
- * Snapshot builder — assembles a UTASnapshot from a live UTA.
+﻿/**
+ * Snapshot builder ג€” assembles a UTASnapshot from a live UTA.
  *
  * Only returns a snapshot when real data is successfully fetched.
  * Returns null when data cannot be obtained (offline, disabled, network error).
@@ -72,3 +72,4 @@ export async function buildSnapshot(
     return null
   }
 }
+

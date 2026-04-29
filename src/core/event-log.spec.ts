@@ -1,4 +1,4 @@
-import { describe, it, expect, beforeEach } from 'vitest'
+﻿import { describe, it, expect, beforeEach } from 'vitest'
 import { join } from 'node:path'
 import { tmpdir } from 'node:os'
 import { randomUUID } from 'node:crypto'
@@ -218,7 +218,7 @@ describe('event-log', () => {
       }
       await log1.close()
 
-      // Re-open — buffer should have last 3 entries
+      // Re-open ג€” buffer should have last 3 entries
       const log2 = await createEventLog({ logPath, bufferSize: 3 })
 
       const recent = log2.recent()
@@ -486,3 +486,4 @@ describe('event-log', () => {
     })
   })
 })
+

@@ -1,6 +1,6 @@
 # Event System Guide
 
-Alice's async lifecycle runs on a typed pub-sub bus. Cron timers, connector
+Lyra's async lifecycle runs on a typed pub-sub bus. Cron timers, connector
 gateways, and external webhooks emit events; Listeners react to them and may
 emit downstream events. **Read this before adding a new event type, Listener,
 or Producer** — the system has a small amount of structure that's easy to

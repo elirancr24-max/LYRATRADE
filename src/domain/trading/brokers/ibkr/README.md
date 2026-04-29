@@ -1,6 +1,6 @@
 # IbkrBroker — Interactive Brokers TWS/Gateway Adapter
 
-IBroker implementation for Interactive Brokers via `@traderalice/ibkr` (Node port of the official Python TWS API).
+IBroker implementation for Interactive Brokers via `@lyratrade/ibkr` (Node port of the official Python TWS API).
 
 ## Architecture
 
@@ -70,7 +70,7 @@ All times in US/Eastern (ET):
 
 ## Socket Error Handling
 
-The `@traderalice/ibkr` Connection class is a Node port of Python's `Connection`.
+The `@lyratrade/ibkr` Connection class is a Node port of Python's `Connection`.
 
 **Python behavior**: `recvMsg()` catches `socket.error` inline → calls `self.disconnect()` → reader thread exits naturally. No error propagation.
 

@@ -1,16 +1,16 @@
-/**
- * Equity Symbol Index — 本地正则搜索
+﻿/**
+ * Equity Symbol Index ג€” ז¬ו°ז­£וˆ™זח´¢
  *
- * 为了让 AI 能用正则/关键词搜索 equity symbol，我们在启动时从 OpenBB API
- * 拉取全量 symbol 列表并缓存到 data/cache/equity/symbols.json。
- * 搜索在本地内存中进行，不依赖 API 的搜索能力。
+ * ה¸÷ה÷†ט®© AI טƒ½ח”¨ז­£וˆ™/ו…³י”®ט¯זח´¢ equity symbolן¼זˆ‘ה»¬ו¨ו¯ו¨ז—¶ה» OpenBB API
+ * ז‹‰ו–ו…¨י‡ symbol וˆ—ט¡¨ו¹¶ח¼“ו­˜וˆ° data/cache/equity/symbols.jsonד€‚
+ * זח´¢ו¨ז¬ו°ו†…ו­˜ה¸­ט¿›ט¡ן¼ה¸ה¾טµ– API ח„זח´¢טƒ½ו›ד€‚
  *
- * 当前缓存的数据源（免费，不需要 API key）：
- * - SEC (sec): ~10,000 美股上市公司，来自 SEC EDGAR
- * - TMX (tmx): ~3,600 加拿大上市公司，来自多伦多交易所
+ * ו½“ו‰ח¼“ו­˜ח„ז•°ז®ז÷ן¼ˆו…ט´¹ן¼ה¸י€ט¦ API keyן¼‰ן¼
+ * - SEC (sec): ~10,000 ח¾ט‚¡ה¸ו¸‚ו…¬ו¸ן¼ז¥ט‡× SEC EDGAR
+ * - TMX (tmx): ~3,600 ו ז‹¿ו₪§ה¸ו¸‚ו…¬ו¸ן¼ז¥ט‡×ו₪ה¼¦ו₪ה÷₪ז˜“ז‰€
  *
- * 扩展方法：在 SOURCES 数组中添加新的 provider 即可。
- * 需要 API key 的 provider（intrinio, nasdaq, tradier）暂未接入。
+ * ז‰©ו±•ז–¹ז³•ן¼ו¨ SOURCES ז•°ח»„ה¸­ז·»ו ז–°ח„ provider ו³ו¯ד€‚
+ * י€ט¦ API key ח„ providerן¼ˆintrinio, nasdaq, tradierן¼‰ז‚ז×ז¥ו…¥ד€‚
  */
 
 import { readFile, writeFile, mkdir } from 'fs/promises'
@@ -22,7 +22,7 @@ import type { EquityClientLike } from '../client/types.js'
 export interface SymbolEntry {
   symbol: string
   name: string
-  source: string  // 来源 provider，如 "sec"、"tmx"
+  source: string  // ז¥ז÷ providerן¼ו¦‚ "sec"ד€"tmx"
   [key: string]: unknown
 }
 
@@ -35,7 +35,7 @@ interface CacheEnvelope {
 
 // ==================== Config ====================
 
-/** 免费 provider 列表 — 扩展时在这里加 */
+/** ו…ט´¹ provider וˆ—ט¡¨ ג€” ז‰©ו±•ז—¶ו¨ט¿™י‡ו  */
 const SOURCES = ['sec'] as const
 
 const CACHE_FILE = resolve('data/cache/equity/symbols.json')
@@ -46,19 +46,19 @@ const CACHE_TTL_MS = 24 * 60 * 60 * 1000 // 24 hours
 export class SymbolIndex {
   private entries: SymbolEntry[] = []
 
-  /** 索引大小 */
+  /** ח´¢ו¼•ו₪§ו° */
   get size(): number {
     return this.entries.length
   }
 
   /**
-   * 加载 symbol 索引。
+   * ו ט½½ symbol ח´¢ו¼•ד€‚
    *
-   * 优先从磁盘缓存加载（<24h），否则从 OpenBB API 拉取全量列表。
-   * API 失败时降级到过期缓存。全部失败则以空索引启动（不中断）。
+   * ה¼˜ו…ˆה»ח£ח›˜ח¼“ו­˜ו ט½½ן¼ˆ<24hן¼‰ן¼ו¦וˆ™ה» OpenBB API ז‹‰ו–ו…¨י‡וˆ—ט¡¨ד€‚
+   * API ו₪±ט´¥ז—¶י™ח÷§וˆ°ט¿‡זח¼“ו­˜ד€‚ו…¨יƒ¨ו₪±ט´¥וˆ™ה»¥ח©÷ח´¢ו¼•ו¯ו¨ן¼ˆה¸ה¸­ז–­ן¼‰ד€‚
    */
   async load(client: EquityClientLike): Promise<void> {
-    // 1. 尝试读缓存
+    // 1. ו°ט¯•ט¯»ח¼“ו­˜
     const cached = await this.readCache()
     if (cached && !this.isExpired(cached.cachedAt)) {
       this.entries = cached.entries
@@ -66,7 +66,7 @@ export class SymbolIndex {
       return
     }
 
-    // 2. 从 API 拉取
+    // 2. ה» API ז‹‰ו–
     try {
       const entries = await this.fetchFromApi(client)
       this.entries = entries
@@ -77,22 +77,22 @@ export class SymbolIndex {
       console.warn('equity: API fetch failed:', err)
     }
 
-    // 3. 降级到过期缓存
+    // 3. י™ח÷§וˆ°ט¿‡זח¼“ו­˜
     if (cached) {
       this.entries = cached.entries
       console.warn(`equity: using expired cache (${cached.cachedAt}), ${this.entries.length} symbols`)
       return
     }
 
-    // 4. 无缓存可用
+    // 4. ז— ח¼“ו­˜ו¯ח”¨
     console.warn('equity: no symbol data available, starting with empty index')
   }
 
   /**
-   * 用正则表达式搜索 symbol 和公司名称。
+   * ח”¨ז­£וˆ™ט¡¨ט¾¾ו¼זח´¢ symbol ו’ו…¬ו¸וח§°ד€‚
    *
-   * - pattern 作为 RegExp（case-insensitive）同时匹配 symbol 和 name
-   * - 正则编译失败时降级为子串匹配
+   * - pattern ה½ה¸÷ RegExpן¼ˆcase-insensitiveן¼‰וז—¶ו¹י… symbol ו’ name
+   * - ז­£וˆ™ח¼–ט¯‘ו₪±ט´¥ז—¶י™ח÷§ה¸÷ו­ה¸²ו¹י…
    */
   search(pattern: string, limit = 20): SymbolEntry[] {
     let test: (s: string) => boolean
@@ -101,7 +101,7 @@ export class SymbolIndex {
       const re = new RegExp(pattern, 'i')
       test = (s) => re.test(s)
     } catch {
-      // 正则语法错误 → 降级为 case-insensitive 子串匹配
+      // ז­£וˆ™ט¯­ז³•י”™ט¯¯ ג†’ י™ח÷§ה¸÷ case-insensitive ו­ה¸²ו¹י…
       const lower = pattern.toLowerCase()
       test = (s) => s.toLowerCase().includes(lower)
     }
@@ -116,7 +116,7 @@ export class SymbolIndex {
     return results
   }
 
-  /** 精确匹配 symbol（case-insensitive） */
+  /** ח²¾ח¡®ו¹י… symbolן¼ˆcase-insensitiveן¼‰ */
   resolve(symbol: string): SymbolEntry | undefined {
     const upper = symbol.toUpperCase()
     return this.entries.find((e) => e.symbol.toUpperCase() === upper)
@@ -143,7 +143,7 @@ export class SymbolIndex {
             })
           }
         }
-        console.log(`equity: ${source} → ${results.length} symbols`)
+        console.log(`equity: ${source} ג†’ ${results.length} symbols`)
       } catch (err) {
         console.warn(`equity: failed to fetch from ${source}:`, err)
       }
@@ -176,7 +176,7 @@ export class SymbolIndex {
       }
       await writeFile(CACHE_FILE, JSON.stringify(envelope))
     } catch {
-      // 缓存写入失败不中断
+      // ח¼“ו­˜ו†™ו…¥ו₪±ט´¥ה¸ה¸­ז–­
     }
   }
 
@@ -184,3 +184,4 @@ export class SymbolIndex {
     return Date.now() - new Date(cachedAt).getTime() > CACHE_TTL_MS
   }
 }
+

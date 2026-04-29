@@ -1,4 +1,4 @@
-import { Resend } from 'resend'
+﻿import { Resend } from 'resend'
 import { env } from '../../core/env.js'
 import { renderDay1 } from './templates/day1.js'
 import { renderDay7 } from './templates/day7.js'
@@ -13,19 +13,19 @@ export class EmailService {
 
   async send(to: string, subject: string, html: string): Promise<void> {
     if (!this.resend) {
-      console.warn('[EmailService] RESEND_API_KEY not set — skipping email to', to)
+      console.warn('[EmailService] RESEND_API_KEY not set ג€” skipping email to', to)
       return
     }
     try {
       await this.resend.emails.send({
-        from: 'OpenAlice <noreply@openalice.com>',
+        from: 'LyraTrade <noreply@lyratrade.com>',
         to,
         subject,
         html,
       })
     } catch (err) {
       console.error('[EmailService] Failed to send email:', err)
-      // Do not rethrow — email failures must never crash user requests
+      // Do not rethrow ג€” email failures must never crash user requests
     }
   }
 
@@ -38,3 +38,4 @@ export class EmailService {
 }
 
 export const emailService = new EmailService()
+

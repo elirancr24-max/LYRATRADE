@@ -272,7 +272,7 @@ export function DiaryPage() {
         {/* Slim header */}
         <div className="flex items-baseline gap-3 px-5 pt-6 pb-4 shrink-0">
           <h1 className="text-xl font-semibold text-text tracking-tight">יומן</h1>
-          <span className="text-[12px] text-text-muted/60">במה אליס עוסקת לאחרונה</span>
+          <span className="text-[12px] text-text-muted/60">במה לירה עוסקת לאחרונה</span>
           <button
             onClick={handleRefresh}
             className="ms-auto text-text-muted hover:text-text p-1.5 rounded-md hover:bg-bg-secondary transition-colors"
@@ -301,7 +301,7 @@ export function DiaryPage() {
 
             {!loading && rendered.length === 0 && !error && (
               <div className="flex flex-col items-center justify-center h-full gap-3 select-none">
-                <img src="/alice.ico" alt="Alice" className="w-12 h-12 rounded-2xl ring-1 ring-accent/20 opacity-70" />
+                <img src="/lyra.ico" alt="Lyra" className="w-12 h-12 rounded-2xl ring-1 ring-accent/20 opacity-70" />
                 <div className="text-center">
                   <h2 className="text-base font-semibold text-text mb-1">אין עדיין</h2>
                   <p className="text-[12px] text-text-muted">מחזורי Heartbeat יופיעו כאן כשיופעלו.</p>

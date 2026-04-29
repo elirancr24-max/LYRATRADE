@@ -1,1 +1,2 @@
-export type { OBBjectResponse } from '../../equity/types/base'
+﻿export type { OBBjectResponse } from '../../equity/types/base'
+

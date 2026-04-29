@@ -1,12 +1,12 @@
-/**
- * Indicator Calculator — 类型定义
+﻿/**
+ * Indicator Calculator ג€” ח±»ו‹ו®ה¹‰
  *
- * 通用 OHLCV 量化因子计算器，支持 equity / crypto / currency / commodity。
+ * י€ח”¨ OHLCV י‡ו–ו› ו­ט®¡ח®—ו™¨ן¼ז”¯ז equity / crypto / currency / commodityד€‚
  */
 
 // ==================== Data ====================
 
-/** 通用 OHLCV 数据，equity/crypto/currency/commodity 共用 */
+/** י€ח”¨ OHLCV ז•°ז®ן¼equity/crypto/currency/commodity ו…±ח”¨ */
 export interface OhlcvData {
   date: string
   open: number
@@ -17,39 +17,39 @@ export interface OhlcvData {
   [key: string]: unknown
 }
 
-/** 数据来源元数据 — 从实际 bar 数据提取，不人造 */
+/** ז•°ז®ז¥ז÷ו…ƒז•°ז® ג€” ה»ו®י™… bar ז•°ז®זו–ן¼ה¸ה÷÷י€  */
 export interface DataSourceMeta {
   symbol: string
-  from: string   // 第一根 bar 的 date
-  to: string     // 最后一根 bar 的 date
+  from: string   // ח¬¬ה¸€ז ¹ bar ח„ date
+  to: string     // ז€וה¸€ז ¹ bar ח„ date
   bars: number
 }
 
-/** getHistoricalData 的返回值 — OHLCV + 元数据 */
+/** getHistoricalData ח„ט¿”ו›ו€¼ ג€” OHLCV + ו…ƒז•°ז® */
 export interface HistoricalDataResult {
   data: OhlcvData[]
   meta: DataSourceMeta
 }
 
-/** 带数据来源元数据的数值数组 — 从 data-access 函数一路冒泡 */
+/** ו¸¦ז•°ז®ז¥ז÷ו…ƒז•°ז®ח„ז•°ו€¼ז•°ח»„ ג€” ה» data-access ו‡½ז•°ה¸€ט·¯ו†’ז³¡ */
 export interface TrackedValues {
   values: number[]
   source: DataSourceMeta
 }
 
-/** 从 number[] 或 TrackedValues 提取纯数组 */
+/** ה» number[] זˆ– TrackedValues זו–ח÷¯ז•°ח»„ */
 export function toValues(input: number[] | TrackedValues): number[] {
   return Array.isArray(input) ? input : input.values
 }
 
 // ==================== Context ====================
 
-/** 指标计算上下文 — 提供历史 OHLCV 数据获取能力 */
+/** ז‡ז ‡ט®¡ח®—ה¸ה¸‹ז–‡ ג€” זה¾›ו†ו² OHLCV ז•°ז®ט·ו–טƒ½ו› */
 export interface IndicatorContext {
   /**
-   * 获取历史 OHLCV 数据
-   * @param symbol - 资产 symbol，如 "AAPL"、"BTCUSD"、"EURUSD"
-   * @param interval - K 线周期，如 "1d", "1w", "1h"
+   * ט·ו–ו†ו² OHLCV ז•°ז®
+   * @param symbol - טµ„ה÷§ symbolן¼ו¦‚ "AAPL"ד€"BTCUSD"ד€"EURUSD"
+   * @param interval - K ח÷¿ו‘¨זן¼ו¦‚ "1d", "1w", "1h"
    */
   getHistoricalData: (symbol: string, interval: string) => Promise<HistoricalDataResult>
 }
@@ -99,3 +99,4 @@ export interface ArrayAccessNode {
   array: ASTNode
   index: ASTNode
 }
+

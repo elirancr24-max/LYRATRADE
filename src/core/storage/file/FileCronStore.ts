@@ -1,4 +1,4 @@
-import { readFile, writeFile, rename, mkdir, copyFile, unlink } from 'node:fs/promises'
+﻿import { readFile, writeFile, rename, mkdir, copyFile, unlink } from 'node:fs/promises'
 import { resolve, dirname } from 'node:path'
 import { randomUUID } from 'node:crypto'
 import type { CronJob } from '../../../task/cron/engine.js'
@@ -7,11 +7,11 @@ import type { ICronStore } from '../interfaces.js'
 const CRON_PATH = resolve('data', 'cron', 'jobs.json')
 
 /**
- * File-based cron store — mirrors the atomic-write logic from the CronEngine
+ * File-based cron store ג€” mirrors the atomic-write logic from the CronEngine
  * internals. userId is ignored in file mode (single-user).
  *
  * Preserves the Windows EPERM/EBUSY retry + copy-then-unlink fallback from
- * the original implementation — required for Windows dev environments.
+ * the original implementation ג€” required for Windows dev environments.
  */
 export class FileCronStore implements ICronStore {
   async loadJobs(_userId: string): Promise<CronJob[]> {
@@ -55,3 +55,4 @@ export class FileCronStore implements ICronStore {
     throw lastErr
   }
 }
+

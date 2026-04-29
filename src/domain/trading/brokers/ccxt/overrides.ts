@@ -1,4 +1,4 @@
-/**
+﻿/**
  * Exchange-specific overrides for CcxtBroker.
  *
  * CCXT's "unified API" behaves differently across exchanges:
@@ -8,14 +8,14 @@
  * - Hyperliquid: market orders require a ref price, fetchPositions omits markPrice
  *
  * Each tested exchange gets its own override file in exchanges/. Only override
- * what's different — unset methods fall through to the default.
+ * what's different ג€” unset methods fall through to the default.
  *
  * Override convention: every override receives the original args plus a final
  * `defaultImpl` parameter. The override can choose to:
- *   - call defaultImpl(...args)        → run the default behavior
- *   - call defaultImpl(modifiedArgs)   → modify inputs, then run default
- *   - postprocess defaultImpl's result → modify outputs
- *   - ignore defaultImpl entirely      → completely replace the implementation
+ *   - call defaultImpl(...args)        ג†’ run the default behavior
+ *   - call defaultImpl(modifiedArgs)   ג†’ modify inputs, then run default
+ *   - postprocess defaultImpl's result ג†’ modify outputs
+ *   - ignore defaultImpl entirely      ג†’ completely replace the implementation
  *
  * To add a new exchange:
  *   1. Create exchanges/<name>.ts exporting a CcxtExchangeOverrides object
@@ -126,3 +126,4 @@ export const exchangeOverrides: Record<string, CcxtExchangeOverrides> = {
   bybit: bybitOverrides,
   hyperliquid: hyperliquidOverrides,
 }
+

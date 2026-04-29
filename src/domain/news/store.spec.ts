@@ -1,4 +1,4 @@
-import { describe, it, expect, beforeEach, afterEach } from 'vitest'
+﻿import { describe, it, expect, beforeEach, afterEach } from 'vitest'
 import { NewsCollectorStore, computeDedupKey } from './store'
 import { unlink, readFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
@@ -212,3 +212,4 @@ describe('NewsCollectorStore', () => {
     })
   })
 })
+

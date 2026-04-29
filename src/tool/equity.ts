@@ -1,9 +1,9 @@
-/**
+﻿/**
  * Equity AI Tools
  *
  * equityGetProfile / equityGetFinancials / equityGetRatios / equityGetEstimates /
  * equityGetEarningsCalendar / equityGetInsiderTrading / equityDiscover:
- *   透传到 OpenBB equity API，为 AI 提供基本面和市场发现能力。
+ *   י€ה¼ וˆ° OpenBB equity APIן¼ה¸÷ AI זה¾›ו÷ז¬י¢ו’ו¸‚ו÷ו‘ח°טƒ½ו›ד€‚
  */
 
 import { tool } from 'ai'
@@ -85,7 +85,7 @@ If unsure about the symbol, use marketSearchForResearch to find it.`,
       description: `Get upcoming and recent earnings release dates.
 
 Returns a list of companies with their expected earnings dates.
-IMPORTANT: Check this before holding positions — earnings events carry significant risk.
+IMPORTANT: Check this before holding positions ג€” earnings events carry significant risk.
 
 Can be queried by symbol (specific company) or by date range (market-wide).`,
       inputSchema: z.object({
@@ -141,3 +141,4 @@ Use this to get a pulse on what the market is trading today.`,
     }),
   }
 }
+

@@ -1,7 +1,7 @@
-/**
- * E2E test setup — shared, lazily-initialized broker instances.
+﻿/**
+ * E2E test setup ג€” shared, lazily-initialized broker instances.
  *
- * Uses the same code path as main.ts: readAccountsConfig → createBroker.
+ * Uses the same code path as main.ts: readAccountsConfig ג†’ createBroker.
  * Only selects accounts in paper/sandbox/demo environments (isPaper check).
  *
  * Singleton: first call loads config + inits all brokers. Subsequent calls
@@ -23,7 +23,7 @@ export interface TestAccount {
 
 // ==================== Safety ====================
 
-/** Unified paper/sandbox check — E2E only runs non-live accounts. */
+/** Unified paper/sandbox check ג€” E2E only runs non-live accounts. */
 function isPaper(acct: AccountConfig): boolean {
   const bc = acct.brokerConfig
   switch (acct.type) {
@@ -41,11 +41,11 @@ function hasCredentials(acct: AccountConfig): boolean {
     case 'alpaca':
       return !!bc.apiKey
     case 'ccxt':
-      // CCXT exchanges use different credential schemes — apiKey/secret for most,
+      // CCXT exchanges use different credential schemes ג€” apiKey/secret for most,
       // walletAddress/privateKey for Hyperliquid, etc. Match any standard CCXT field.
       return CCXT_CREDENTIAL_FIELDS.some(k => !!(bc as Record<string, unknown>)[k])
     case 'ibkr':
-      return true  // no API key — auth via TWS/Gateway login
+      return true  // no API key ג€” auth via TWS/Gateway login
     default:
       return true
   }
@@ -90,7 +90,7 @@ async function initAll(): Promise<TestAccount[]> {
       const bc = acct.brokerConfig
       const reachable = await isTcpReachable(String(bc.host ?? '127.0.0.1'), Number(bc.port ?? 7497))
       if (!reachable) {
-        console.warn(`e2e setup: ${acct.id} — TWS not reachable at ${bc.host ?? '127.0.0.1'}:${bc.port ?? 7497}, skipping`)
+        console.warn(`e2e setup: ${acct.id} ג€” TWS not reachable at ${bc.host ?? '127.0.0.1'}:${bc.port ?? 7497}, skipping`)
         continue
       }
     }
@@ -119,3 +119,4 @@ async function initAll(): Promise<TestAccount[]> {
 export function filterByProvider(accounts: TestAccount[], provider: AccountConfig['type']): TestAccount[] {
   return accounts.filter(a => a.provider === provider)
 }
+

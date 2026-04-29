@@ -1,4 +1,4 @@
-import type { BrowserRouteContext } from "../server-context.js";
+﻿import type { BrowserRouteContext } from "../server-context.js";
 import type { BrowserRequest, BrowserResponse, BrowserRouteRegistrar } from "./types.js";
 import { escapeRegExp } from "../../utils.js";
 import { registerBrowserRoutes } from "./index.js";
@@ -124,3 +124,4 @@ export function createBrowserRouteDispatcher(ctx: BrowserRouteContext) {
 }
 
 export type { BrowserDispatchRequest, BrowserDispatchResponse };
+

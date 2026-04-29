@@ -1,4 +1,4 @@
-/**
+﻿/**
  * Stub: utils/delivery-context.ts
  * Upstream: openclaw/src/utils/delivery-context.ts
  * Only DeliveryContext type is used (by gateway/session-utils.types.ts).
@@ -19,3 +19,4 @@ export type DeliveryContext = {
   source?: DeliveryContextSessionSource;
   [key: string]: unknown;
 };
+

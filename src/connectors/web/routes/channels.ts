@@ -1,4 +1,4 @@
-import { Hono } from 'hono'
+﻿import { Hono } from 'hono'
 import { SessionStore } from '../../../core/session.js'
 import { readWebSubchannels, writeWebSubchannels } from '../../../core/config.js'
 import type { WebChannel } from '../../../core/types.js'
@@ -14,17 +14,17 @@ interface ChannelsDeps {
 export function createChannelsRoutes({ sessions, sseByChannel }: ChannelsDeps) {
   const app = new Hono()
 
-  /** GET / — list all channels (default first, then sub-channels) */
+  /** GET / ג€” list all channels (default first, then sub-channels) */
   app.get('/', async (c) => {
     const subChannels = await readWebSubchannels()
     const channels = [
-      { id: 'default', label: 'Alice' },
+      { id: 'default', label: 'Lyra' },
       ...subChannels,
     ]
     return c.json({ channels })
   })
 
-  /** POST / — create a new sub-channel */
+  /** POST / ג€” create a new sub-channel */
   app.post('/', async (c) => {
     const body = await c.req.json() as {
       id?: string
@@ -79,7 +79,7 @@ export function createChannelsRoutes({ sessions, sseByChannel }: ChannelsDeps) {
     return c.json({ channel: newChannel }, 201)
   })
 
-  /** PUT /:id — update a sub-channel */
+  /** PUT /:id ג€” update a sub-channel */
   app.put('/:id', async (c) => {
     const id = c.req.param('id')
     if (id === 'default') return c.json({ error: 'cannot modify default channel' }, 400)
@@ -108,7 +108,7 @@ export function createChannelsRoutes({ sessions, sseByChannel }: ChannelsDeps) {
     return c.json({ channel: updated })
   })
 
-  /** DELETE /:id — delete a sub-channel */
+  /** DELETE /:id ג€” delete a sub-channel */
   app.delete('/:id', async (c) => {
     const id = c.req.param('id')
     if (id === 'default') return c.json({ error: 'cannot delete default channel' }, 400)
@@ -127,3 +127,4 @@ export function createChannelsRoutes({ sessions, sseByChannel }: ChannelsDeps) {
 
   return app
 }
+

@@ -1,4 +1,4 @@
-export type CompiledGlobPattern =
+﻿export type CompiledGlobPattern =
   | { kind: "all" }
   | { kind: "exact"; value: string }
   | { kind: "regex"; value: RegExp };
@@ -54,3 +54,4 @@ export function matchesAnyGlobPattern(value: string, patterns: CompiledGlobPatte
   }
   return false;
 }
+

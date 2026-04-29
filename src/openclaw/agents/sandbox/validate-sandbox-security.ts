@@ -1,5 +1,5 @@
-/**
- * Sandbox security validation — blocks dangerous Docker configurations.
+﻿/**
+ * Sandbox security validation ג€” blocks dangerous Docker configurations.
  *
  * Threat model: local-trusted config, but protect against foot-guns and config injection.
  * Enforced at runtime when creating sandbox containers.
@@ -44,7 +44,7 @@ export function parseBindSourcePath(bind: string): string {
   const trimmed = bind.trim();
   const firstColon = trimmed.indexOf(":");
   if (firstColon <= 0) {
-    // No colon or starts with colon — treat as source.
+    // No colon or starts with colon ג€” treat as source.
     return trimmed;
   }
   return trimmed.slice(0, firstColon);
@@ -119,7 +119,7 @@ function formatBindBlockedError(params: { bind: string; reason: BlockedBindReaso
 }
 
 /**
- * Validate bind mounts — throws if any source path is dangerous.
+ * Validate bind mounts ג€” throws if any source path is dangerous.
  * Includes a symlink/realpath pass when the source path exists.
  */
 export function validateBindMounts(binds: string[] | undefined): void {
@@ -193,3 +193,4 @@ export function validateSandboxSecurity(cfg: {
   validateSeccompProfile(cfg.seccompProfile);
   validateApparmorProfile(cfg.apparmorProfile);
 }
+

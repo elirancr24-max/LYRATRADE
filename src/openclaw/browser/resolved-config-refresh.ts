@@ -1,4 +1,4 @@
-import type { BrowserServerState } from "./server-context.types.js";
+﻿import type { BrowserServerState } from "./server-context.types.js";
 import { createConfigIO, loadConfig } from "../config/config.js";
 import { resolveBrowserConfig, resolveProfile, type ResolvedBrowserProfile } from "./config.js";
 
@@ -56,3 +56,4 @@ export function resolveBrowserProfileWithHotReload(params: {
   profile = resolveProfile(params.current.resolved, params.name);
   return profile;
 }
+

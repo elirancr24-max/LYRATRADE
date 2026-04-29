@@ -1,4 +1,4 @@
-import type { PortListener, PortListenerKind, PortUsage } from "./ports-types.js";
+﻿import type { PortListener, PortListenerKind, PortUsage } from "./ports-types.js";
 import { formatCliCommand } from "../cli/command-format.js";
 
 export function classifyPortListener(listener: PortListener, port: number): PortListenerKind {
@@ -67,3 +67,4 @@ export function formatPortDiagnostics(diagnostics: PortUsage): string[] {
   }
   return lines;
 }
+

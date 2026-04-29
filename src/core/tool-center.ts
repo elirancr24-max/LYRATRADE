@@ -1,5 +1,5 @@
-/**
- * ToolCenter — unified tool registry.
+﻿/**
+ * ToolCenter ג€” unified tool registry.
  *
  * All tool definitions are registered here once during bootstrap.
  * Consumers (AI providers, MCP plugin, etc.) pull from ToolCenter
@@ -24,7 +24,7 @@ export class ToolCenter {
     }
   }
 
-  /** Vercel AI SDK format — returns only enabled tools (reads disabled list from disk). */
+  /** Vercel AI SDK format ג€” returns only enabled tools (reads disabled list from disk). */
   async getVercelTools(): Promise<Record<string, Tool>> {
     const { disabled } = await readToolsConfig()
     const result: Record<string, Tool> = {}
@@ -41,7 +41,7 @@ export class ToolCenter {
     return result
   }
 
-  /** MCP format — same filtering as Vercel. Kept separate for future divergence. */
+  /** MCP format ג€” same filtering as Vercel. Kept separate for future divergence. */
   async getMcpTools(): Promise<Record<string, Tool>> {
     return this.getVercelTools()
   }
@@ -70,3 +70,4 @@ export class ToolCenter {
     return Object.keys(this.tools)
   }
 }
+

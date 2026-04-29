@@ -1,12 +1,12 @@
-/**
- * MCP Export — shared bridge from Vercel AI SDK tools to MCP format.
+﻿/**
+ * MCP Export ג€” shared bridge from Vercel AI SDK tools to MCP format.
  *
  * Used by both `src/server/mcp.ts` (external MCP server) and
  * `src/ai-providers/agent-sdk/tool-bridge.ts` (Agent SDK in-process MCP).
  *
  * Handles:
  * - Zod shape extraction with number coercion (MCP clients may send "80" instead of 80)
- * - Tool result → MCP content block conversion
+ * - Tool result ג†’ MCP content block conversion
  * - Execute wrapper (try/catch + toolCallId generation)
  */
 
@@ -65,7 +65,7 @@ export function toMcpContent(result: unknown): McpContent[] {
 
 /**
  * If the schema is a Zod v4 number type (possibly wrapped in optional),
- * return a coerced copy that accepts string → number conversion.
+ * return a coerced copy that accepts string ג†’ number conversion.
  * Preserves all refinements (int, positive, min, max, nonnegative).
  *
  * This is the MCP boundary adaptation: tool definitions stay strict,
@@ -128,3 +128,4 @@ export function wrapToolExecute(tool: Tool): (args: any) => Promise<McpToolResul
     }
   }
 }
+

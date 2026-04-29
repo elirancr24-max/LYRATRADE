@@ -1,4 +1,4 @@
-/**
+﻿/**
  * OpenBB Economy REST API Client
  *
  * Wraps the OpenBB sidecar API (default: http://localhost:6900).
@@ -236,3 +236,4 @@ export class OpenBBEconomyClient {
     return envelope.results ?? []
   }
 }
+

@@ -1,4 +1,4 @@
-import type { Server } from "node:http";
+﻿import type { Server } from "node:http";
 import type { RunningChrome } from "./chrome.js";
 import type { BrowserTab } from "./client.js";
 import type { ResolvedBrowserConfig, ResolvedBrowserProfile } from "./config.js";
@@ -74,3 +74,4 @@ export type ContextOptions = {
   onEnsureAttachTarget?: (profile: ResolvedBrowserProfile) => Promise<void>;
   refreshConfigFromDisk?: boolean;
 };
+

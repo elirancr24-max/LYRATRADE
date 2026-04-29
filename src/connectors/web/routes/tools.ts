@@ -1,4 +1,4 @@
-import { Hono } from 'hono'
+﻿import { Hono } from 'hono'
 import { z } from 'zod'
 import type { ToolCenter } from '../../../core/tool-center.js'
 import { readToolsConfig, writeConfigSection } from '../../../core/config.js'
@@ -8,7 +8,7 @@ import { extractMcpShape, wrapToolExecute } from '../../../core/mcp-export.js'
 export function createToolsRoutes(toolCenter: ToolCenter) {
   const app = new Hono()
 
-  /** GET / — inventory + disabled list */
+  /** GET / ג€” inventory + disabled list */
   app.get('/', async (c) => {
     try {
       const inventory = toolCenter.getInventory()
@@ -19,7 +19,7 @@ export function createToolsRoutes(toolCenter: ToolCenter) {
     }
   })
 
-  /** PUT / — update disabled list */
+  /** PUT / ג€” update disabled list */
   app.put('/', async (c) => {
     try {
       const body = await c.req.json()
@@ -33,7 +33,7 @@ export function createToolsRoutes(toolCenter: ToolCenter) {
     }
   })
 
-  /** GET /:name — full tool detail with JSON Schema */
+  /** GET /:name ג€” full tool detail with JSON Schema */
   app.get('/:name', (c) => {
     const name = c.req.param('name')
     const tool = toolCenter.get(name)
@@ -52,7 +52,7 @@ export function createToolsRoutes(toolCenter: ToolCenter) {
     })
   })
 
-  /** POST /:name/execute — execute a tool with given input */
+  /** POST /:name/execute ג€” execute a tool with given input */
   app.post('/:name/execute', async (c) => {
     const name = c.req.param('name')
     const tool = toolCenter.get(name)
@@ -60,7 +60,7 @@ export function createToolsRoutes(toolCenter: ToolCenter) {
 
     const rawInput = await c.req.json().catch(() => ({}))
 
-    // Validate + coerce through MCP shape (handles string→number etc.)
+    // Validate + coerce through MCP shape (handles stringג†’number etc.)
     const shape = extractMcpShape(tool)
     const schema = z.object(shape)
     let validated: Record<string, unknown>
@@ -77,3 +77,4 @@ export function createToolsRoutes(toolCenter: ToolCenter) {
 
   return app
 }
+

@@ -1,11 +1,11 @@
-/**
- * CodexProvider — AIProvider backed by OpenAI Codex models via ChatGPT subscription OAuth.
+﻿/**
+ * CodexProvider ג€” AIProvider backed by OpenAI Codex models via ChatGPT subscription OAuth.
  *
  * Calls the Responses API at chatgpt.com/backend-api/codex/responses using
  * the standard OpenAI TypeScript SDK. Auth tokens are read from ~/.codex/auth.json
  * (created by `codex login`).
  *
- * Context is managed by us — each call starts fresh (no previous_response_id).
+ * Context is managed by us ג€” each call starts fresh (no previous_response_id).
  * Tools are injected via the Responses API `tools` field.
  */
 
@@ -69,7 +69,7 @@ export class CodexProvider implements AIProvider {
     const instructions = await this.getSystemPrompt()
 
     try {
-      // Use streaming — the ChatGPT subscription endpoint may not support non-streaming
+      // Use streaming ג€” the ChatGPT subscription endpoint may not support non-streaming
       const stream = client.responses.stream({
         model,
         instructions,
@@ -114,7 +114,7 @@ export class CodexProvider implements AIProvider {
   }
 
   /**
-   * The manual tool loop — sends requests to the Responses API and executes
+   * The manual tool loop ג€” sends requests to the Responses API and executes
    * function calls until the model responds with text only or we hit maxSteps.
    */
   private async *toolLoop(
@@ -199,7 +199,7 @@ export class CodexProvider implements AIProvider {
 
       accumulatedText += stepText
 
-      // No function calls — model is done
+      // No function calls ג€” model is done
       if (functionCalls.length === 0) {
         yield { type: 'done', result: { text: accumulatedText, media: [] } }
         return
@@ -269,3 +269,4 @@ export class CodexProvider implements AIProvider {
     }
   }
 }
+

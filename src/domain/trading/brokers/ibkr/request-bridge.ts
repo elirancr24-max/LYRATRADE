@@ -1,5 +1,5 @@
-/**
- * RequestBridge — callback→Promise bridging layer for IBKR TWS API.
+﻿/**
+ * RequestBridge ג€” callbackג†’Promise bridging layer for IBKR TWS API.
  *
  * Extends DefaultEWrapper to intercept TWS callbacks and route them
  * to pending Promises. Three routing modes:
@@ -25,7 +25,7 @@ import {
   type OrderState,
   type EClient,
   type TickAttrib,
-} from '@traderalice/ibkr'
+} from '@lyratrade/ibkr'
 import { BrokerError } from '../types.js'
 import { classifyIbkrError } from './ibkr-contracts.js'
 import type {
@@ -386,10 +386,10 @@ export class RequestBridge extends DefaultEWrapper {
   // ---- Error routing ----
 
   override error(reqId: number, _errorTime: number, errorCode: number, errorString: string): void {
-    // Informational messages (code >= 2000) — data farm status, etc.
+    // Informational messages (code >= 2000) ג€” data farm status, etc.
     if (errorCode >= 2000) return
 
-    // System-level errors (reqId === -1) — connectivity events
+    // System-level errors (reqId === -1) ג€” connectivity events
     if (reqId === NO_VALID_ID) {
       if (errorCode === 502 || errorCode === 504 || errorCode === 1100) {
         // These will be followed by connectionClosed() which rejects all
@@ -397,7 +397,7 @@ export class RequestBridge extends DefaultEWrapper {
       return
     }
 
-    // Request-specific errors — reject the corresponding pending Promise
+    // Request-specific errors ג€” reject the corresponding pending Promise
     const brokerError = classifyIbkrError(errorCode, errorString)
 
     // Try reqId-based first, then orderId-based
@@ -606,3 +606,4 @@ export class RequestBridge extends DefaultEWrapper {
     this.currentTimePending = null
   }
 }
+

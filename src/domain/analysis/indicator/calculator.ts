@@ -1,9 +1,9 @@
-/**
- * Indicator Calculator — AST 表达式解析与求值
+﻿/**
+ * Indicator Calculator ג€” AST ט¡¨ט¾¾ו¼ט§£זה¸ז±‚ו€¼
  *
- * 通用量化因子计算器，支持 equity / crypto / currency。
+ * י€ח”¨י‡ו–ו› ו­ט®¡ח®—ו™¨ן¼ז”¯ז equity / crypto / currencyד€‚
  *
- * 支持类 Excel 公式语法：
+ * ז”¯זח±» Excel ו…¬ו¼ט¯­ז³•ן¼
  * - SMA(CLOSE('AAPL', '1d'), 50)
  * - RSI(CLOSE('BTCUSD', '1d'), 14)
  * - (CLOSE('EURUSD', '1d')[-1] - SMA(CLOSE('EURUSD', '1d'), 50)) / SMA(CLOSE('EURUSD', '1d'), 50) * 100
@@ -59,7 +59,7 @@ export class IndicatorCalculator {
     if (typeof result === 'number') {
       return parseFloat(result.toFixed(precision))
     }
-    // TrackedValues — apply precision to values array
+    // TrackedValues ג€” apply precision to values array
     if (!Array.isArray(result) && typeof result === 'object' && 'values' in result && 'source' in result) {
       return (result as TrackedValues).values.map((v) => parseFloat(v.toFixed(precision)))
     }
@@ -265,7 +265,7 @@ export class IndicatorCalculator {
     const { name, args } = node
     const evaluatedArgs = await Promise.all(args.map((arg) => this.evaluate(arg)))
 
-    // Data access functions: FUNC('symbol', 'interval') → TrackedValues
+    // Data access functions: FUNC('symbol', 'interval') ג†’ TrackedValues
     if (name === 'CLOSE' || name === 'HIGH' || name === 'LOW' || name === 'OPEN' || name === 'VOLUME') {
       const fn = DataAccess[name]
       const result = await fn(evaluatedArgs[0] as string, evaluatedArgs[1] as string, this.context)
@@ -273,7 +273,7 @@ export class IndicatorCalculator {
       return result
     }
 
-    // Statistics functions — accept number[] | TrackedValues
+    // Statistics functions ג€” accept number[] | TrackedValues
     if (name === 'SMA') return Statistics.SMA(evaluatedArgs[0] as number[] | TrackedValues, evaluatedArgs[1] as number)
     if (name === 'EMA') return Statistics.EMA(evaluatedArgs[0] as number[] | TrackedValues, evaluatedArgs[1] as number)
     if (name === 'STDEV') return Statistics.STDEV(evaluatedArgs[0] as number[] | TrackedValues)
@@ -282,7 +282,7 @@ export class IndicatorCalculator {
     if (name === 'SUM') return Statistics.SUM(evaluatedArgs[0] as number[] | TrackedValues)
     if (name === 'AVERAGE') return Statistics.AVERAGE(evaluatedArgs[0] as number[] | TrackedValues)
 
-    // Technical indicator functions — accept number[] | TrackedValues
+    // Technical indicator functions ג€” accept number[] | TrackedValues
     if (name === 'RSI') return Technical.RSI(evaluatedArgs[0] as number[] | TrackedValues, evaluatedArgs[1] as number)
     if (name === 'BBANDS')
       return Technical.BBANDS(evaluatedArgs[0] as number[] | TrackedValues, evaluatedArgs[1] as number, evaluatedArgs[2] as number)
@@ -348,3 +348,4 @@ export class IndicatorCalculator {
     return values[actualIndex]
   }
 }
+

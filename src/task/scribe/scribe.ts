@@ -1,5 +1,5 @@
-/**
- * Scribe — News summarization sub-agent.
+﻿/**
+ * Scribe ג€” News summarization sub-agent.
  * Fires every 30m. Reads recent news feeds and produces a brief market intelligence report.
  */
 
@@ -85,3 +85,4 @@ export function createScribe(opts: ScribeOpts) {
   }
   return createSubAgent(factoryOpts)
 }
+

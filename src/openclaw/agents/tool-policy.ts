@@ -1,4 +1,4 @@
-import type { AnyAgentTool } from "./tools/common.js";
+﻿import type { AnyAgentTool } from "./tools/common.js";
 
 export type ToolProfileId = "minimal" | "coding" | "messaging" | "full";
 
@@ -301,3 +301,4 @@ export function mergeAlsoAllowPolicy<TPolicy extends { allow?: string[] }>(
   }
   return { ...policy, allow: Array.from(new Set([...policy.allow, ...alsoAllow])) };
 }
+

@@ -1,4 +1,4 @@
-function baseHtml(content: string): string {
+﻿function baseHtml(content: string): string {
   return `<!DOCTYPE html>
 <html lang="he" dir="rtl">
 <head>
@@ -17,31 +17,31 @@ function baseHtml(content: string): string {
     td.highlight { color: #58a6ff; font-weight: 600; }
     .benefits { list-style: none; padding: 0; margin: 16px 0; }
     .benefits li { color: #8b949e; font-size: 15px; padding: 6px 0; }
-    .benefits li::before { content: "✓ "; color: #3fb950; }
+    .benefits li::before { content: "ג“ "; color: #3fb950; }
     .footer { text-align: center; margin-top: 32px; color: #484f58; font-size: 12px; }
   </style>
 </head>
 <body>
   <div class="container">
     <div class="card">${content}</div>
-    <div class="footer">OpenAlice &copy; 2026 &mdash; <a href="https://app.openalice.com" style="color: #58a6ff; text-decoration: none;">app.openalice.com</a></div>
+    <div class="footer">LyraTrade &copy; 2026 &mdash; <a href="https://app.lyratrade.com" style="color: #58a6ff; text-decoration: none;">app.lyratrade.com</a></div>
   </div>
 </body>
 </html>`
 }
 
 export function renderDay13(name?: string | null): { subject: string; html: string } {
-  const greeting = name ? `שלום ${name}` : 'שלום'
-  const subject = 'שדרג ל-Pro וקבל פי 20 יותר 🚀'
+  const greeting = name ? `׳©׳׳•׳ ${name}` : '׳©׳׳•׳'
+  const subject = '׳©׳“׳¨׳’ ׳-Pro ׳•׳§׳‘׳ ׳₪׳™ 20 ׳™׳•׳×׳¨ נ€'
   const html = baseHtml(`
     <h1>${greeting},</h1>
-    <p>אתה משתמש ב-OpenAlice כבר שבועיים. הגיע הזמן לשחרר את מלוא הפוטנציאל.</p>
+    <p>׳׳×׳” ׳׳©׳×׳׳© ׳‘-LyraTrade ׳›׳‘׳¨ ׳©׳‘׳•׳¢׳™׳™׳. ׳”׳’׳™׳¢ ׳”׳–׳׳ ׳׳©׳—׳¨׳¨ ׳׳× ׳׳׳•׳ ׳”׳₪׳•׳˜׳ ׳¦׳™׳׳.</p>
 
     <table>
       <thead>
         <tr>
-          <th>תוכנית</th>
-          <th>הודעות ביום</th>
+          <th>׳×׳•׳›׳ ׳™׳×</th>
+          <th>׳”׳•׳“׳¢׳•׳× ׳‘׳™׳•׳</th>
         </tr>
       </thead>
       <tbody>
@@ -50,7 +50,7 @@ export function renderDay13(name?: string | null): { subject: string; html: stri
           <td>50</td>
         </tr>
         <tr>
-          <td class="highlight">Pro ⭐</td>
+          <td class="highlight">Pro ג­</td>
           <td class="highlight">1,000</td>
         </tr>
         <tr>
@@ -60,16 +60,17 @@ export function renderDay13(name?: string | null): { subject: string; html: stri
       </tbody>
     </table>
 
-    <p><strong style="color: #e6edf3;">מה מקבלים ב-Pro:</strong></p>
+    <p><strong style="color: #e6edf3;">׳׳” ׳׳§׳‘׳׳™׳ ׳‘-Pro:</strong></p>
     <ul class="benefits">
-      <li>פי 20 יותר הודעות ביום (1,000 במקום 50)</li>
-      <li>עדיפות בתגובות AI בשעות עומס</li>
-      <li>גישה לפיצ'רים מתקדמים לפני כולם</li>
-      <li>תמיכה ישירה בעדיפות גבוהה</li>
-      <li>היסטוריית שיחות ללא הגבלה</li>
+      <li>׳₪׳™ 20 ׳™׳•׳×׳¨ ׳”׳•׳“׳¢׳•׳× ׳‘׳™׳•׳ (1,000 ׳‘׳׳§׳•׳ 50)</li>
+      <li>׳¢׳“׳™׳₪׳•׳× ׳‘׳×׳’׳•׳‘׳•׳× AI ׳‘׳©׳¢׳•׳× ׳¢׳•׳׳¡</li>
+      <li>׳’׳™׳©׳” ׳׳₪׳™׳¦'׳¨׳™׳ ׳׳×׳§׳“׳׳™׳ ׳׳₪׳ ׳™ ׳›׳•׳׳</li>
+      <li>׳×׳׳™׳›׳” ׳™׳©׳™׳¨׳” ׳‘׳¢׳“׳™׳₪׳•׳× ׳’׳‘׳•׳”׳”</li>
+      <li>׳”׳™׳¡׳˜׳•׳¨׳™׳™׳× ׳©׳™׳—׳•׳× ׳׳׳ ׳”׳’׳‘׳׳”</li>
     </ul>
 
-    <a href="https://app.openalice.com/billing" class="cta">שדרג ל-Pro</a>
+    <a href="https://app.lyratrade.com/billing" class="cta">׳©׳“׳¨׳’ ׳-Pro</a>
   `)
   return { subject, html }
 }
+

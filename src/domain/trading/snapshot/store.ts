@@ -1,12 +1,12 @@
-/**
- * Snapshot store — chunked JSONL persistence with index.
+﻿/**
+ * Snapshot store ג€” chunked JSONL persistence with index.
  *
  * Storage layout:
  *   data/trading/{accountId}/snapshots/
- *   ├── index.json
- *   ├── chunk-0001.jsonl
- *   ├── chunk-0002.jsonl
- *   └── ...
+ *   ג”ג”€ג”€ index.json
+ *   ג”ג”€ג”€ chunk-0001.jsonl
+ *   ג”ג”€ג”€ chunk-0002.jsonl
+ *   ג””ג”€ג”€ ...
  *
  * Each chunk holds up to CHUNK_SIZE snapshots (one JSON line each).
  * The index tracks chunk metadata for efficient time-range queries.
@@ -101,7 +101,7 @@ export function createSnapshotStore(accountId: string, options?: SnapshotStoreOp
       if (kept.length === lines.length) continue // not found in this chunk
 
       if (kept.length === 0) {
-        // Chunk is empty — remove file and index entry
+        // Chunk is empty ג€” remove file and index entry
         await unlink(filePath).catch(() => {})
         index.chunks.splice(i, 1)
       } else {
@@ -167,3 +167,4 @@ export function createSnapshotStore(accountId: string, options?: SnapshotStoreOp
     },
   }
 }
+

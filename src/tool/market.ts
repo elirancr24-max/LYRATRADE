@@ -1,10 +1,10 @@
-/**
+﻿/**
  * Market Search AI Tool
  *
  * marketSearchForResearch:
- *   统一的市场数据 symbol 搜索入口，跨 equity / crypto / currency / commodity 四个资产类别。
- *   实际聚合逻辑位于 domain/market-data/aggregate-search，HTTP 层（/api/market/search）
- *   也复用同一个函数——AI 与 UI 看到的是同一份结果。
+ *   ח»ה¸€ח„ו¸‚ו÷ז•°ז® symbol זח´¢ו…¥ו£ן¼ט·¨ equity / crypto / currency / commodity ו››ה¸×טµ„ה÷§ח±»וˆ«ד€‚
+ *   ו®י™…טוˆי€»ט¾‘ה½ה÷ domain/market-data/aggregate-searchן¼HTTP ו±‚ן¼ˆ/api/market/searchן¼‰
+ *   ה¹ו₪ח”¨וה¸€ה¸×ו‡½ז•°ג€”ג€”AI ה¸ UI ח‹וˆ°ח„ז˜¯וה¸€ה»½ח»“זד€‚
  */
 
 import { tool } from 'ai'
@@ -25,11 +25,11 @@ come from Yahoo Finance fuzzy search; commodity results come from a canonical ca
 Currency results are filtered to XXXUSD pairs only.
 
 For commodities, use the canonical id (e.g. "gold", "crude_oil", "copper") with calculateIndicator
-and other tools — provider-specific tickers (GC=F, GCUSD) are resolved automatically.
+and other tools ג€” provider-specific tickers (GC=F, GCUSD) are resolved automatically.
 
 If unsure about the symbol, use this to find the correct one for market data tools
 (equityGetProfile, equityGetFinancials, calculateIndicator, etc.).
-This is NOT for trading — use searchContracts to find broker-tradeable contracts.`,
+This is NOT for trading ג€” use searchContracts to find broker-tradeable contracts.`,
       inputSchema: z.object({
         query: z.string().describe('Keyword to search, e.g. "AAPL", "bitcoin", "EUR"'),
         limit: z.number().int().positive().optional().describe('Max results per asset class (default: 20)'),
@@ -44,3 +44,4 @@ This is NOT for trading — use searchContracts to find broker-tradeable contrac
     }),
   }
 }
+

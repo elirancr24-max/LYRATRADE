@@ -1,4 +1,4 @@
-export type NodeMatchCandidate = {
+﻿export type NodeMatchCandidate = {
   nodeId: string;
   displayName?: string;
   remoteIp?: string;
@@ -67,3 +67,4 @@ export function resolveNodeIdFromCandidates(nodes: NodeMatchCandidate[], query: 
       .join(", ")})`,
   );
 }
+

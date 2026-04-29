@@ -1,7 +1,7 @@
-/**
- * MockBroker — in-memory exchange implementing IBroker.
+﻿/**
+ * MockBroker ג€” in-memory exchange implementing IBroker.
  *
- * Same level as CcxtBroker/AlpacaBroker — a full behavioral implementation,
+ * Same level as CcxtBroker/AlpacaBroker ג€” a full behavioral implementation,
  * not just vi.fn() stubs. Internally all-Decimal for precision guarantees.
  *
  * Market orders fill immediately. Limit orders go to pending (use
@@ -10,7 +10,7 @@
 
 import { z } from 'zod'
 import Decimal from 'decimal.js'
-import { Contract, ContractDescription, ContractDetails, Order, OrderState, UNSET_DECIMAL } from '@traderalice/ibkr'
+import { Contract, ContractDescription, ContractDetails, Order, OrderState, UNSET_DECIMAL } from '@lyratrade/ibkr'
 import type {
   IBroker,
   AccountCapabilities,
@@ -245,7 +245,7 @@ export class MockBroker implements IBroker {
         status: 'Filled', fillPrice: price,
       })
 
-      // Return submitted — actual fill status discovered via getOrder/sync
+      // Return submitted ג€” actual fill status discovered via getOrder/sync
       // (MockBroker executes internally but doesn't expose execution in response,
       // matching real exchange async behavior)
       const orderState = new OrderState()
@@ -254,7 +254,7 @@ export class MockBroker implements IBroker {
       return { success: true, orderId, orderState }
     }
 
-    // Limit/stop order → pending
+    // Limit/stop order ג†’ pending
     const pendingOrder = this._cloneOrder(order, orderId)
     this._orders.set(orderId, {
       id: orderId, contract, order: pendingOrder, status: 'Submitted',
@@ -525,7 +525,7 @@ export class MockBroker implements IBroker {
       // Reduce/close position
       const remaining = existing.quantity.minus(qty)
       if (remaining.lte(0)) {
-        // Fully closed (or flipped — for simplicity we just delete)
+        // Fully closed (or flipped ג€” for simplicity we just delete)
         this._positions.delete(key)
       } else {
         existing.quantity = remaining
@@ -546,3 +546,4 @@ export class MockBroker implements IBroker {
     return o
   }
 }
+

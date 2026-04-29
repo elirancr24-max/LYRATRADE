@@ -1,4 +1,4 @@
-/**
+﻿/**
  * Web UI streaming tests.
  *
  * Simulates the chat.ts POST handler flow: AgentCenter produces a
@@ -237,7 +237,7 @@ describe('Web UI chat streaming', () => {
   })
 
   it('should work with AgentCenter pipeline (full integration)', async () => {
-    // Full integration: FakeProvider → AgentCenter._generate() → StreamableResult → SSE
+    // Full integration: FakeProvider ג†’ AgentCenter._generate() ג†’ StreamableResult ג†’ SSE
     const provider = new FakeProvider([
       toolUseEvent('t1', 'getAccount', {}),
       toolResultEvent('t1', '{"cash": 100000}'),
@@ -269,3 +269,4 @@ describe('Web UI chat streaming', () => {
     expect(result.text).toBe('Account has $100k, AAPL at $255.71')
   })
 })
+

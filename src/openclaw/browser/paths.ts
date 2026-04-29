@@ -1,4 +1,4 @@
-import path from "node:path";
+﻿import path from "node:path";
 import { resolvePreferredOpenClawTmpDir } from "../infra/tmp-openclaw-dir.js";
 
 export const DEFAULT_BROWSER_TMP_DIR = resolvePreferredOpenClawTmpDir();
@@ -47,3 +47,4 @@ export function resolvePathsWithinRoot(params: {
   }
   return { ok: true, paths: resolvedPaths };
 }
+

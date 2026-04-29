@@ -1,4 +1,4 @@
-import type { SandboxFsBridge } from "./fs-bridge.js";
+﻿import type { SandboxFsBridge } from "./fs-bridge.js";
 import type { SandboxDockerConfig } from "./types.docker.js";
 
 export type { SandboxDockerConfig } from "./types.docker.js";
@@ -12,7 +12,7 @@ export type SandboxToolPolicySource = {
   source: "agent" | "global" | "default";
   /**
    * Config key path hint for humans.
-   * (Arrays use `agents.list[].…` form.)
+   * (Arrays use `agents.list[].ג€¦` form.)
    */
   key: string;
 };
@@ -86,3 +86,4 @@ export type SandboxWorkspaceInfo = {
   workspaceDir: string;
   containerWorkdir: string;
 };
+

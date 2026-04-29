@@ -1,4 +1,4 @@
-export type DeviceAuthEntry = {
+﻿export type DeviceAuthEntry = {
   token: string;
   role: string;
   scopes: string[];
@@ -28,3 +28,4 @@ export function normalizeDeviceAuthScopes(scopes: string[] | undefined): string[
   }
   return [...out].toSorted();
 }
+

@@ -1,4 +1,4 @@
-/**
+﻿/**
  * OpenTypeBB Mount Helper
  *
  * Merges opentypebb's REST router into an existing Hono app so market-data
@@ -14,7 +14,7 @@ import {
   buildWidgetsJson,
   createRegistry,
   type QueryExecutor,
-} from '@traderalice/opentypebb'
+} from '@lyratrade/opentypebb'
 
 export interface DefaultProviders {
   /** Also used for etf/index/derivatives, matching main.ts client construction. */
@@ -29,7 +29,7 @@ export interface MountOpenTypeBBOptions {
   basePath: string
   /**
    * Credentials injected into every request that does not supply its own
-   * `X-OpenBB-Credentials` header — typically the server-side provider keys.
+   * `X-OpenBB-Credentials` header ג€” typically the server-side provider keys.
    * Pass a getter to have it evaluated per-request (config changes take
    * effect without remounting / restarting).
    */
@@ -94,3 +94,4 @@ export function mountOpenTypeBB(
     `[opentypebb] mounted on ${opts.basePath} (${Object.keys(widgetsJson).length} widgets)`,
   )
 }
+

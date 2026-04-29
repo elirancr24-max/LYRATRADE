@@ -1,4 +1,4 @@
-import os from "node:os";
+﻿import os from "node:os";
 import path from "node:path";
 
 function normalize(value: string | undefined): string | undefined {
@@ -75,3 +75,4 @@ export function expandHomePrefix(
   }
   return input.replace(/^~(?=$|[\\/])/, home);
 }
+

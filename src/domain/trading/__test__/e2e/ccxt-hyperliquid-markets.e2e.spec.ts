@@ -1,11 +1,11 @@
-/**
+﻿/**
  * CcxtBroker hyperliquid markets loading e2e.
  *
- * Verifies that OpenAlice's CcxtBroker can load ALL hyperliquid market types
+ * Verifies that LyraTrade's CcxtBroker can load ALL hyperliquid market types
  * (spot AND swap), not just the subset that intersects with bybit-style
  * type names (linear/inverse).
  *
- * This test does NOT require real wallet credentials — it uses dummy values
+ * This test does NOT require real wallet credentials ג€” it uses dummy values
  * that pass checkRequiredCredentials() but never make any private API calls.
  * Hyperliquid's loadMarkets is a public endpoint.
  *
@@ -26,7 +26,7 @@ beforeAll(async () => {
     broker = new CcxtBroker({
       id: 'hyperliquid-markets-test',
       exchange: 'hyperliquid',
-      sandbox: true, // testnet — sandbox flag is the official ccxt mechanism
+      sandbox: true, // testnet ג€” sandbox flag is the official ccxt mechanism
       walletAddress: DUMMY_WALLET,
       privateKey: DUMMY_PRIVATE_KEY,
     })
@@ -37,7 +37,7 @@ beforeAll(async () => {
   }
 }, 60_000)
 
-describe('CcxtBroker — hyperliquid markets loading', () => {
+describe('CcxtBroker ג€” hyperliquid markets loading', () => {
   it('connects to hyperliquid testnet via sandbox flag', () => {
     expect(initError, `init failed: ${String(initError)}`).toBeNull()
     expect(broker).not.toBeNull()
@@ -58,7 +58,7 @@ describe('CcxtBroker — hyperliquid markets loading', () => {
     for (const m of Object.values(exchange.markets)) types.add(m.type)
     console.log(`  market types: ${[...types].join(', ')}`)
     expect(types.has('spot'), 'spot markets missing').toBe(true)
-    expect(types.has('swap'), 'swap markets missing — fetchMarkets is filtering them out').toBe(true)
+    expect(types.has('swap'), 'swap markets missing ג€” fetchMarkets is filtering them out').toBe(true)
   })
 
   it('can search for a BTC perpetual contract', async () => {
@@ -77,3 +77,4 @@ describe('CcxtBroker — hyperliquid markets loading', () => {
     }
   })
 })
+

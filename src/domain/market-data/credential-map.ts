@@ -1,7 +1,7 @@
-/**
- * Maps OpenAlice provider key names to OpenBB credential field names.
+﻿/**
+ * Maps LyraTrade provider key names to OpenBB credential field names.
  *
- * OpenAlice config (openbb.json):   { "fred": "abc123" }
+ * LyraTrade config (openbb.json):   { "fred": "abc123" }
  * OpenBB expects:                   { "fred_api_key": "abc123" }
  */
 
@@ -53,3 +53,4 @@ export function buildSDKCredentials(
 
   return mapped
 }
+

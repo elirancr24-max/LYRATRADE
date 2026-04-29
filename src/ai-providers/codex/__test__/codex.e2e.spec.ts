@@ -1,5 +1,5 @@
-/**
- * Codex provider E2E tests — verifies real API communication.
+﻿/**
+ * Codex provider E2E tests ג€” verifies real API communication.
  *
  * Requires ~/.codex/auth.json (run `codex login` first).
  * Skips gracefully if auth is not configured.
@@ -42,7 +42,7 @@ beforeAll(async () => {
 
 // ==================== Tests ====================
 
-describe('Codex API — basic communication', () => {
+describe('Codex API ג€” basic communication', () => {
   beforeEach(({ skip }) => { if (!client) skip('no codex auth') })
 
   it('receives a text response for a simple prompt', async () => {
@@ -63,7 +63,7 @@ describe('Codex API — basic communication', () => {
   }, 30_000)
 })
 
-describe('Codex API — tool call round-trip', () => {
+describe('Codex API ג€” tool call round-trip', () => {
   beforeEach(({ skip }) => { if (!client) skip('no codex auth') })
 
   const tools: OpenAI.Responses.Tool[] = [{
@@ -149,7 +149,7 @@ describe('Codex API — tool call round-trip', () => {
   }, 30_000)
 })
 
-describe('Codex API — structured multi-turn input', () => {
+describe('Codex API ג€” structured multi-turn input', () => {
   beforeEach(({ skip }) => { if (!client) skip('no codex auth') })
 
   it('references earlier conversation context', async () => {
@@ -173,3 +173,4 @@ describe('Codex API — structured multi-turn input', () => {
     expect(text.toLowerCase()).toContain('alice')
   }, 30_000)
 })
+

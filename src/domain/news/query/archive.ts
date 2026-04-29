@@ -1,5 +1,5 @@
-/**
- * News Collector — Archive tools (globNews / grepNews / readNews)
+﻿/**
+ * News Collector ג€” Archive tools (globNews / grepNews / readNews)
  *
  * Creates AI tools that query the persistent news store.
  * Uses endTime = new Date() (real-time mode, not backtesting).
@@ -205,3 +205,4 @@ Use the same lookback as your previous query for consistent indices.`,
     }),
   }
 }
+

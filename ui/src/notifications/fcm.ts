@@ -122,7 +122,7 @@ export function setupFcmMessageHandler(): void {
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
       onMessage(messaging, (payload: any) => {
         if (Notification.permission !== 'granted') return
-        new Notification(payload.notification?.title ?? 'OpenAlice', {
+        new Notification(payload.notification?.title ?? 'LyraTrade', {
           body: payload.notification?.body,
         })
       })

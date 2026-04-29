@@ -1,4 +1,4 @@
-/**
+﻿/**
  * SDK Base Client
  *
  * Replaces HTTP fetch with in-process executor.execute() calls.
@@ -6,12 +6,12 @@
  * extend this class and expose the same method signatures as their HTTP counterparts.
  *
  * Data flow:
- *   client.getQuote(params) → this.request('/price/quote', params)
- *     → resolve model via routeMap: '/equity/price/quote' → 'EquityQuote'
- *     → executor.execute('fmp', 'EquityQuote', params, credentials)
+ *   client.getQuote(params) ג†’ this.request('/price/quote', params)
+ *     ג†’ resolve model via routeMap: '/equity/price/quote' ג†’ 'EquityQuote'
+ *     ג†’ executor.execute('fmp', 'EquityQuote', params, credentials)
  */
 
-import type { QueryExecutor } from '@traderalice/opentypebb'
+import type { QueryExecutor } from '@lyratrade/opentypebb'
 
 export class SDKBaseClient {
   constructor(
@@ -37,9 +37,10 @@ export class SDKBaseClient {
       throw new Error(`No provider specified for: ${fullPath}`)
     }
 
-    // Remove 'provider' from params — executor takes it as a separate argument
+    // Remove 'provider' from params ג€” executor takes it as a separate argument
     const { provider: _, ...cleanParams } = params
 
     return this.executor.execute(provider, model, cleanParams, this.credentials) as Promise<T[]>
   }
 }
+

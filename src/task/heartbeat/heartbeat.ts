@@ -1,13 +1,13 @@
-/**
- * Heartbeat — periodic AI self-check, built on top of the cron engine.
+﻿/**
+ * Heartbeat ג€” periodic AI self-check, built on top of the cron engine.
  *
  * Registers a cron job (`__heartbeat__`) that fires at a configured interval.
  * When fired, calls the AI engine and filters the response:
- *   1. Active hours guard — skip if outside configured window
- *   2. AI call — agentCenter.askWithSession(prompt, heartbeatSession)
- *   3. Ack token filter — skip if AI says "nothing to report"
- *   4. Dedup — skip if same text was sent within 24h
- *   5. Send — connectorCenter.notify(text)
+ *   1. Active hours guard ג€” skip if outside configured window
+ *   2. AI call ג€” agentCenter.askWithSession(prompt, heartbeatSession)
+ *   3. Ack token filter ג€” skip if AI says "nothing to report"
+ *   4. Dedup ג€” skip if same text was sent within 24h
+ *   5. Send ג€” connectorCenter.notify(text)
  *
  * Events written to eventLog:
  *   - heartbeat.done  { reply, durationMs, delivered }
@@ -61,7 +61,7 @@ CONTENT: <message to deliver, only when STATUS is CHAT_YES>
 
 ## Rules
 
-- If in doubt, prefer CHAT_YES over HEARTBEAT_OK — better to over-report than to miss something.
+- If in doubt, prefer CHAT_YES over HEARTBEAT_OK ג€” better to over-report than to miss something.
 - Keep CONTENT concise but actionable.
 
 ## Examples
@@ -73,7 +73,7 @@ REASON: All systems normal, no alerts or notable changes.
 If you want to send a message:
 STATUS: CHAT_YES
 REASON: Significant price movement detected.
-CONTENT: BTC just dropped 8% in the last hour — now at $87,200. This may trigger stop-losses.`,
+CONTENT: BTC just dropped 8% in the last hour ג€” now at $87,200. This may trigger stop-losses.`,
   activeHours: null,
 }
 
@@ -151,7 +151,7 @@ export function createHeartbeat(opts: HeartbeatOpts): Heartbeat {
       const parsed = parseHeartbeatResponse(result.text)
 
       if (parsed.status === 'HEARTBEAT_OK') {
-        console.log(`heartbeat: HEARTBEAT_OK — ${parsed.reason || 'no reason'} (${durationMs}ms)`)
+        console.log(`heartbeat: HEARTBEAT_OK ג€” ${parsed.reason || 'no reason'} (${durationMs}ms)`)
         await ctx.emit('heartbeat.skip', {
           reason: 'ack',
           parsedReason: parsed.reason,
@@ -187,7 +187,7 @@ export function createHeartbeat(opts: HeartbeatOpts): Heartbeat {
         console.warn('heartbeat: send failed:', sendErr)
       }
 
-      console.log(`heartbeat: CHAT_YES — delivered=${delivered} (${durationMs}ms)`)
+      console.log(`heartbeat: CHAT_YES ג€” delivered=${delivered} (${durationMs}ms)`)
 
       // 6. Done event
       await ctx.emit('heartbeat.done', {
@@ -250,7 +250,7 @@ export function createHeartbeat(opts: HeartbeatOpts): Heartbeat {
 
     stop() {
       // Unregister the listener so a subsequent start() re-registers cleanly.
-      // Don't delete the cron job — it persists for restart recovery.
+      // Don't delete the cron job ג€” it persists for restart recovery.
       if (registered) {
         registry.unregister(listener.name)
         registered = false
@@ -305,7 +305,7 @@ export function parseHeartbeatResponse(raw: string): ParsedHeartbeatResponse {
   // Extract STATUS field (case-insensitive, allows leading whitespace on the line)
   const statusMatch = /^\s*STATUS:\s*(HEARTBEAT_OK|CHAT_YES)\s*$/im.exec(trimmed)
   if (!statusMatch) {
-    // Fail-open: can't parse → treat as a message to deliver
+    // Fail-open: can't parse ג†’ treat as a message to deliver
     return { status: 'CHAT_YES', reason: 'unparsed response', content: trimmed, unparsed: true }
   }
 
@@ -342,12 +342,12 @@ export function isWithinActiveHours(
 
   const nowMinutes = currentMinutesInTimezone(timezone, nowMs)
 
-  // Normal range (e.g. 09:00 → 22:00)
+  // Normal range (e.g. 09:00 ג†’ 22:00)
   if (startMinutes <= endMinutes) {
     return nowMinutes >= startMinutes && nowMinutes < endMinutes
   }
 
-  // Overnight range (e.g. 22:00 → 06:00)
+  // Overnight range (e.g. 22:00 ג†’ 06:00)
   return nowMinutes >= startMinutes || nowMinutes < endMinutes
 }
 
@@ -408,3 +408,4 @@ export class HeartbeatDedup {
     this.lastSentAt = nowMs
   }
 }
+

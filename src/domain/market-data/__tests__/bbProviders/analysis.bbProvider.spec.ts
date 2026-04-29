@@ -1,7 +1,7 @@
-/**
- * Analysis tool e2e test — calculateIndicator full pipeline.
+﻿/**
+ * Analysis tool e2e test ג€” calculateIndicator full pipeline.
  *
- * Tests the complete chain: SDK client → OHLCV fetch → calculator → { value, dataRange }.
+ * Tests the complete chain: SDK client ג†’ OHLCV fetch ג†’ calculator ג†’ { value, dataRange }.
  * Uses real provider APIs (yfinance free, FMP with key).
  */
 
@@ -36,7 +36,7 @@ beforeAll(async () => {
 const run = async (asset: string, formula: string, precision?: number) =>
   calculateIndicator.execute!({ asset: asset as 'equity', formula, precision }, { toolCallId: 'test', messages: [] as any, abortSignal: undefined as any }) as any
 
-describe('analysis e2e — equity (yfinance)', () => {
+describe('analysis e2e ג€” equity (yfinance)', () => {
   it('CLOSE latest price', async () => {
     const result = await run('equity', "CLOSE('AAPL', '1d')[-1]")
     expect(typeof result.value).toBe('number')
@@ -65,7 +65,7 @@ describe('analysis e2e — equity (yfinance)', () => {
   })
 })
 
-describe('analysis e2e — crypto (yfinance)', () => {
+describe('analysis e2e ג€” crypto (yfinance)', () => {
   it('CLOSE latest + dataRange', async () => {
     const result = await run('crypto', "CLOSE('BTCUSD', '1d')[-1]")
     expect(typeof result.value).toBe('number')
@@ -100,8 +100,8 @@ describe('analysis e2e — crypto (yfinance)', () => {
   })
 })
 
-describe('analysis e2e — commodity canonical names (yfinance)', () => {
-  it('gold — CLOSE latest', async () => {
+describe('analysis e2e ג€” commodity canonical names (yfinance)', () => {
+  it('gold ג€” CLOSE latest', async () => {
     const result = await run('commodity', "CLOSE('gold', '1d')[-1]")
     expect(typeof result.value).toBe('number')
     expect(result.value).toBeGreaterThan(0)
@@ -109,13 +109,13 @@ describe('analysis e2e — commodity canonical names (yfinance)', () => {
     expect(result.dataRange.gold.bars).toBeGreaterThan(100)
   })
 
-  it('gold — RSI(14)', async () => {
+  it('gold ג€” RSI(14)', async () => {
     const result = await run('commodity', "RSI(CLOSE('gold', '1d'), 14)")
     expect(result.value).toBeGreaterThanOrEqual(0)
     expect(result.value).toBeLessThanOrEqual(100)
   })
 
-  it('crude_oil — CLOSE latest', async () => {
+  it('crude_oil ג€” CLOSE latest', async () => {
     const result = await run('commodity', "CLOSE('crude_oil', '1d')[-1]")
     expect(typeof result.value).toBe('number')
     expect(result.value).toBeGreaterThan(0)
@@ -130,7 +130,7 @@ describe('analysis e2e — commodity canonical names (yfinance)', () => {
   })
 })
 
-describe('analysis e2e — commodity with FMP', () => {
+describe('analysis e2e ג€” commodity with FMP', () => {
   beforeEach(({ skip }) => { if (!hasCredential(ctx.credentials, 'fmp')) skip('no fmp_api_key') })
 
   it('gold via FMP canonical name', async () => {
@@ -156,3 +156,4 @@ describe('analysis e2e — commodity with FMP', () => {
     expect(year).toBeGreaterThanOrEqual(2026)
   })
 })
+

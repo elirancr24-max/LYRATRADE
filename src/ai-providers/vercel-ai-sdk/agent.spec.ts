@@ -1,4 +1,4 @@
-import { describe, it, expect } from 'vitest'
+﻿import { describe, it, expect } from 'vitest'
 import { MockLanguageModelV3 } from 'ai/test'
 import { generateText, tool, stepCountIs } from 'ai'
 import type { LanguageModelV3GenerateResult } from '@ai-sdk/provider'
@@ -8,7 +8,7 @@ import { z } from 'zod'
  * Helper: build a mock LanguageModelV3GenerateResult.
  *
  * AI SDK v6 changed the return shape significantly from v5:
- *   - `args` → `input` (tool call content)
+ *   - `args` ג†’ `input` (tool call content)
  *   - `finishReason` is now `{ unified, raw }` instead of a plain string
  *   - `rawCall` was removed
  *   - `usage.inputTokens` / `outputTokens` require sub-fields (noCache, cacheRead, etc.)
@@ -60,7 +60,7 @@ function sequentialModel(responses: LanguageModelV3GenerateResult[]) {
 /**
  * AI SDK v6 defaults to `stopWhen: stepCountIs(1)`, which means tool calls
  * are generated but never executed. For tool-loop agents, you MUST set
- * `stopWhen: stepCountIs(N)` with N > 1 to allow the execute→respond cycle.
+ * `stopWhen: stepCountIs(N)` with N > 1 to allow the executeג†’respond cycle.
  *
  * Also note: `result.toolResults` only contains the LAST step's results.
  * For earlier steps, check `result.steps[i].toolResults`.
@@ -205,3 +205,4 @@ describe('Trading Agent', () => {
     expect(result.toolResults).toHaveLength(0)
   })
 })
+

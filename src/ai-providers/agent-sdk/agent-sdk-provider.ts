@@ -1,5 +1,5 @@
-/**
- * AgentSdkProvider — GenerateProvider backed by @anthropic-ai/claude-agent-sdk.
+﻿/**
+ * AgentSdkProvider ג€” GenerateProvider backed by @anthropic-ai/claude-agent-sdk.
  *
  * Slim data-source adapter: only calls the Agent SDK and yields ProviderEvents.
  * Session management (append, compact, persist) lives in AgentCenter.
@@ -108,3 +108,4 @@ export class AgentSdkProvider implements AIProvider {
   }
 
 }
+

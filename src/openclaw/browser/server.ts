@@ -1,4 +1,4 @@
-import type { Server } from "node:http";
+﻿import type { Server } from "node:http";
 import express from "express";
 import type { BrowserRouteRegistrar } from "./routes/types.js";
 import { loadConfig } from "../config/config.js";
@@ -134,3 +134,4 @@ export async function stopBrowserControlServer(): Promise<void> {
     }
   }
 }
+

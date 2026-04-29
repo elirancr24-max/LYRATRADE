@@ -1,4 +1,4 @@
-type BridgeAuth = {
+﻿type BridgeAuth = {
   token?: string;
   password?: string;
 };
@@ -32,3 +32,4 @@ export function deleteBridgeAuthForPort(port: number): void {
   }
   authByPort.delete(port);
 }
+

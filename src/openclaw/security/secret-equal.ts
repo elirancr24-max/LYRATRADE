@@ -1,4 +1,4 @@
-import { timingSafeEqual } from "node:crypto";
+﻿import { timingSafeEqual } from "node:crypto";
 
 export function safeEqualSecret(
   provided: string | undefined | null,
@@ -14,3 +14,4 @@ export function safeEqualSecret(
   }
   return timingSafeEqual(providedBuffer, expectedBuffer);
 }
+

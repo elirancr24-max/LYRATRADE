@@ -1,4 +1,4 @@
-/**
+﻿/**
  * Typed interfaces for market-data clients.
  *
  * Both the HTTP clients (OpenBBEquityClient etc.) and SDK clients (SDKEquityClient etc.)
@@ -27,7 +27,7 @@ import type {
   OptionsChainsData, OptionsSnapshotsData, OptionsUnusualData,
   // Commodity
   CommoditySpotPriceData,
-} from '@traderalice/opentypebb'
+} from '@lyratrade/opentypebb'
 
 export interface EquityClientLike {
   search(params: Record<string, unknown>): Promise<EquitySearchData[]>
@@ -91,3 +91,4 @@ export interface DerivativesClientLike {
   getOptionsSnapshots(params?: Record<string, unknown>): Promise<OptionsSnapshotsData[]>
   getOptionsUnusual(params?: Record<string, unknown>): Promise<OptionsUnusualData[]>
 }
+

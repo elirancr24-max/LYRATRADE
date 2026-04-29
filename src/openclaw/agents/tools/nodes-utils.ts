@@ -1,4 +1,4 @@
-import { resolveNodeIdFromCandidates } from "../../shared/node-match.js";
+﻿import { resolveNodeIdFromCandidates } from "../../shared/node-match.js";
 import { callGatewayTool, type GatewayCallOptions } from "./gateway.js";
 
 export type NodeListNode = {
@@ -135,3 +135,4 @@ export async function resolveNodeId(
   const nodes = await loadNodes(opts);
   return resolveNodeIdFromList(nodes, query, allowDefault);
 }
+

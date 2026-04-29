@@ -1,5 +1,5 @@
-/**
- * Event Metrics Listener — wildcard subscriber that keeps per-type
+﻿/**
+ * Event Metrics Listener ג€” wildcard subscriber that keeps per-type
  * in-memory counts and last-seen timestamps for every registered event.
  *
  * Primary value:
@@ -7,7 +7,7 @@
  *   - foundation for UI displays (fire-count badges on Flow nodes)
  *   - showcases the subscribe-wildcard aura in the Flow visualization
  *
- * Zero emit — this is a pure observer.
+ * Zero emit ג€” this is a pure observer.
  */
 
 import type { Listener } from '../../core/listener.js'
@@ -72,3 +72,4 @@ export function createMetricsListener(opts: { registry: ListenerRegistry }): Met
     },
   }
 }
+

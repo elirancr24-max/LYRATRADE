@@ -1,5 +1,5 @@
-/**
- * B. AgentCenter — Streaming Output Tests
+﻿/**
+ * B. AgentCenter ג€” Streaming Output Tests
  *
  * Verifies StreamableResult behavior: event iteration, mediaUrls in done event,
  * PromiseLike resolution, multi-consumer cursors, and error propagation.
@@ -44,7 +44,7 @@ vi.mock('@/ai-providers/utils.js', async (importOriginal) => ({
 
 // ==================== Tests ====================
 
-describe('AgentCenter — streaming output', () => {
+describe('AgentCenter ג€” streaming output', () => {
   beforeEach(() => {
     vi.clearAllMocks()
   })
@@ -150,7 +150,7 @@ describe('AgentCenter — streaming output', () => {
     expect(result.text).toBe('hello')
   })
 
-  it('B6: stream error propagation — provider error rejects await', async () => {
+  it('B6: stream error propagation ג€” provider error rejects await', async () => {
     async function* failingGen(): AsyncGenerator<ProviderEvent> {
       yield textEvent('start')
       throw new Error('provider crashed')
@@ -212,3 +212,4 @@ describe('AgentCenter — streaming output', () => {
     expect(done.type === 'done' && done.result.media).toEqual([])
   })
 })
+

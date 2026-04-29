@@ -1,4 +1,4 @@
-/**
+﻿/**
  * SDK Index Client
  *
  * Maps to openTypeBB index-router endpoints.
@@ -7,7 +7,7 @@
 import type {
   AvailableIndicesData, IndexSearchData, IndexConstituentsData,
   IndexHistoricalData, IndexSectorsData, SP500MultiplesData, RiskPremiumData,
-} from '@traderalice/opentypebb'
+} from '@lyratrade/opentypebb'
 import { SDKBaseClient } from './base-client.js'
 
 export class SDKIndexClient extends SDKBaseClient {
@@ -43,3 +43,4 @@ export class SDKIndexClient extends SDKBaseClient {
     return this.request<RiskPremiumData>('/risk_premium', params)
   }
 }
+

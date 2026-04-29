@@ -1,12 +1,12 @@
-/**
- * FX Rate Service — provides USD exchange rates with a dual-table architecture:
+﻿/**
+ * FX Rate Service ג€” provides USD exchange rates with a dual-table architecture:
  *
- * 1. **Default table** (hardcoded) — developer-maintained, updated with releases.
+ * 1. **Default table** (hardcoded) ג€” developer-maintained, updated with releases.
  *    Guarantees UTA can run even with zero network connectivity.
- * 2. **Live table** (runtime cache) — populated from the market-data currency client.
+ * 2. **Live table** (runtime cache) ג€” populated from the market-data currency client.
  *    Provides fresh rates when available.
  *
- * Lookup priority: live (fresh) → live (stale cache) → default table → 1:1 fallback.
+ * Lookup priority: live (fresh) ג†’ live (stale cache) ג†’ default table ג†’ 1:1 fallback.
  */
 
 import Decimal from 'decimal.js'
@@ -42,7 +42,7 @@ export interface ConvertResult {
 // ==================== Default rate table ====================
 
 /**
- * Hardcoded rates (→ USD), manually maintained by developers.
+ * Hardcoded rates (ג†’ USD), manually maintained by developers.
  * Each entry carries an updatedAt timestamp so consumers can judge data freshness.
  * Update these values when releasing new versions.
  */
@@ -75,7 +75,7 @@ const DEFAULT_RATES: FxRateTable = {
 interface LiveCacheEntry {
   rate: number
   updatedAt: string
-  fetchedAt: number  // Date.now() — for TTL comparison
+  fetchedAt: number  // Date.now() ג€” for TTL comparison
 }
 
 // ==================== FxService ====================
@@ -88,8 +88,8 @@ export class FxService {
   private readonly defaultWarned = new Set<string>()
 
   /**
-   * @param currencyClient — optional. Without it, FxService works purely from the default table.
-   * @param ttlMs — cache TTL in milliseconds. Default 5 minutes.
+   * @param currencyClient ג€” optional. Without it, FxService works purely from the default table.
+   * @param ttlMs ג€” cache TTL in milliseconds. Default 5 minutes.
    */
   constructor(currencyClient?: CurrencyClientLike, ttlMs = 5 * 60_000) {
     this.client = currencyClient
@@ -99,7 +99,7 @@ export class FxService {
   /**
    * Get the USD exchange rate for a given currency.
    *
-   * Priority: live (fresh) → live (stale) → default table → 1:1 fallback.
+   * Priority: live (fresh) ג†’ live (stale) ג†’ default table ג†’ 1:1 fallback.
    */
   async getRate(from: string): Promise<FxRate> {
     const key = from.toUpperCase()
@@ -128,7 +128,7 @@ export class FxService {
           return { rate: snap.last_rate, source: 'live', updatedAt }
         }
       } catch {
-        // Silently fall through — stale cache or default table will handle it
+        // Silently fall through ג€” stale cache or default table will handle it
       }
     }
 
@@ -147,7 +147,7 @@ export class FxService {
       return { rate: def.rate, source: 'default', updatedAt: def.updatedAt }
     }
 
-    // 5. Unknown currency — 1:1 fallback
+    // 5. Unknown currency ג€” 1:1 fallback
     if (!this.defaultWarned.has(key)) {
       this.defaultWarned.add(key)
       console.warn(`FxService: unknown currency "${key}", defaulting to 1:1 USD`)
@@ -170,3 +170,4 @@ export class FxService {
     return { usd }
   }
 }
+

@@ -1,5 +1,5 @@
-/**
- * Unified session store — JSONL format compatible with Claude Code.
+﻿/**
+ * Unified session store ג€” JSONL format compatible with Claude Code.
  *
  * Both engine.ask() (Vercel AI SDK) and Claude Code CLI read/write to
  * the same session file under data/sessions/{sessionId}.jsonl.
@@ -65,8 +65,8 @@ export type ContentBlock =
  * on this interface, not on any specific storage backend.
  *
  * Two implementations:
- * - SessionStore      — JSONL file persistence (production)
- * - MemorySessionStore — in-memory array (testing, no filesystem)
+ * - SessionStore      ג€” JSONL file persistence (production)
+ * - MemorySessionStore ג€” in-memory array (testing, no filesystem)
  */
 export interface ISessionStore {
   readonly id: string
@@ -139,7 +139,7 @@ export class SessionStore implements ISessionStore {
     }
   }
 
-  /** Read only the active window — entries from the last compact_boundary onward. */
+  /** Read only the active window ג€” entries from the last compact_boundary onward. */
   async readActive(): Promise<SessionEntry[]> {
     const all = await this.readAll()
     return getActiveEntries(all)
@@ -195,7 +195,7 @@ export class SessionStore implements ISessionStore {
  *
  * Behaves identically to the JSONL-backed SessionStore but stores entries
  * in a plain array. Use this in tests to verify persistence behavior
- * without touching the filesystem — readAll() returns what was actually
+ * without touching the filesystem ג€” readAll() returns what was actually
  * written, so duplicate writes surface immediately.
  */
 export class MemorySessionStore implements ISessionStore {
@@ -298,22 +298,22 @@ export interface SDKToolMessage {
 export type SDKModelMessage = SDKUserMessage | SDKAssistantMessage | SDKToolMessage
 
 /**
- * Convert session entries → Vercel AI SDK ModelMessage[].
+ * Convert session entries ג†’ Vercel AI SDK ModelMessage[].
  *
- * - user text   → { role: 'user', content: "..." }
- * - assistant text → { role: 'assistant', content: "..." }
+ * - user text   ג†’ { role: 'user', content: "..." }
+ * - assistant text ג†’ { role: 'assistant', content: "..." }
  * - tool_use/tool_result are converted to SDK's tool-call/tool-result format
  * - compact_boundary entries are skipped (metadata only)
  * - isCompactSummary entries are included as normal user messages (summary = context)
  *
  * Tool calls from Claude Code (Read, Edit, Bash...) are mapped as-is.
- * The Vercel AI SDK agent won't re-execute them — they serve as context.
+ * The Vercel AI SDK agent won't re-execute them ג€” they serve as context.
  */
 export function toModelMessages(entries: SessionEntry[]): SDKModelMessage[] {
   const messages: SDKModelMessage[] = []
 
   for (const entry of entries) {
-    // Skip compact boundary markers — they are metadata, not conversation
+    // Skip compact boundary markers ג€” they are metadata, not conversation
     if (entry.type === 'system' && entry.subtype === 'compact_boundary') continue
 
     const { message } = entry
@@ -372,7 +372,7 @@ export function toModelMessages(entries: SessionEntry[]): SDKModelMessage[] {
         }
       }
     }
-    // system role messages (non-boundary) are skipped — they don't map to SDK messages
+    // system role messages (non-boundary) are skipped ג€” they don't map to SDK messages
   }
 
   // Sanitize: remove tool-call entries that have no matching tool-result.
@@ -413,9 +413,9 @@ function sanitizeToolMessages(messages: SDKModelMessage[]): SDKModelMessage[] {
 /** Max characters for a tool input/output summary line. */
 const TOOL_SUMMARY_MAX = 200
 
-/** Truncate a string to maxLen, appending "…" if trimmed. */
+/** Truncate a string to maxLen, appending "ג€¦" if trimmed. */
 function truncate(s: string, maxLen: number): string {
-  return s.length <= maxLen ? s : s.slice(0, maxLen) + '…'
+  return s.length <= maxLen ? s : s.slice(0, maxLen) + 'ג€¦'
 }
 
 /** Summarize a single ContentBlock into a human-readable line (or null to skip). */
@@ -478,7 +478,7 @@ export type ResponsesInputItem =
   | { type: 'function_call_output'; call_id: string; output: string }
 
 /**
- * Convert session entries → OpenAI Responses API input items.
+ * Convert session entries ג†’ OpenAI Responses API input items.
  *
  * Similar to toModelMessages() but targets the Responses API format.
  * Handles orphaned tool calls (compaction truncation) by stripping
@@ -496,7 +496,7 @@ export function toResponsesInput(entries: SessionEntry[]): ResponsesInputItem[] 
       if (typeof message.content === 'string') {
         items.push({ role: 'user', content: message.content })
       } else {
-        // tool_result blocks → function_call_output items
+        // tool_result blocks ג†’ function_call_output items
         for (const block of message.content) {
           if (block.type === 'tool_result') {
             items.push({ type: 'function_call_output', call_id: block.tool_use_id, output: block.content })
@@ -538,7 +538,7 @@ export function toResponsesInput(entries: SessionEntry[]): ResponsesInputItem[] 
 
 // ==================== Chat History (for Web UI) ====================
 
-/** A display-ready chat history item — either plain text or a group of paired tool calls. */
+/** A display-ready chat history item ג€” either plain text or a group of paired tool calls. */
 export type ChatHistoryItem =
   | { kind: 'text'; role: 'user' | 'assistant'; text: string; timestamp?: string; metadata?: Record<string, unknown>; media?: Array<{ type: string; url: string }>; cursor: string }
   | { kind: 'tool_calls'; calls: Array<{ name: string; input: string; result?: string }>; timestamp?: string; cursor: string }
@@ -549,7 +549,7 @@ function shortToolName(name: string): string {
 }
 
 /**
- * Convert session entries → display-ready chat history for the Web UI.
+ * Convert session entries ג†’ display-ready chat history for the Web UI.
  *
  * - Text blocks are preserved as-is.
  * - tool_use entries are paired with their corresponding tool_result entries
@@ -571,7 +571,7 @@ export function toChatHistory(entries: SessionEntry[]): ChatHistoryItem[] {
     const { message } = entry
     if (message.role !== 'user' && message.role !== 'assistant') continue
 
-    // Plain string content — always text.
+    // Plain string content ג€” always text.
     if (typeof message.content === 'string') {
       if (message.content.trim()) {
         items.push({ kind: 'text', role: message.role as 'user' | 'assistant', text: message.content, timestamp: entry.timestamp, metadata: entry.metadata, cursor: entry.uuid })
@@ -579,7 +579,7 @@ export function toChatHistory(entries: SessionEntry[]): ChatHistoryItem[] {
       continue
     }
 
-    // Content block array — classify by block types present.
+    // Content block array ג€” classify by block types present.
     const textBlocks = message.content.filter((b): b is Extract<ContentBlock, { type: 'text' }> => b.type === 'text')
     const imageBlocks = message.content.filter((b): b is Extract<ContentBlock, { type: 'image' }> => b.type === 'image')
     const toolUseBlocks = message.content.filter((b): b is Extract<ContentBlock, { type: 'tool_use' }> => b.type === 'tool_use')
@@ -610,7 +610,7 @@ export function toChatHistory(entries: SessionEntry[]): ChatHistoryItem[] {
         result: resultMap.get(tu.id) ? truncate(resultMap.get(tu.id)!, TOOL_SUMMARY_MAX) : undefined,
       }))
 
-      // Text before tools (边想边做 — thinking then doing).
+      // Text before tools (ט¾¹זƒ³ט¾¹ו ג€” thinking then doing).
       const text = textBlocks.map((b) => b.text).join('\n')
       if (text.trim() || media) {
         items.push({ kind: 'text', role: message.role as 'user' | 'assistant', text, timestamp: entry.timestamp, metadata: entry.metadata, media, cursor: entry.uuid })
@@ -620,7 +620,7 @@ export function toChatHistory(entries: SessionEntry[]): ChatHistoryItem[] {
       continue
     }
 
-    // Pure tool_result entry (not consumed by a preceding tool_use) — skip it.
+    // Pure tool_result entry (not consumed by a preceding tool_use) ג€” skip it.
     if (toolResultBlocks.length > 0 && textBlocks.length === 0) {
       continue
     }
@@ -634,3 +634,4 @@ export function toChatHistory(entries: SessionEntry[]): ChatHistoryItem[] {
 
   return items
 }
+

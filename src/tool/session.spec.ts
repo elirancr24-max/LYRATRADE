@@ -1,4 +1,4 @@
-import { describe, it, expect, beforeEach, afterEach } from 'vitest'
+﻿import { describe, it, expect, beforeEach, afterEach } from 'vitest'
 import { mkdtemp, mkdir, writeFile, rm } from 'node:fs/promises'
 import { join } from 'node:path'
 import { tmpdir } from 'node:os'
@@ -254,7 +254,7 @@ describe('session tools', () => {
       const result = await (tools.readSession.execute as Function)({ sessionId: 'many', limit: 3, offset: 2 })
 
       expect(result.messages).toHaveLength(3)
-      // offset=2 means skip last 2, then take last 3 → msg 5, 6, 7
+      // offset=2 means skip last 2, then take last 3 ג†’ msg 5, 6, 7
       expect(result.messages[0].text).toBe('msg 5')
       expect(result.messages[2].text).toBe('msg 7')
     })
@@ -282,3 +282,4 @@ describe('session tools', () => {
     })
   })
 })
+

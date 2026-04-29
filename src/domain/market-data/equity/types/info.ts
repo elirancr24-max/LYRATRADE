@@ -1,5 +1,5 @@
-/**
- * Equity Info types — mirrors OpenBB standard_models:
+﻿/**
+ * Equity Info types ג€” mirrors OpenBB standard_models:
  *   equity_info.py, equity_search.py, equity_screener.py, market_snapshots.py
  */
 
@@ -117,3 +117,4 @@ export interface HistoricalMarketCapData {
   market_cap: number
   [key: string]: unknown
 }
+

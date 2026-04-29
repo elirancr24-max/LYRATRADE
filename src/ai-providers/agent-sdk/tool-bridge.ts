@@ -1,5 +1,5 @@
-/**
- * Tool bridge — converts ToolCenter's Vercel AI SDK tools to an Agent SDK MCP server.
+﻿/**
+ * Tool bridge ג€” converts ToolCenter's Vercel AI SDK tools to an Agent SDK MCP server.
  *
  * Uses shared MCP export utilities from `core/mcp-export.ts` for schema extraction
  * (with number coercion) and execute wrapping.
@@ -28,5 +28,6 @@ export function buildAgentSdkMcpServer(
       return tool(name, t.description ?? name, extractMcpShape(t), wrapToolExecute(t))
     })
 
-  return createSdkMcpServer({ name: 'open-alice', tools: sdkTools })
+  return createSdkMcpServer({ name: 'lyra-trade', tools: sdkTools })
 }
+

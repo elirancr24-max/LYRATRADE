@@ -1,4 +1,4 @@
-/**
+﻿/**
  * AI tool factories for CCXT exchanges.
  *
  * Registered dynamically when a CCXT account comes online.
@@ -6,7 +6,7 @@
 
 import { tool } from 'ai'
 import { z } from 'zod'
-import { Contract } from '@traderalice/ibkr'
+import { Contract } from '@lyratrade/ibkr'
 import type { AccountManager } from '../../account-manager.js'
 import { CcxtBroker } from './CcxtBroker.js'
 import '../../contract-ext.js'
@@ -24,7 +24,7 @@ export function createCcxtProviderTools(manager: AccountManager) {
   }
 
   const sourceDesc =
-    'Account source — matches account id or provider name. Auto-resolves if only one CCXT account exists.'
+    'Account source ג€” matches account id or provider name. Auto-resolves if only one CCXT account exists.'
 
   return {
     getFundingRate: tool({
@@ -82,3 +82,4 @@ Use searchContracts first to get the aliceId.`,
 
   }
 }
+

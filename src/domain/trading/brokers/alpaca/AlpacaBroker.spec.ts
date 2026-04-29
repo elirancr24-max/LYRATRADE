@@ -1,6 +1,6 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest'
+﻿import { describe, it, expect, vi, beforeEach } from 'vitest'
 import Decimal from 'decimal.js'
-import { Contract, Order } from '@traderalice/ibkr'
+import { Contract, Order } from '@lyratrade/ibkr'
 import { AlpacaBroker } from './AlpacaBroker.js'
 import '../../contract-ext.js'
 
@@ -25,7 +25,7 @@ vi.mock('@alpacahq/alpaca-trade-api', () => {
 
 // ==================== AlpacaBroker ====================
 
-describe('AlpacaBroker — init()', () => {
+describe('AlpacaBroker ג€” init()', () => {
   beforeEach(() => {
     vi.clearAllMocks()
   })
@@ -78,7 +78,7 @@ describe('AlpacaBroker — init()', () => {
   })
 })
 
-describe('AlpacaBroker — searchContracts()', () => {
+describe('AlpacaBroker ג€” searchContracts()', () => {
   it('returns empty array for empty pattern', async () => {
     const acc = new AlpacaBroker({ apiKey: 'k', secretKey: 's', paper: true })
     const results = await acc.searchContracts('')
@@ -93,7 +93,7 @@ describe('AlpacaBroker — searchContracts()', () => {
   })
 })
 
-describe('AlpacaBroker — placeOrder()', () => {
+describe('AlpacaBroker ג€” placeOrder()', () => {
   beforeEach(() => vi.clearAllMocks())
 
   it('returns success with orderId on filled order', async () => {
@@ -141,7 +141,7 @@ describe('AlpacaBroker — placeOrder()', () => {
   })
 })
 
-describe('AlpacaBroker — precision', () => {
+describe('AlpacaBroker ג€” precision', () => {
   it('placeOrder sends precise qty (no float corruption)', async () => {
     const acc = new AlpacaBroker({ apiKey: 'k', secretKey: 's', paper: true })
     ;(acc as any).client = {
@@ -159,7 +159,7 @@ describe('AlpacaBroker — precision', () => {
 
     await acc.placeOrder(contract, order)
     const passedQty = (acc as any).client.createOrder.mock.calls[0][0].qty
-    // Alpaca REST receives qty as a decimal string — preserves precision
+    // Alpaca REST receives qty as a decimal string ג€” preserves precision
     // across the wire and avoids IEEE 754 noise.
     expect(passedQty).toBe('10.5')
   })
@@ -187,7 +187,7 @@ describe('AlpacaBroker — precision', () => {
   })
 })
 
-describe('AlpacaBroker — getPositions()', () => {
+describe('AlpacaBroker ג€” getPositions()', () => {
   it('maps raw Alpaca positions to domain Position format', async () => {
     const acc = new AlpacaBroker({ apiKey: 'k', secretKey: 's', paper: true })
     ;(acc as any).client = {
@@ -217,7 +217,7 @@ describe('AlpacaBroker — getPositions()', () => {
 
 // ==================== getContractDetails ====================
 
-describe('AlpacaBroker — getContractDetails()', () => {
+describe('AlpacaBroker ג€” getContractDetails()', () => {
   beforeEach(() => vi.clearAllMocks())
 
   it('returns ContractDetails for a valid symbol', async () => {
@@ -247,7 +247,7 @@ describe('AlpacaBroker — getContractDetails()', () => {
 
 // ==================== modifyOrder ====================
 
-describe('AlpacaBroker — modifyOrder()', () => {
+describe('AlpacaBroker ג€” modifyOrder()', () => {
   beforeEach(() => vi.clearAllMocks())
 
   it('calls client.replaceOrder with mapped IBKR fields', async () => {
@@ -290,9 +290,9 @@ describe('AlpacaBroker — modifyOrder()', () => {
   })
 })
 
-// ==================== modifyOrder — null-check safety ====================
+// ==================== modifyOrder ג€” null-check safety ====================
 
-describe('AlpacaBroker — modifyOrder null-check', () => {
+describe('AlpacaBroker ג€” modifyOrder null-check', () => {
   beforeEach(() => vi.clearAllMocks())
 
   it('does not send undefined lmtPrice/auxPrice/trailingPercent when only qty changes', async () => {
@@ -300,14 +300,14 @@ describe('AlpacaBroker — modifyOrder null-check', () => {
     const replaceOrder = vi.fn().mockResolvedValue({ id: 'ord-mod', status: 'accepted' })
     ;(acc as any).client = { replaceOrder }
 
-    // Partial<Order> — only totalQuantity set, everything else is undefined
+    // Partial<Order> ג€” only totalQuantity set, everything else is undefined
     const changes: Partial<Order> = { totalQuantity: new Decimal(20) }
 
     await acc.modifyOrder('ord-1', changes)
     const patch = replaceOrder.mock.calls[0][1]
 
     expect(patch.qty).toBe('20')
-    // These should NOT be in the patch — they were undefined in changes
+    // These should NOT be in the patch ג€” they were undefined in changes
     expect(patch).not.toHaveProperty('limit_price')
     expect(patch).not.toHaveProperty('stop_price')
     expect(patch).not.toHaveProperty('trail')
@@ -345,7 +345,7 @@ describe('AlpacaBroker — modifyOrder null-check', () => {
 
 // ==================== cancelOrder ====================
 
-describe('AlpacaBroker — cancelOrder()', () => {
+describe('AlpacaBroker ג€” cancelOrder()', () => {
   beforeEach(() => vi.clearAllMocks())
 
   it('returns PlaceOrderResult with Cancelled status on success', async () => {
@@ -374,7 +374,7 @@ describe('AlpacaBroker — cancelOrder()', () => {
 
 // ==================== closePosition ====================
 
-describe('AlpacaBroker — closePosition()', () => {
+describe('AlpacaBroker ג€” closePosition()', () => {
   beforeEach(() => vi.clearAllMocks())
 
   it('full close via native client.closePosition', async () => {
@@ -446,7 +446,7 @@ describe('AlpacaBroker — closePosition()', () => {
 
 // ==================== getAccount ====================
 
-describe('AlpacaBroker — getAccount()', () => {
+describe('AlpacaBroker ג€” getAccount()', () => {
   beforeEach(() => vi.clearAllMocks())
 
   it('maps Alpaca account fields to AccountInfo', async () => {
@@ -476,7 +476,7 @@ describe('AlpacaBroker — getAccount()', () => {
   })
 })
 
-describe('AlpacaBroker — getAccount() precision', () => {
+describe('AlpacaBroker ג€” getAccount() precision', () => {
   it('aggregates unrealizedPnL with Decimal to avoid float drift', async () => {
     const acc = new AlpacaBroker({ apiKey: 'k', secretKey: 's', paper: true })
     ;(acc as any).client = {
@@ -499,7 +499,7 @@ describe('AlpacaBroker — getAccount() precision', () => {
 
 // ==================== getOrders ====================
 
-describe('AlpacaBroker — getOrders()', () => {
+describe('AlpacaBroker ג€” getOrders()', () => {
   beforeEach(() => vi.clearAllMocks())
 
   it('queries each orderId via getOrder', async () => {
@@ -529,7 +529,7 @@ describe('AlpacaBroker — getOrders()', () => {
 
 // ==================== getOrder ====================
 
-describe('AlpacaBroker — getOrder()', () => {
+describe('AlpacaBroker ג€” getOrder()', () => {
   beforeEach(() => vi.clearAllMocks())
 
   it('fetches a specific order by ID', async () => {
@@ -585,7 +585,7 @@ describe('AlpacaBroker — getOrder()', () => {
 
     const result = await acc.getOrder('b0b6dd9d-8b9b-4c5a-9e3f-1a2b3c4d5e6f')
     expect(result).not.toBeNull()
-    // IBKR orderId is number — UUID can't fit, so it should be 0
+    // IBKR orderId is number ג€” UUID can't fit, so it should be 0
     expect(result!.order.orderId).toBe(0)
   })
 
@@ -657,7 +657,7 @@ describe('AlpacaBroker — getOrder()', () => {
 
 // ==================== getQuote ====================
 
-describe('AlpacaBroker — getQuote()', () => {
+describe('AlpacaBroker ג€” getQuote()', () => {
   beforeEach(() => vi.clearAllMocks())
 
   it('returns mapped quote from client.getSnapshot', async () => {
@@ -695,7 +695,7 @@ describe('AlpacaBroker — getQuote()', () => {
 
 // ==================== getMarketClock ====================
 
-describe('AlpacaBroker — getMarketClock()', () => {
+describe('AlpacaBroker ג€” getMarketClock()', () => {
   beforeEach(() => vi.clearAllMocks())
 
   it('returns mapped clock data from client.getClock', async () => {
@@ -719,7 +719,7 @@ describe('AlpacaBroker — getMarketClock()', () => {
 
 // ==================== getCapabilities ====================
 
-describe('AlpacaBroker — getCapabilities()', () => {
+describe('AlpacaBroker ג€” getCapabilities()', () => {
   it('returns correct supportedSecTypes and supportedOrderTypes', () => {
     const acc = new AlpacaBroker({ apiKey: 'k', secretKey: 's', paper: true })
     const caps = acc.getCapabilities()
@@ -727,3 +727,4 @@ describe('AlpacaBroker — getCapabilities()', () => {
     expect(caps.supportedOrderTypes).toEqual(['MKT', 'LMT', 'STP', 'STP LMT', 'TRAIL'])
   })
 })
+

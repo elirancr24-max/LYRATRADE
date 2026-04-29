@@ -1,6 +1,6 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest'
+﻿import { describe, it, expect, vi, beforeEach } from 'vitest'
 import Decimal from 'decimal.js'
-import { Contract, Order, UNSET_DECIMAL } from '@traderalice/ibkr'
+import { Contract, Order, UNSET_DECIMAL } from '@lyratrade/ibkr'
 import { MaxPositionSizeGuard } from './max-position-size.js'
 import { CooldownGuard } from './cooldown.js'
 import { SymbolWhitelistGuard } from './symbol-whitelist.js'
@@ -131,8 +131,8 @@ describe('CooldownGuard', () => {
     const guard = new CooldownGuard({ minIntervalMs: 60_000 })
     const ctx = makeContext()
 
-    guard.check(ctx) // first — allowed
-    const result = guard.check(ctx) // second — rejected
+    guard.check(ctx) // first ג€” allowed
+    const result = guard.check(ctx) // second ג€” rejected
     expect(result).not.toBeNull()
     expect(result).toContain('Cooldown active')
     expect(result).toContain('AAPL')
@@ -304,3 +304,4 @@ describe('registerGuard', () => {
     expect(guards[0].name).toBe('test-custom')
   })
 })
+

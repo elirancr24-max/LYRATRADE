@@ -1,4 +1,4 @@
-import fs from "node:fs";
+﻿import fs from "node:fs";
 import type { ResolvedBrowserProfile } from "./config.js";
 import type { PwAiModule } from "./pw-ai-module.js";
 import type {
@@ -663,3 +663,4 @@ export function createBrowserRouteContext(opts: ContextOptions): BrowserRouteCon
     mapTabError,
   };
 }
+

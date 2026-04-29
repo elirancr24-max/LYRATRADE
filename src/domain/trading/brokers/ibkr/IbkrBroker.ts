@@ -1,13 +1,13 @@
-/**
- * IbkrBroker — IBroker adapter for Interactive Brokers TWS/Gateway.
+﻿/**
+ * IbkrBroker ג€” IBroker adapter for Interactive Brokers TWS/Gateway.
  *
- * Bridges the callback-based @traderalice/ibkr SDK to the Promise-based
+ * Bridges the callback-based @lyratrade/ibkr SDK to the Promise-based
  * IBroker interface via RequestBridge.
  *
  * Key differences from Alpaca/CCXT brokers:
  * - Single TCP socket with reqId multiplexing (not REST)
- * - No API key — auth handled by TWS/Gateway GUI login
- * - IBKR Contract/Order types ARE our native types — zero translation
+ * - No API key ג€” auth handled by TWS/Gateway GUI login
+ * - IBKR Contract/Order types ARE our native types ג€” zero translation
  * - Order IDs are numeric, assigned by TWS (nextValidId)
  */
 
@@ -21,7 +21,7 @@ import {
   OrderState,
   type ContractDescription,
   type ContractDetails,
-} from '@traderalice/ibkr'
+} from '@lyratrade/ibkr'
 import {
   BrokerError,
   type IBroker,
@@ -56,7 +56,7 @@ export class IbkrBroker implements IBroker {
     { name: 'port', type: 'number', label: 'Port', default: 7497 },
     { name: 'clientId', type: 'number', label: 'Client ID', default: 0 },
     { name: 'accountId', type: 'text', label: 'Account ID', placeholder: 'Auto-detected from TWS' },
-    { name: 'paper', type: 'boolean', label: 'Paper Trading', default: true, description: 'Authentication is handled by TWS/Gateway login — no API keys needed.' },
+    { name: 'paper', type: 'boolean', label: 'Paper Trading', default: true, description: 'Authentication is handled by TWS/Gateway login ג€” no API keys needed.' },
   ]
 
   static fromConfig(config: { id: string; label?: string; brokerConfig: Record<string, unknown> }): IbkrBroker {
@@ -92,7 +92,7 @@ export class IbkrBroker implements IBroker {
   // ==================== Lifecycle ====================
 
   async init(): Promise<void> {
-    // Idempotent — skip if already connected (e.g. UTA re-wrapping a shared broker)
+    // Idempotent ג€” skip if already connected (e.g. UTA re-wrapping a shared broker)
     if (this.client.isConnected()) return
 
     const host = this.config.host ?? '127.0.0.1'
@@ -152,7 +152,7 @@ export class IbkrBroker implements IBroker {
   async placeOrder(contract: Contract, order: Order, _tpsl?: TpSlParams): Promise<PlaceOrderResult> {
     // TWS requires exchange and currency on the contract. Upstream layers
     // (staging, AI tools) typically only populate symbol + secType.
-    // Default to SMART routing. Currency defaults to USD — non-USD markets
+    // Default to SMART routing. Currency defaults to USD ג€” non-USD markets
     // (LSE/GBP, TSE/JPY) and forex (CASH secType) will need the caller
     // to specify currency explicitly.
     if (!contract.exchange) contract.exchange = 'SMART'
@@ -251,9 +251,9 @@ export class IbkrBroker implements IBroker {
   /**
    * Get account summary.
    *
-   * Data source: reqAccountUpdates → accountDownloadEnd callback.
+   * Data source: reqAccountUpdates ג†’ accountDownloadEnd callback.
    *
-   * netLiquidation is reconstructed from cash + Σ(position.marketValue)
+   * netLiquidation is reconstructed from cash + ־£(position.marketValue)
    * because TWS's account-level NetLiquidation tag is cached server-side
    * and refreshes less frequently than position-level data.
    *
@@ -298,13 +298,13 @@ export class IbkrBroker implements IBroker {
   /**
    * Get current positions with market prices.
    *
-   * Data source: reqAccountUpdates → updatePortfolio() callbacks.
+   * Data source: reqAccountUpdates ג†’ updatePortfolio() callbacks.
    * Each position's marketPrice/marketValue comes from TWS's internal
    * portfolio valuation, NOT from a real-time market data subscription.
    *
    * TWS controls the push frequency. During regular hours (09:30-16:00 ET)
    * updates come every few seconds. After ~20:00 ET, updatePortfolio()
-   * stops pushing entirely — prices freeze even though overnight trading
+   * stops pushing entirely ג€” prices freeze even though overnight trading
    * (Blue Ocean ATS) may be active. See README.md for details.
    *
    * To get fresher prices, use getQuote() which calls reqMktData in
@@ -348,7 +348,7 @@ export class IbkrBroker implements IBroker {
   /**
    * Get a one-time market data snapshot for a contract.
    *
-   * Data source: reqMktData with snapshot=true → tickPrice/tickSize/
+   * Data source: reqMktData with snapshot=true ג†’ tickPrice/tickSize/
    * tickSnapshotEnd callbacks. Unlike updatePortfolio(), this channel
    * CAN return overnight session prices (Blue Ocean ATS) and is not
    * limited to positions in the account.
@@ -429,10 +429,10 @@ export class IbkrBroker implements IBroker {
     const c = new Contract()
     const asNum = parseInt(nativeKey, 10)
     if (!isNaN(asNum) && String(asNum) === nativeKey) {
-      // Numeric nativeKey = conId — TWS resolves everything else from this
+      // Numeric nativeKey = conId ג€” TWS resolves everything else from this
       c.conId = asNum
     } else {
-      // String nativeKey = symbol — fill in routing defaults.
+      // String nativeKey = symbol ג€” fill in routing defaults.
       // Assumes STK; other secTypes should use conId for unambiguous resolution.
       c.symbol = nativeKey
       c.secType = 'STK'
@@ -443,3 +443,4 @@ export class IbkrBroker implements IBroker {
   }
 
 }
+

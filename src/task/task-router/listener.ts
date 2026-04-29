@@ -1,13 +1,13 @@
-/**
- * Task Router — subscribes to externally-ingested `task.requested` events
+﻿/**
+ * Task Router ג€” subscribes to externally-ingested `task.requested` events
  * and routes them through the AgentCenter for one-shot processing.
  *
  * Flow:
  *   POST /api/events/ingest { type: 'task.requested', payload: { prompt } }
- *     → eventLog 'task.requested'
- *     → agentCenter.askWithSession(prompt, session)
- *     → connectorCenter.notify(reply)
- *     → ctx.emit 'task.done' / 'task.error'
+ *     ג†’ eventLog 'task.requested'
+ *     ג†’ agentCenter.askWithSession(prompt, session)
+ *     ג†’ connectorCenter.notify(reply)
+ *     ג†’ ctx.emit 'task.done' / 'task.error'
  *
  * The listener owns a dedicated SessionStore for externally-triggered tasks
  * (`task/default`), independent of cron, heartbeat, and chat sessions.
@@ -127,3 +127,4 @@ export function createTaskRouter(opts: TaskRouterOpts): TaskRouter {
     },
   }
 }
+

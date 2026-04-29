@@ -1,4 +1,4 @@
-import { createClient } from '@supabase/supabase-js'
+﻿import { createClient } from '@supabase/supabase-js'
 import type { IConfigStore } from '../interfaces.js'
 import type { Config } from '../../config.js'
 import { loadConfig, writeConfigSection, validSections } from '../../config.js'
@@ -9,12 +9,12 @@ type SupabaseClient = ReturnType<typeof createClient<Database>>
 /**
  * Supabase config store.
  *
- * loadAll / loadSection — merges platform-level file config with per-user
+ * loadAll / loadSection ג€” merges platform-level file config with per-user
  *   overrides from the user_configs table. Per-user values win.
  *
- * writeSection — writes to the user_configs table (not to disk).
+ * writeSection ג€” writes to the user_configs table (not to disk).
  *
- * getPersonalApiKey / setPersonalApiKey — uses Supabase Vault for
+ * getPersonalApiKey / setPersonalApiKey ג€” uses Supabase Vault for
  *   AES-256-GCM encrypted storage of personal API keys.
  */
 export class SupabaseConfigStore implements IConfigStore {
@@ -86,7 +86,7 @@ export class SupabaseConfigStore implements IConfigStore {
       return validated as Config[K]
     }
 
-    // No userId — write to the shared platform file config.
+    // No userId ג€” write to the shared platform file config.
     return writeConfigSection(section as never, data) as Promise<Config[K]>
   }
 
@@ -114,3 +114,4 @@ export class SupabaseConfigStore implements IConfigStore {
     }
   }
 }
+

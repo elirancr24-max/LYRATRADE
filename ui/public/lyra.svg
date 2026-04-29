@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#6c3bff"/>
+      <stop offset="100%" style="stop-color:#9b27af"/>
+    </linearGradient>
+  </defs>
+  <rect width="32" height="32" rx="8" fill="url(#bg)"/>
+  <!-- Miniature lyre strings -->
+  <line x1="11" y1="23" x2="12.5" y2="10" stroke="white" stroke-width="1" opacity="0.7"/>
+  <line x1="14.5" y1="23" x2="15" y2="8.5" stroke="white" stroke-width="1" opacity="0.7"/>
+  <line x1="17.5" y1="23" x2="17.5" y2="8" stroke="white" stroke-width="1.2" opacity="0.85"/>
+  <line x1="20.5" y1="23" x2="20" y2="8.5" stroke="white" stroke-width="1" opacity="0.7"/>
+  <line x1="23" y1="23" x2="21.5" y2="10" stroke="white" stroke-width="1" opacity="0.7"/>
+  <!-- Arms -->
+  <path d="M12 23 C8 18 7 12 10 8 C11.5 6 14 5.5 15.5 5.5" fill="none" stroke="#f5d070" stroke-width="2" stroke-linecap="round"/>
+  <path d="M22 23 C26 18 27 12 24 8 C22.5 6 20 5.5 18.5 5.5" fill="none" stroke="#f5d070" stroke-width="2" stroke-linecap="round"/>
+  <!-- Base -->
+  <rect x="10" y="23" width="14" height="3" rx="1.5" fill="#f5d070"/>
+  <!-- Top bar -->
+  <path d="M15.5 5.5 C16 5 17 4.8 18 4.9 C18.4 5 18.5 5.3 18.5 5.5" fill="none" stroke="#f5d070" stroke-width="1.5" stroke-linecap="round"/>
+</svg>

@@ -1,6 +1,6 @@
 /**
  * Regression tests for ChatInput IME composition handling.
- * @see https://github.com/TraderAlice/OpenAlice/issues/65
+ * @see https://github.com/elirancr24-max/LYRATRADE/issues/65
  *
  * When using an IME (Chinese, Japanese, Korean), pressing Enter to confirm a
  * candidate must NOT trigger message send. The keydown handler must check

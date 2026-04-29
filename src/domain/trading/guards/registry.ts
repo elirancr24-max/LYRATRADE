@@ -1,4 +1,4 @@
-import type { OperationGuard, GuardRegistryEntry } from './types.js'
+﻿import type { OperationGuard, GuardRegistryEntry } from './types.js'
 import { MaxPositionSizeGuard } from './max-position-size.js'
 import { CooldownGuard } from './cooldown.js'
 import { SymbolWhitelistGuard } from './symbol-whitelist.js'
@@ -33,3 +33,4 @@ export function resolveGuards(
   }
   return guards
 }
+

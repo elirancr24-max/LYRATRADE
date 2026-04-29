@@ -1,4 +1,4 @@
-/**
+﻿/**
  * Web UI outbound connector.
  *
  * Delivers messages and streaming AI responses to connected web clients via
@@ -50,13 +50,13 @@ export class WebConnector implements Connector {
     }
 
     // Push notification fallback when no SSE client is connected.
-    // userId is not available in the WebConnector send context — this connector
+    // userId is not available in the WebConnector send context ג€” this connector
     // is keyed by channel ('default'), not by user. To enable per-user push here,
     // the WebConnector would need to receive a userId alongside the payload
     // (e.g. via SendPayload or a constructor argument). For now we log intent only.
     if (defaultClients.size === 0 && env.STORAGE_BACKEND === 'supabase') {
       // TODO: pass userId through SendPayload so we can call:
-      // pushService.sendToUser(userId, { title: 'OpenAlice', body: payload.text })
+      // pushService.sendToUser(userId, { title: 'LyraTrade', body: payload.text })
       void pushService // reference kept to satisfy the import; remove when wired
     }
 
@@ -88,7 +88,7 @@ export class WebConnector implements Connector {
       }
     }
 
-    // Get completed result (resolves immediately — drain already finished)
+    // Get completed result (resolves immediately ג€” drain already finished)
     const result = await stream
 
     // Persist media
@@ -123,3 +123,4 @@ export class WebConnector implements Connector {
     return { delivered: defaultClients.size > 0 }
   }
 }
+

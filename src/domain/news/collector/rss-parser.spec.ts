@@ -1,4 +1,4 @@
-import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
+﻿import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { parseRSSXml, fetchAndParseFeed } from './rss-parser'
 
 describe('parseRSSXml', () => {
@@ -194,3 +194,4 @@ describe('fetchAndParseFeed', () => {
     expect(items).toHaveLength(1)
   })
 })
+

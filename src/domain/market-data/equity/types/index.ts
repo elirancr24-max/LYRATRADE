@@ -1,4 +1,4 @@
-export type { OBBjectResponse } from './base'
+﻿export type { OBBjectResponse } from './base'
 
 export type {
   EquityHistoricalQuery, EquityHistoricalData,
@@ -75,3 +75,4 @@ export type {
   ShortVolumeQuery, ShortVolumeData,
   ShortInterestQuery, ShortInterestData,
 } from './shorts'
+

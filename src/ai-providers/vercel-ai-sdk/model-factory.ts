@@ -1,5 +1,5 @@
-/**
- * Model factory — creates Vercel AI SDK LanguageModel instances from a resolved profile.
+﻿/**
+ * Model factory ג€” creates Vercel AI SDK LanguageModel instances from a resolved profile.
  *
  * Uses dynamic imports so unused provider packages don't prevent startup.
  */
@@ -10,7 +10,7 @@ import type { ResolvedProfile } from '../../core/config.js'
 /** Result includes the model plus a cache key for change detection. */
 export interface ModelFromConfig {
   model: LanguageModel
-  /** `provider:modelId:baseUrl` — use this to detect config changes. */
+  /** `provider:modelId:baseUrl` ג€” use this to detect config changes. */
   key: string
 }
 
@@ -41,3 +41,4 @@ export async function createModelFromProfile(profile: ResolvedProfile): Promise<
       throw new Error(`Unsupported model provider: "${p}". Supported: anthropic, openai, google`)
   }
 }
+

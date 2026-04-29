@@ -1,20 +1,20 @@
-# OpenAlice — Project Handoff
+# LyraTrade — Project Handoff
 *Context for a new developer or AI assistant picking up this project.*
 
 ---
 
 ## 1. Project Identity
 
-**OpenAlice** is a file-driven AI trading agent evolving into a multi-tenant SaaS. The core product is a single backend process that manages a long-running AI agent (with persistent memory, brain state, cron jobs, and live broker connections). The SaaS layer adds auth, billing, and multi-user isolation on top without replacing the original single-user model.
+**LyraTrade** is a file-driven AI trading agent evolving into a multi-tenant SaaS. The core product is a single backend process that manages a long-running AI agent (with persistent memory, brain state, cron jobs, and live broker connections). The SaaS layer adds auth, billing, and multi-user isolation on top without replacing the original single-user model.
 
 **Stack:** Hono (HTTP) + React 19 + TypeScript strict + pnpm workspaces + Supabase (auth + Postgres) + Stripe (billing) + Tailwind v4. All AI inference routes through Vercel AI SDK or Anthropic Agent SDK depending on `ai-provider.json`. File format: ESM only, `.js` extensions in all imports.
 
 **UI language:** Hebrew RTL. All UI strings go through `ui/src/i18n/he.ts`. Do not add English strings to components directly.
 
 **Working directories:**
-- Backend: `C:\Users\elira\Desktop\trade\OpenAlice-master`
-- Frontend: `C:\Users\elira\Desktop\trade\OpenAlice-master\ui`
-- TWA (Android): `C:\Users\elira\Desktop\trade\OpenAlice-master\twa`
+- Backend: `C:\Users\elira\Desktop\trade\LyraTrade-master`
+- Frontend: `C:\Users\elira\Desktop\trade\LyraTrade-master\ui`
+- TWA (Android): `C:\Users\elira\Desktop\trade\LyraTrade-master\twa`
 
 ---
 
@@ -63,7 +63,7 @@
 ### Phase 4 — Push Notifications + TWA
 - `src/domain/notifications/PushService.ts` — FCM token registry (stored in `push_tokens` table) + send via Firebase Admin SDK; no-op when `FIREBASE_SERVICE_ACCOUNT_JSON` absent
 - `src/connectors/web/routes/notifications.ts` — POST /api/notifications/register, DELETE /api/notifications/register
-- `twa/bubblewrap.config.json` — TWA config (package `com.openalice.app`, host `app.openalice.com`)
+- `twa/bubblewrap.config.json` — TWA config (package `com.openalice.app`, host `app.lyratrade.com`)
 - `twa/dev-signing.crt` / `twa/dev-signing.key` — dev keystore for local Android builds
 
 ### Auth UI
@@ -145,7 +145,7 @@ All vars are declared in `src/core/env.ts` and loaded once at startup. Import `e
 | `STRIPE_PRICE_ENTERPRISE` | When billing enabled | Stripe price ID for enterprise plan |
 | `RESEND_API_KEY` | When email drip enabled | Resend API key for transactional email |
 | `FIREBASE_SERVICE_ACCOUNT_JSON` | When push enabled | Firebase service account JSON (stringified) |
-| `APP_ORIGIN` | Production | Production app URL (e.g. `https://app.openalice.com`) for CORS |
+| `APP_ORIGIN` | Production | Production app URL (e.g. `https://app.lyratrade.com`) for CORS |
 | `WEB_BIND_HOST` | Optional | Defaults to `127.0.0.1`; set to `0.0.0.0` for LAN (add auth first) |
 
 ---

@@ -1,5 +1,5 @@
 /**
- * useAuth — Supabase Auth hook for the OpenAlice UI.
+ * useAuth — Supabase Auth hook for the LyraTrade UI.
  *
  * In file mode (VITE_STORAGE_BACKEND=file or env var absent):
  *   - No Supabase client is created.

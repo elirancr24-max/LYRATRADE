@@ -1,4 +1,4 @@
-import { loadConfig, resolveGatewayPort } from "../../config/config.js";
+﻿import { loadConfig, resolveGatewayPort } from "../../config/config.js";
 import { callGateway } from "../../gateway/call.js";
 import { GATEWAY_CLIENT_MODES, GATEWAY_CLIENT_NAMES } from "../../utils/message-channel.js";
 
@@ -112,3 +112,4 @@ export async function callGatewayTool<T = Record<string, unknown>>(
     mode: GATEWAY_CLIENT_MODES.BACKEND,
   });
 }
+

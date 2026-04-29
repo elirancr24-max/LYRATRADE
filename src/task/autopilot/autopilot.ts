@@ -1,7 +1,7 @@
-/**
- * Autopilot — Autonomous strategy execution sub-agent.
+﻿/**
+ * Autopilot ג€” Autonomous strategy execution sub-agent.
  * Fires every 5m. Reads strategy rules from the brain frontal lobe and executes when conditions are met.
- * Has a built-in safety check — will NOT place orders without explicit strategy rules defined.
+ * Has a built-in safety check ג€” will NOT place orders without explicit strategy rules defined.
  */
 
 import { createSubAgent, readSubAgentConfig, type SubAgentConfig, type SubAgentOpts, type ParsedSubAgentResponse } from '../sub-agent/factory.js'
@@ -21,15 +21,15 @@ const DEFAULT_CONFIG: SubAgentConfig = {
 
 SAFETY FIRST: Only act if the user has defined explicit strategy rules in the brain frontal lobe.
 1. Read the current frontal lobe (brain notes) for any active strategy rules
-2. If no strategy rules defined → STATUS: AUTOPILOT_IDLE, REASON: no strategy configured
+2. If no strategy rules defined ג†’ STATUS: AUTOPILOT_IDLE, REASON: no strategy configured
 3. If rules defined, check if current market conditions trigger them using available tools
-4. If a rule triggers, describe the recommended action — do NOT execute trades, only recommend
+4. If a rule triggers, describe the recommended action ג€” do NOT execute trades, only recommend
 
 Respond in this exact format:
 STATUS: AUTOPILOT_IDLE | AUTOPILOT_ACT
 ACTION: buy | sell | rebalance | alert  (only for ACT)
 REASON: <brief explanation>
-CONTENT: <recommended action with specifics — symbol, size, reasoning — only for ACT>
+CONTENT: <recommended action with specifics ג€” symbol, size, reasoning ג€” only for ACT>
 
 Never recommend more than one trade action per cycle.
 Always explain which strategy rule was triggered in CONTENT.`,
@@ -92,3 +92,4 @@ export function createAutopilot(opts: AutopilotOpts) {
   }
   return createSubAgent(factoryOpts)
 }
+

@@ -1,14 +1,14 @@
-/**
- * News Collector — Type definitions
+﻿/**
+ * News Collector ג€” Type definitions
  */
 
 /** On-disk JSONL record for a single news article */
 export interface NewsRecord {
   /** Monotonic sequence number (for ordering / recovery) */
   seq: number
-  /** Ingestion timestamp (epoch ms) — when we received it */
+  /** Ingestion timestamp (epoch ms) ג€” when we received it */
   ts: number
-  /** Publication timestamp (epoch ms) — from RSS pubDate or API date */
+  /** Publication timestamp (epoch ms) ג€” from RSS pubDate or API date */
   pubTs: number
   /** Dedup key (guid:..., link:..., or hash:...) */
   dedupKey: string
@@ -30,7 +30,7 @@ export interface RSSFeedConfig {
   source: string
   /** Optional category tags */
   categories?: string[]
-  /** Short human-readable description — shown in the UI to help users pick. */
+  /** Short human-readable description ג€” shown in the UI to help users pick. */
   description?: string
   /** Whether this feed is actively fetched. Defaults to true when absent. */
   enabled?: boolean
@@ -88,3 +88,4 @@ export interface INewsProvider {
    */
   getNewsV2(options: GetNewsV2Options): Promise<NewsItem[]>
 }
+

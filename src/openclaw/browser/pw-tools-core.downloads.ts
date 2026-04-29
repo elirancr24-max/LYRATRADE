@@ -1,4 +1,4 @@
-import type { Page } from "playwright-core";
+﻿import type { Page } from "playwright-core";
 import crypto from "node:crypto";
 import fs from "node:fs/promises";
 import path from "node:path";
@@ -279,3 +279,4 @@ export async function downloadViaPlaywright(opts: {
     throw err;
   }
 }
+

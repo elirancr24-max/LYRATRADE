@@ -1,4 +1,4 @@
-import { appendCdpPath, fetchJson, isLoopbackHost, withCdpSocket } from "./cdp.helpers.js";
+﻿import { appendCdpPath, fetchJson, isLoopbackHost, withCdpSocket } from "./cdp.helpers.js";
 
 export { appendCdpPath, fetchJson, fetchOk, getHeadersWithAuth } from "./cdp.helpers.js";
 
@@ -292,7 +292,7 @@ export async function snapshotDom(opts: {
       const name = el.getAttribute && el.getAttribute("aria-label") ? String(el.getAttribute("aria-label")) : undefined;
       let text = "";
       try { text = String(el.innerText || "").trim(); } catch {}
-      if (maxText && text.length > maxText) text = text.slice(0, maxText) + "…";
+      if (maxText && text.length > maxText) text = text.slice(0, maxText) + "ג€¦";
       const href = (el.href !== undefined && el.href !== null) ? String(el.href) : undefined;
       const type = (el.type !== undefined && el.type !== null) ? String(el.type) : undefined;
       const value = (el.value !== undefined && el.value !== null) ? String(el.value).slice(0, 500) : undefined;
@@ -368,7 +368,7 @@ export async function getDomText(opts: {
       const el = pick || document.documentElement;
       try { out = String(el && el.outerHTML ? el.outerHTML : ""); } catch { out = ""; }
     }
-    if (max && out.length > max) out = out.slice(0, max) + "\\n<!-- …truncated… -->";
+    if (max && out.length > max) out = out.slice(0, max) + "\\n<!-- ג€¦truncatedג€¦ -->";
     return out;
   })()`;
 
@@ -413,12 +413,12 @@ export async function querySelector(opts: {
       const className = el.className ? String(el.className).slice(0, 300) : undefined;
       let text = "";
       try { text = String(el.innerText || "").trim(); } catch {}
-      if (maxText && text.length > maxText) text = text.slice(0, maxText) + "…";
+      if (maxText && text.length > maxText) text = text.slice(0, maxText) + "ג€¦";
       const value = (el.value !== undefined && el.value !== null) ? String(el.value).slice(0, 500) : undefined;
       const href = (el.href !== undefined && el.href !== null) ? String(el.href) : undefined;
       let outerHTML = "";
       try { outerHTML = String(el.outerHTML || ""); } catch {}
-      if (maxHtml && outerHTML.length > maxHtml) outerHTML = outerHTML.slice(0, maxHtml) + "…";
+      if (maxHtml && outerHTML.length > maxHtml) outerHTML = outerHTML.slice(0, maxHtml) + "ג€¦";
       return {
         index: i + 1,
         tag,
@@ -452,3 +452,4 @@ export type QueryMatch = {
   href?: string;
   outerHTML?: string;
 };
+

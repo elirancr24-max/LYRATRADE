@@ -1,12 +1,12 @@
-/**
- * Tool Call Log — structured, persistent log of every AI tool invocation.
+﻿/**
+ * Tool Call Log ג€” structured, persistent log of every AI tool invocation.
  *
  * Architecture mirrors EventLog: append-only JSONL on disk + in-memory ring
  * buffer for fast queries + subscriber fan-out for real-time SSE.
  *
  * Two-phase recording:
- *   1. `start(id, name, input, sessionId)` — opens a pending record (in-memory only)
- *   2. `complete(id, output)` — resolves the pending record, computes duration,
+ *   1. `start(id, name, input, sessionId)` ג€” opens a pending record (in-memory only)
+ *   2. `complete(id, output)` ג€” resolves the pending record, computes duration,
  *      persists to disk + buffer, notifies subscribers
  *
  * Storage: `data/tool-calls/tool-calls.jsonl`, one JSON object per line.
@@ -30,9 +30,9 @@ export interface ToolCallRecord {
   input: unknown
   /** Full output content (images already stripped by AgentCenter). */
   output: string
-  /** Heuristic status — 'error' when output looks like an error. */
+  /** Heuristic status ג€” 'error' when output looks like an error. */
   status: 'ok' | 'error'
-  /** Wall-clock duration in milliseconds (tool_result.ts − tool_use.ts). */
+  /** Wall-clock duration in milliseconds (tool_result.ts גˆ’ tool_use.ts). */
   durationMs: number
   /** Epoch ms when the tool_use event arrived. */
   timestamp: number
@@ -117,7 +117,7 @@ export async function createToolCallLog(opts?: {
 
   async function complete(id: string, output: string): Promise<void> {
     const call = pending.get(id)
-    if (!call) return // orphan result — silently ignore
+    if (!call) return // orphan result ג€” silently ignore
     pending.delete(id)
 
     seq += 1
@@ -283,3 +283,4 @@ async function recoverState(
 function isENOENT(err: unknown): boolean {
   return err instanceof Error && 'code' in err && (err as NodeJS.ErrnoException).code === 'ENOENT'
 }
+

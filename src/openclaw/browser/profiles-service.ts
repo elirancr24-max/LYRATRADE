@@ -1,4 +1,4 @@
-import fs from "node:fs";
+﻿import fs from "node:fs";
 import path from "node:path";
 import type { BrowserProfileConfig, OpenClawConfig } from "../config/config.js";
 import type { BrowserRouteContext, ProfileStatus } from "./server-context.js";
@@ -185,3 +185,4 @@ export function createBrowserProfilesService(ctx: BrowserRouteContext) {
     deleteProfile,
   };
 }
+

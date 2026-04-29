@@ -1,4 +1,4 @@
-import type { Message } from 'grammy/types'
+﻿import type { Message } from 'grammy/types'
 import type { ParsedMessage, MediaRef } from './types.js'
 
 export function extractMedia(msg: Message): MediaRef[] {
@@ -109,3 +109,4 @@ export function buildParsedMessage(
     raw: msg,
   }
 }
+

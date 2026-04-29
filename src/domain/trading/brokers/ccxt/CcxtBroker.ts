@@ -1,5 +1,5 @@
-/**
- * CcxtBroker — IBroker adapter for CCXT exchanges
+﻿/**
+ * CcxtBroker ג€” IBroker adapter for CCXT exchanges
  *
  * Direct implementation against ccxt unified API.
  * Takes IBKR Order objects, reads relevant fields, ignores the rest.
@@ -10,7 +10,7 @@ import { z } from 'zod'
 import ccxt from 'ccxt'
 import Decimal from 'decimal.js'
 import type { Exchange, Order as CcxtOrder } from 'ccxt'
-import { Contract, ContractDescription, ContractDetails, Order, OrderState, UNSET_DECIMAL } from '@traderalice/ibkr'
+import { Contract, ContractDescription, ContractDetails, Order, OrderState, UNSET_DECIMAL } from '@lyratrade/ibkr'
 import {
   BrokerError,
   type IBroker,
@@ -127,7 +127,7 @@ export class CcxtBroker implements IBroker<CcxtBrokerMeta> {
   private exchangeName: string
   private initialized = false
   private overrides: CcxtExchangeOverrides
-  // orderId → ccxtSymbol cache (CCXT needs symbol to cancel)
+  // orderId ג†’ ccxtSymbol cache (CCXT needs symbol to cancel)
   private orderSymbolCache = new Map<string, string>()
 
   constructor(config: CcxtBrokerConfig) {
@@ -144,7 +144,7 @@ export class CcxtBroker implements IBroker<CcxtBrokerMeta> {
     }
 
     // Pass through all CCXT standard credential fields. CCXT ignores undefined.
-    // Do NOT override the exchange's default fetchMarkets.types — each exchange
+    // Do NOT override the exchange's default fetchMarkets.types ג€” each exchange
     // has its own (e.g. bybit: spot/linear/inverse/option, hyperliquid: spot/swap/hip3).
     // The init() wrapper below handles option-skipping uniformly via type filtering.
     const cfgRecord = config as unknown as Record<string, unknown>
@@ -203,7 +203,7 @@ export class CcxtBroker implements IBroker<CcxtBrokerMeta> {
       const opts = (ex['options'] ?? {}) as Record<string, unknown>
       const fmOpts = (opts['fetchMarkets'] ?? {}) as Record<string, unknown>
       // Use the exchange's own default types (set in its CCXT class describe()).
-      // Skip 'option' type — option markets are typically thousands of contracts
+      // Skip 'option' type ג€” option markets are typically thousands of contracts
       // (Bybit alone has ~10k+) and rarely useful for automated trading.
       const allTypes = (fmOpts['types'] ?? []) as string[]
       const types = allTypes.length > 0
@@ -227,7 +227,7 @@ export class CcxtBroker implements IBroker<CcxtBrokerMeta> {
               console.warn(`CcxtBroker[${accountId}]: fetchMarkets(${type}) attempt ${attempt}/${MAX_INIT_RETRIES} failed, retrying in ${delay}ms...`)
               await new Promise(r => setTimeout(r, delay))
             } else {
-              console.warn(`CcxtBroker[${accountId}]: fetchMarkets(${type}) failed after ${MAX_INIT_RETRIES} attempts: ${msg} — skipping`)
+              console.warn(`CcxtBroker[${accountId}]: fetchMarkets(${type}) failed after ${MAX_INIT_RETRIES} attempts: ${msg} ג€” skipping`)
             }
           }
         }
@@ -338,7 +338,7 @@ export class CcxtBroker implements IBroker<CcxtBrokerMeta> {
       ? order.totalQuantity.toFixed()
       : undefined
 
-    // cashQty (notional) → size conversion
+    // cashQty (notional) ג†’ size conversion
     if (!size && !order.cashQty.equals(UNSET_DECIMAL) && order.cashQty.gt(0)) {
       const ticker = await this.exchange.fetchTicker(ccxtSymbol)
       const price = !order.lmtPrice.equals(UNSET_DECIMAL)
@@ -369,7 +369,7 @@ export class CcxtBroker implements IBroker<CcxtBrokerMeta> {
 
       const ccxtOrderType = ibkrOrderTypeToCcxt(order.orderType)
       const side = order.action.toLowerCase() as 'buy' | 'sell'
-      // CCXT SDK expects number for price — convert at the wire boundary.
+      // CCXT SDK expects number for price ג€” convert at the wire boundary.
       const refPrice = ccxtOrderType === 'limit' && !order.lmtPrice.equals(UNSET_DECIMAL)
         ? order.lmtPrice.toNumber()
         : undefined
@@ -379,7 +379,7 @@ export class CcxtBroker implements IBroker<CcxtBrokerMeta> {
         ? await placeOverride(this.exchange, ccxtSymbol, ccxtOrderType, side, parseFloat(size), refPrice, params, defaultPlaceOrder)
         : await defaultPlaceOrder(this.exchange, ccxtSymbol, ccxtOrderType, side, parseFloat(size), refPrice, params)
 
-      // Cache orderId → symbol
+      // Cache orderId ג†’ symbol
       if (ccxtOrder.id) {
         this.orderSymbolCache.set(ccxtOrder.id, ccxtSymbol)
       }
@@ -419,10 +419,10 @@ export class CcxtBroker implements IBroker<CcxtBrokerMeta> {
     try {
       const ccxtSymbol = this.orderSymbolCache.get(orderId)
       if (!ccxtSymbol) {
-        return { success: false, error: `Unknown order ${orderId} — cannot resolve symbol for edit` }
+        return { success: false, error: `Unknown order ${orderId} ג€” cannot resolve symbol for edit` }
       }
 
-      // editOrder requires type and side — fetch the original order to fill in defaults.
+      // editOrder requires type and side ג€” fetch the original order to fill in defaults.
       const fetchOverride = this.overrides.fetchOrderById
       const original = fetchOverride
         ? await fetchOverride(this.exchange, orderId, ccxtSymbol, defaultFetchOrderById)
@@ -549,7 +549,7 @@ export class CcxtBroker implements IBroker<CcxtBrokerMeta> {
         const market = this.markets[p.symbol]
         if (!market) continue
 
-        // Use Decimal arithmetic to avoid IEEE 754 precision loss (e.g. 0.51 → 0.50999...)
+        // Use Decimal arithmetic to avoid IEEE 754 precision loss (e.g. 0.51 ג†’ 0.50999...)
         const contracts = new Decimal(String(p.contracts ?? 0)).abs()
         const contractSize = new Decimal(String(p.contractSize ?? 1))
         const quantity = contracts.mul(contractSize)
@@ -750,3 +750,4 @@ export class CcxtBroker implements IBroker<CcxtBrokerMeta> {
     }
   }
 }
+

@@ -1,4 +1,4 @@
-import { Hono } from 'hono'
+﻿import { Hono } from 'hono'
 import ccxt from 'ccxt'
 import type { EngineContext } from '../../../core/types.js'
 import {
@@ -12,7 +12,7 @@ import { env } from '../../../core/env.js'
 
 // ==================== CCXT credential field metadata ====================
 
-/** Map of CCXT standard credential field name → UI display metadata. */
+/** Map of CCXT standard credential field name ג†’ UI display metadata. */
 const CCXT_CREDENTIAL_LABELS: Record<string, { label: string; type: BrokerConfigField['type']; sensitive: boolean; placeholder?: string }> = {
   apiKey:        { label: 'API Key',        type: 'password', sensitive: true },
   secret:        { label: 'API Secret',     type: 'password', sensitive: true },
@@ -179,10 +179,10 @@ export function createTradingConfigRoutes(ctx: EngineContext) {
       const wasEnabled = existing?.enabled !== false
       const nowEnabled = validated.enabled !== false
       if (wasEnabled && !nowEnabled) {
-        // Disabled — close running account
+        // Disabled ג€” close running account
         await ctx.accountManager.removeAccount(id)
       } else if (!wasEnabled && nowEnabled) {
-        // Enabled — start account
+        // Enabled ג€” start account
         ctx.accountManager.reconnectAccount(id).catch(() => {})
       }
 
@@ -234,3 +234,4 @@ export function createTradingConfigRoutes(ctx: EngineContext) {
 
   return app
 }
+

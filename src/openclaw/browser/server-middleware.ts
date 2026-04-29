@@ -1,4 +1,4 @@
-import type { Express } from "express";
+﻿import type { Express } from "express";
 import express from "express";
 import { browserMutationGuardMiddleware } from "./csrf.js";
 import { isAuthorizedBrowserRequest } from "./http-auth.js";
@@ -35,3 +35,4 @@ export function installBrowserAuthMiddleware(
     res.status(401).send("Unauthorized");
   });
 }
+

@@ -1,8 +1,8 @@
-/**
- * Billing routes — Stripe Checkout, Customer Portal, status, and webhooks.
+﻿/**
+ * Billing routes ג€” Stripe Checkout, Customer Portal, status, and webhooks.
  *
- * /api/billing/* — protected by requireAuth (standard JWT)
- * /api/billing/webhook — NO auth middleware; uses Stripe signature verification
+ * /api/billing/* ג€” protected by requireAuth (standard JWT)
+ * /api/billing/webhook ג€” NO auth middleware; uses Stripe signature verification
  *
  * In file mode: status returns a mock admin plan, all other routes return 503.
  */
@@ -37,7 +37,7 @@ function notConfigured(c: { json: (body: unknown, status: number) => Response })
 export function createBillingRoutes() {
   const app = new Hono()
 
-  /** GET /status — plan, quota, trial */
+  /** GET /status ג€” plan, quota, trial */
   app.get('/status', async (c) => {
     const auth = c.get('auth')
     const usage = getUsage(auth.userId, auth.role)
@@ -68,7 +68,7 @@ export function createBillingRoutes() {
     })
   })
 
-  /** POST /checkout — create Stripe Checkout Session */
+  /** POST /checkout ג€” create Stripe Checkout Session */
   app.post('/checkout', async (c) => {
     if (!env.STRIPE_SECRET_KEY) return notConfigured(c)
 
@@ -111,7 +111,7 @@ export function createBillingRoutes() {
     return c.json({ url: session.url })
   })
 
-  /** POST /portal — Stripe Customer Portal for self-service plan management */
+  /** POST /portal ג€” Stripe Customer Portal for self-service plan management */
   app.post('/portal', async (c) => {
     if (!env.STRIPE_SECRET_KEY) return notConfigured(c)
 
@@ -190,3 +190,4 @@ export function createBillingWebhookRoutes() {
 
   return app
 }
+

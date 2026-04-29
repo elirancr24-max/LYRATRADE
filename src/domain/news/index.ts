@@ -1,5 +1,5 @@
-/**
- * News — Public exports
+﻿/**
+ * News ג€” Public exports
  */
 
 export { NewsCollectorStore, computeDedupKey, parseLookback } from './store.js'
@@ -10,3 +10,4 @@ export { createNewsArchiveTools } from './query/archive.js'
 export { newsCollectorSchema } from './config.js'
 export type { NewsCollectorConfig } from './config.js'
 export type { NewsRecord, RSSFeedConfig, IngestSource, NewsItem, INewsProvider, GetNewsV2Options } from './types.js'
+

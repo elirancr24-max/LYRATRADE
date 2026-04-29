@@ -1,5 +1,5 @@
-/**
- * Cron Engine — job scheduler that fires events into the EventLog.
+﻿/**
+ * Cron Engine ג€” job scheduler that fires events into the EventLog.
  *
  * Three schedule types:
  *   - at:    one-shot, ISO timestamp ("2025-03-01T09:00:00Z")
@@ -7,7 +7,7 @@
  *   - cron:  5-field expression ("0 9 * * 1-5")
  *
  * On fire: appends a `cron.fire` event to the EventLog. Does NOT call
- * the AI engine directly — that's the listener's job.
+ * the AI engine directly ג€” that's the listener's job.
  *
  * Jobs are stored as a single JSON file on disk (atomic write).
  */
@@ -78,7 +78,7 @@ export interface CronEngine {
 }
 
 export interface CronEngineOpts {
-  /** Listener registry — used to declare the `cron-engine` producer. */
+  /** Listener registry ג€” used to declare the `cron-engine` producer. */
   registry: ListenerRegistry
   storePath?: string
   /** Inject clock for testing. */
@@ -121,7 +121,7 @@ export function createCronEngine(opts: CronEngineOpts): CronEngine {
 
   async function save(): Promise<void> {
     await mkdir(dirname(storePath), { recursive: true })
-    // Unique tmp filename per call — prevents rename races when save() is
+    // Unique tmp filename per call ג€” prevents rename races when save() is
     // called concurrently (e.g. onTick save vs UI-triggered add/update).
     const tmp = `${storePath}.${process.pid}.${randomUUID().slice(0, 8)}.tmp`
     await writeFile(tmp, JSON.stringify({ jobs }, null, 2), 'utf-8')
@@ -138,7 +138,7 @@ export function createCronEngine(opts: CronEngineOpts): CronEngine {
       await copyFile(tmp, storePath)
       await unlink(tmp).catch(() => {})
       return
-    } catch { /* swallow — surface original error */ }
+    } catch { /* swallow ג€” surface original error */ }
     throw lastErr
   }
 
@@ -210,7 +210,7 @@ export function createCronEngine(opts: CronEngineOpts): CronEngine {
 
     // Compute next run
     if (job.schedule.kind === 'at') {
-      // One-shot — disable after execution
+      // One-shot ג€” disable after execution
       job.enabled = false
       job.state.nextRunAtMs = null
     } else if (job.state.consecutiveErrors > 0) {
@@ -431,3 +431,4 @@ function errorBackoffMs(consecutiveErrors: number): number {
   const idx = Math.min(consecutiveErrors - 1, ERROR_BACKOFF_MS.length - 1)
   return ERROR_BACKOFF_MS[Math.max(0, idx)]
 }
+

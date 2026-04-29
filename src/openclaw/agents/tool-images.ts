@@ -1,4 +1,4 @@
-import type { AgentToolResult } from "./tools/common.js";
+﻿import type { AgentToolResult } from "./tools/common.js";
 
 /** Local stub for @mariozechner/pi-ai ImageContent */
 type ImageContent = { type: "image"; data: string; mimeType: string };
@@ -223,3 +223,4 @@ export async function sanitizeToolResultImages(
   const next = await sanitizeContentBlocksImages(content, label, opts);
   return { ...result, content: next };
 }
+

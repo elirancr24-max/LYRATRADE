@@ -1,4 +1,4 @@
-import { z } from 'zod'
+﻿import { z } from 'zod'
 import { readFile, writeFile, mkdir, unlink } from 'fs/promises'
 import { resolve } from 'path'
 import { newsCollectorSchema } from '../domain/news/config.js'
@@ -17,7 +17,7 @@ const engineSchema = z.object({
 
 const legacyLoginMethodSchema = z.enum(['api-key', 'claudeai', 'codex-oauth'])
 
-/** @deprecated Legacy flat schema — used only for migration detection. */
+/** @deprecated Legacy flat schema ג€” used only for migration detection. */
 export const aiProviderLegacySchema = z.object({
   backend: z.enum(['claude-code', 'vercel-ai-sdk', 'agent-sdk', 'codex']).default('claude-code'),
   provider: z.string().default('anthropic'),
@@ -234,7 +234,7 @@ export const toolsSchema = z.object({
 const webhookTokenSchema = z.object({
   /** Human-readable label (used in logs / admin UI; not a secret). */
   id: z.string().min(1),
-  /** The bearer secret. Opaque string — treat as high-entropy. */
+  /** The bearer secret. Opaque string ג€” treat as high-entropy. */
   token: z.string().min(1),
   /** Epoch ms when created. Metadata only, used for rotation. */
   createdAt: z.number().int().nonnegative().default(() => Date.now()),
@@ -335,11 +335,11 @@ export async function loadConfig(): Promise<Config> {
   const files = ['engine.json', 'agent.json', 'crypto.json', 'securities.json', 'market-data.json', 'compaction.json', 'ai-provider-manager.json', 'heartbeat.json', 'snapshot.json', 'connectors.json', 'news.json', 'tools.json', 'webhook.json'] as const
   const raws = await Promise.all(files.map((f) => loadJsonFile(f)))
 
-  // TODO: remove all migration blocks before v1.0 — no stable release yet, breaking changes are fine
-  // ---------- Migration: flat ai-provider config → profile-based ----------
+  // TODO: remove all migration blocks before v1.0 ג€” no stable release yet, breaking changes are fine
+  // ---------- Migration: flat ai-provider config ג†’ profile-based ----------
   const aiProviderRaw = raws[6] as Record<string, unknown> | undefined
   if (aiProviderRaw && 'backend' in aiProviderRaw && !('profiles' in aiProviderRaw)) {
-    // Legacy flat format detected — convert to profile-based
+    // Legacy flat format detected ג€” convert to profile-based
 
     // Step 1: handle very old format (model.json + api-keys.json)
     if (!('model' in aiProviderRaw)) {
@@ -351,7 +351,7 @@ export async function loadConfig(): Promise<Config> {
       await removeJsonFile('api-keys.json')
     }
 
-    // Step 2: handle claude-code → agent-sdk alias
+    // Step 2: handle claude-code ג†’ agent-sdk alias
     if (aiProviderRaw.backend === 'claude-code') {
       aiProviderRaw.backend = 'agent-sdk'
       aiProviderRaw.loginMethod = aiProviderRaw.loginMethod ?? 'claudeai'
@@ -375,7 +375,7 @@ export async function loadConfig(): Promise<Config> {
     }
     if (legacy.baseUrl) defaultProfile.baseUrl = legacy.baseUrl
 
-    // Step 4: migrate subchannel inline overrides → named profiles
+    // Step 4: migrate subchannel inline overrides ג†’ named profiles
     const oldSubchannels = await loadJsonFile('web-subchannels.json') as Array<Record<string, unknown>> | undefined
     const profiles: Record<string, unknown> = { default: defaultProfile }
     const newSubchannels: Array<Record<string, unknown>> = []
@@ -397,7 +397,7 @@ export async function loadConfig(): Promise<Config> {
           profiles[slug] = { backend: provider, label: `${ch.label}`, ...(override as object) }
           sub.profile = slug
         } else if (provider) {
-          // Provider set but no override — create a profile with just the backend
+          // Provider set but no override ג€” create a profile with just the backend
           const slug = `${ch.id}-${provider}`
           profiles[slug] = { ...defaultProfile, backend: provider, label: `${ch.label}` }
           sub.profile = slug
@@ -414,7 +414,7 @@ export async function loadConfig(): Promise<Config> {
     await mkdir(CONFIG_DIR, { recursive: true })
     await writeFile(resolve(CONFIG_DIR, 'ai-provider-manager.json'), JSON.stringify(migrated, null, 2) + '\n')
   } else if (aiProviderRaw && !('backend' in aiProviderRaw) && !('profiles' in aiProviderRaw)) {
-    // Very old format (no backend, no profiles) — handle model.json merge first
+    // Very old format (no backend, no profiles) ג€” handle model.json merge first
     const oldModel = await loadJsonFile('model.json') as Record<string, unknown> | undefined
     const oldKeys = await loadJsonFile('api-keys.json') as Record<string, unknown> | undefined
     const migrated = {
@@ -534,7 +534,7 @@ export async function readAccountsConfig(): Promise<AccountConfig[]> {
     await writeFile(resolve(CONFIG_DIR, 'accounts.json'), '[]\n')
     return []
   }
-  // Migrate legacy flat format → nested brokerConfig
+  // Migrate legacy flat format ג†’ nested brokerConfig
   const migrated = (raw as unknown[]).map((item) => migrateAccountConfig(item as Record<string, unknown>))
   return accountsFileSchema.parse(migrated)
 }
@@ -610,7 +610,7 @@ export async function readWebhookConfig() {
 
 // ==================== Profile Helpers ====================
 
-/** Resolved profile — all fields needed by providers. */
+/** Resolved profile ג€” all fields needed by providers. */
 export interface ResolvedProfile {
   backend: AIBackend
   model: string
@@ -722,3 +722,4 @@ export async function writeWebSubchannels(channels: WebChannel[]): Promise<void>
   await mkdir(CONFIG_DIR, { recursive: true })
   await writeFile(resolve(CONFIG_DIR, 'web-subchannels.json'), JSON.stringify(validated, null, 2) + '\n')
 }
+

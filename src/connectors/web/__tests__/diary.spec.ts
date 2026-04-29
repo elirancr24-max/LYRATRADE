@@ -1,9 +1,9 @@
-/**
- * Tests for the diary route's event-log → cycle projection.
+﻿/**
+ * Tests for the diary route's event-log ג†’ cycle projection.
  *
  * The HTTP endpoint itself is a thin wrapper around `buildDiaryCycles` +
  * `session.readActive()` + `toChatHistory()`. The join/filter logic that's
- * worth locking in is event-type → outcome classification and reason
+ * worth locking in is event-type ג†’ outcome classification and reason
  * selection.
  */
 
@@ -36,14 +36,14 @@ const err = (seq: number, ts: number, error: string, durationMs = 50): EventLogE
 
 describe('outcomeFromEvent', () => {
   const cases: Array<[string, EventLogEntry, DiaryOutcome]> = [
-    ['heartbeat.done delivered=true → "delivered"', done(1, 0, true), 'delivered'],
-    ['heartbeat.done delivered=false → "silent-ok"', done(1, 0, false), 'silent-ok'],
-    ['heartbeat.skip reason=ack → "silent-ok"', skip(1, 0, 'ack'), 'silent-ok'],
-    ['heartbeat.skip reason=duplicate → "duplicate"', skip(1, 0, 'duplicate'), 'duplicate'],
-    ['heartbeat.skip reason=empty → "empty"', skip(1, 0, 'empty'), 'empty'],
-    ['heartbeat.skip reason=outside-active-hours → "outside-hours"', skip(1, 0, 'outside-active-hours'), 'outside-hours'],
-    ['heartbeat.skip unknown reason → "silent-ok"', skip(1, 0, 'something-else'), 'silent-ok'],
-    ['heartbeat.error → "error"', err(1, 0, 'boom'), 'error'],
+    ['heartbeat.done delivered=true ג†’ "delivered"', done(1, 0, true), 'delivered'],
+    ['heartbeat.done delivered=false ג†’ "silent-ok"', done(1, 0, false), 'silent-ok'],
+    ['heartbeat.skip reason=ack ג†’ "silent-ok"', skip(1, 0, 'ack'), 'silent-ok'],
+    ['heartbeat.skip reason=duplicate ג†’ "duplicate"', skip(1, 0, 'duplicate'), 'duplicate'],
+    ['heartbeat.skip reason=empty ג†’ "empty"', skip(1, 0, 'empty'), 'empty'],
+    ['heartbeat.skip reason=outside-active-hours ג†’ "outside-hours"', skip(1, 0, 'outside-active-hours'), 'outside-hours'],
+    ['heartbeat.skip unknown reason ג†’ "silent-ok"', skip(1, 0, 'something-else'), 'silent-ok'],
+    ['heartbeat.error ג†’ "error"', err(1, 0, 'boom'), 'error'],
   ]
   for (const [label, entry, expected] of cases) {
     it(label, () => expect(outcomeFromEvent(entry)).toBe(expected))
@@ -67,7 +67,7 @@ describe('buildDiaryCycles', () => {
   })
 
   it('prefers parsedReason over machine reason for skip events', () => {
-    // parsedReason is the AI's own wording — more useful to show humans than the machine code "ack".
+    // parsedReason is the AI's own wording ג€” more useful to show humans than the machine code "ack".
     const cycles = buildDiaryCycles([skip(5, 1000, 'ack', 'market is quiet, watching for a breakout')])
     expect(cycles[0].reason).toBe('market is quiet, watching for a breakout')
   })
@@ -104,3 +104,4 @@ describe('buildDiaryCycles', () => {
     expect(cycles[0].reason).toBeUndefined()
   })
 })
+

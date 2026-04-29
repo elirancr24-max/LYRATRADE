@@ -1,4 +1,4 @@
-import type { ParsedMessage } from './types.js'
+﻿import type { ParsedMessage } from './types.js'
 
 const DEFAULT_FLUSH_MS = 500
 
@@ -84,3 +84,4 @@ export class MediaGroupMerger {
     this.onMerged(merged)
   }
 }
+

@@ -1,20 +1,20 @@
 {
-  "packageId": "com.openalice.app",
-  "host": "app.openalice.com",
-  "name": "OpenAlice",
-  "launcherName": "OpenAlice",
+  "packageId": "com.lyratrade.app",
+  "host": "app.lyratrade.com",
+  "name": "LyraTrade",
+  "launcherName": "LyraTrade",
   "display": "standalone",
   "orientation": "portrait",
   "themeColor": "#0d1117",
   "backgroundColor": "#0d1117",
   "startUrl": "/",
-  "iconUrl": "https://app.openalice.com/icons/icon-512.png",
-  "maskableIconUrl": "https://app.openalice.com/icons/icon-512.png",
+  "iconUrl": "https://app.lyratrade.com/icons/icon-512.png",
+  "maskableIconUrl": "https://app.lyratrade.com/icons/icon-512.png",
   "appVersion": "1.0.0",
   "appVersionCode": 1,
   "signingKey": {
     "path": "android.keystore",
-    "alias": "openalice"
+    "alias": "lyratrade"
   },
   "enableNotifications": true
 }

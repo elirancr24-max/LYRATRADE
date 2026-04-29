@@ -1,4 +1,4 @@
-import { createClient } from '@supabase/supabase-js'
+﻿import { createClient } from '@supabase/supabase-js'
 import type { Database } from '../../types/supabase.js'
 import { env } from '../../core/env.js'
 import { exportCounters, restoreCounters } from '../../connectors/web/middleware/rate-limit.js'
@@ -33,3 +33,4 @@ export async function loadCountersFromSupabase(): Promise<void> {
   if (!data) return
   restoreCounters(data.map(r => ({ userId: r.user_id, count: r.messages_used_today ?? 0 })))
 }
+

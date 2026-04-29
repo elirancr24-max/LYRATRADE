@@ -1,5 +1,5 @@
-/**
- * AsyncChannel — push-to-pull bridge for converting callbacks into AsyncIterable.
+﻿/**
+ * AsyncChannel ג€” push-to-pull bridge for converting callbacks into AsyncIterable.
  *
  * Used by Claude Code and Vercel providers where events arrive via synchronous
  * callbacks (onToolUse, onToolResult, onStepFinish) but consumers need an
@@ -48,7 +48,7 @@ export function createChannel<T>(): AsyncChannel<T> {
       if (waiter) {
         const w = waiter
         waiter = null
-        // Signal error by rejecting — but IteratorResult doesn't support rejection.
+        // Signal error by rejecting ג€” but IteratorResult doesn't support rejection.
         // Instead, store error and let next() throw on subsequent call.
         w({ value: undefined as unknown as T, done: true })
       }
@@ -82,3 +82,4 @@ export function createChannel<T>(): AsyncChannel<T> {
     },
   }
 }
+

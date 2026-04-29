@@ -1,4 +1,4 @@
-import { describe, it, expect } from 'vitest'
+﻿import { describe, it, expect } from 'vitest'
 import { checkAuth, extractPresentedToken } from './webhook-auth.js'
 import type { WebhookConfig } from '../../../core/config.js'
 
@@ -20,9 +20,9 @@ describe('extractPresentedToken', () => {
     expect(extractPresentedToken({ authorization: 'BEARER abc' })).toBe('abc')
   })
 
-  it('falls back to X-OpenAlice-Token if Authorization is absent', () => {
+  it('falls back to X-LyraTrade-Token if Authorization is absent', () => {
     expect(
-      extractPresentedToken({ 'x-openalice-token': 'alt-token' }),
+      extractPresentedToken({ 'x-lyratrade-token': 'alt-token' }),
     ).toBe('alt-token')
   })
 
@@ -30,12 +30,12 @@ describe('extractPresentedToken', () => {
     expect(extractPresentedToken({})).toBeNull()
     expect(extractPresentedToken({ authorization: null })).toBeNull()
     expect(
-      extractPresentedToken({ authorization: null, 'x-openalice-token': null }),
+      extractPresentedToken({ authorization: null, 'x-lyratrade-token': null }),
     ).toBeNull()
   })
 
   it('returns null when Authorization is present but not Bearer', () => {
-    // No X-OpenAlice-Token fallback → null.
+    // No X-LyraTrade-Token fallback ג†’ null.
     expect(
       extractPresentedToken({ authorization: 'Basic dXNlcjpwYXNz' }),
     ).toBeNull()
@@ -95,3 +95,4 @@ describe('checkAuth', () => {
     ).toEqual({ kind: 'invalid' })
   })
 })
+

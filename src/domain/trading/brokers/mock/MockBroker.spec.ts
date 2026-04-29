@@ -1,5 +1,5 @@
-/**
- * MockBroker TDD tests — written BEFORE implementation.
+﻿/**
+ * MockBroker TDD tests ג€” written BEFORE implementation.
  *
  * MockBroker is an in-memory exchange that implements IBroker.
  * It's the precision gatekeeper: if the chain passes imprecise floats,
@@ -8,7 +8,7 @@
 
 import { describe, it, expect, beforeEach } from 'vitest'
 import Decimal from 'decimal.js'
-import { Contract, Order, OrderState } from '@traderalice/ibkr'
+import { Contract, Order, OrderState } from '@lyratrade/ibkr'
 import { MockBroker, makeContract, makePosition, makeOpenOrder, makePlaceOrderResult } from './index.js'
 import '../../contract-ext.js'
 
@@ -30,7 +30,7 @@ describe('precision', () => {
 
     const result = await broker.placeOrder(contract, order)
     expect(result.success).toBe(true)
-    // Verify via position — placeOrder doesn't return execution (async model)
+    // Verify via position ג€” placeOrder doesn't return execution (async model)
     const positions = await broker.getPositions()
     expect(positions[0].quantity.toString()).toBe('0.123456789')
   })
@@ -94,7 +94,7 @@ describe('placeOrder', () => {
     const result = await broker.placeOrder(contract, order)
     expect(result.success).toBe(true)
     expect(result.orderId).toBeDefined()
-    // No execution in response — async model
+    // No execution in response ג€” async model
     expect(result.execution).toBeUndefined()
     // But getOrder shows filled status
     const detail = await broker.getOrder(result.orderId!)
@@ -425,3 +425,4 @@ describe('factory helpers', () => {
     expect(r.orderId).toBe('order-1')
   })
 })
+

@@ -1,4 +1,4 @@
-import { createClient } from '@supabase/supabase-js'
+﻿import { createClient } from '@supabase/supabase-js'
 import type { IBrainStore } from '../interfaces.js'
 import type { BrainExportState } from '../../../domain/brain/types.js'
 import type { Database } from '../../../types/supabase.js'
@@ -83,3 +83,4 @@ export class SupabaseBrainStore implements IBrainStore {
     )
   }
 }
+

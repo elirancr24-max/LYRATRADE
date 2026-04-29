@@ -1,5 +1,5 @@
-/**
- * Equity Discovery types — mirrors OpenBB standard_models:
+﻿/**
+ * Equity Discovery types ג€” mirrors OpenBB standard_models:
  *   equity_gainers.py, equity_losers.py, equity_active.py,
  *   equity_undervalued_large_caps.py, equity_undervalued_growth.py,
  *   equity_aggressive_small_caps.py, growth_tech_equities.py,
@@ -89,3 +89,4 @@ export interface LatestFinancialReportsData {
   report_url: string | null
   [key: string]: unknown
 }
+

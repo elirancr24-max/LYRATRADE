@@ -1,8 +1,8 @@
-/**
- * Broker Factory — creates broker instances from account config.
+﻿/**
+ * Broker Factory ג€” creates broker instances from account config.
  *
  * Delegates to the broker registry. Each broker class owns its own
- * configSchema + fromConfig — no manual field mapping here.
+ * configSchema + fromConfig ג€” no manual field mapping here.
  */
 
 import type { IBroker } from './types.js'
@@ -17,3 +17,4 @@ export function createBroker(config: AccountConfig): IBroker {
   }
   return entry.fromConfig(config)
 }
+

@@ -1,9 +1,9 @@
-/**
+﻿/**
  * Storage abstraction interfaces for the SaaS build.
  *
  * Two implementations exist for each:
- *   - file/   — thin wrappers around existing file I/O (dev, self-hosted)
- *   - supabase/ — PostgreSQL via Supabase (production multi-tenant)
+ *   - file/   ג€” thin wrappers around existing file I/O (dev, self-hosted)
+ *   - supabase/ ג€” PostgreSQL via Supabase (production multi-tenant)
  *
  * In file mode, userId is ignored and the existing single-user paths are used.
  * In supabase mode, userId partitions every data operation.
@@ -43,7 +43,7 @@ export interface IConfigStore {
 export interface ISessionRepository {
   /**
    * Return (or lazily create) an ISessionStore for a (userId, sessionId) pair.
-   * The returned store is ready to use — no separate init call needed.
+   * The returned store is ready to use ג€” no separate init call needed.
    */
   get(userId: string, sessionId: string): ISessionStore
 
@@ -125,3 +125,4 @@ export interface StorageBackend {
   brain: IBrainStore
   cron: ICronStore
 }
+

@@ -1,4 +1,4 @@
-import json5 from "json5";
+﻿import json5 from "json5";
 import fs from "node:fs";
 import type { OpenClawConfig } from "../config/types.js";
 import { resolveConfigPath } from "../config/paths.js";
@@ -22,3 +22,4 @@ export function readLoggingConfig(): LoggingConfig | undefined {
     return undefined;
   }
 }
+

@@ -1,4 +1,4 @@
-import { describe, it, expect } from 'vitest'
+﻿import { describe, it, expect } from 'vitest'
 import { AgentEventSchemas, validateEventPayload } from './agent-event.js'
 import type { AgentEventMap } from './agent-event.js'
 
@@ -152,3 +152,4 @@ describe('validateEventPayload', () => {
     expect(() => validateEventPayload('unknown.type', null)).not.toThrow()
   })
 })
+

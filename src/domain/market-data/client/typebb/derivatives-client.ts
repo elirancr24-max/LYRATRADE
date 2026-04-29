@@ -1,4 +1,4 @@
-/**
+﻿/**
  * SDK Derivatives Client
  *
  * Maps to openTypeBB derivatives-router endpoints.
@@ -7,7 +7,7 @@
 import type {
   FuturesHistoricalData, FuturesCurveData, FuturesInfoData, FuturesInstrumentsData,
   OptionsChainsData, OptionsSnapshotsData, OptionsUnusualData,
-} from '@traderalice/opentypebb'
+} from '@lyratrade/opentypebb'
 import { SDKBaseClient } from './base-client.js'
 
 export class SDKDerivativesClient extends SDKBaseClient {
@@ -43,3 +43,4 @@ export class SDKDerivativesClient extends SDKBaseClient {
     return this.request<OptionsUnusualData>('/options/unusual', params)
   }
 }
+

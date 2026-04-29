@@ -1,5 +1,5 @@
-/**
- * Broker Registry — maps type strings to broker classes.
+﻿/**
+ * Broker Registry ג€” maps type strings to broker classes.
  *
  * Each broker self-registers via static configSchema + configFields + fromConfig.
  * Adding a new broker: import it here and add one entry to the registry.
@@ -44,7 +44,7 @@ export interface BrokerRegistryEntry {
   badgeColor: string
   /** Fields to show in account card subtitle */
   subtitleFields: SubtitleField[]
-  /** Guard category — determines which guard types are available */
+  /** Guard category ג€” determines which guard types are available */
   guardCategory: 'crypto' | 'securities'
   /** Multi-line setup guide shown in the New Account wizard. Paragraphs separated by `\n\n`. */
   setupGuide?: string
@@ -69,7 +69,7 @@ export const BROKER_REGISTRY: Record<string, BrokerRegistryEntry> = {
     guardCategory: 'crypto',
     setupGuide: `CCXT is a unified library that connects to 100+ cryptocurrency exchanges through a single API. After picking a specific exchange below, the form will auto-load the credential fields that exchange requires.
 
-Most exchanges (Binance, Bybit, OKX, etc.) use API key + secret — you can create them in your exchange account's API settings. OKX additionally requires a passphrase you set when creating the key.
+Most exchanges (Binance, Bybit, OKX, etc.) use API key + secret ג€” you can create them in your exchange account's API settings. OKX additionally requires a passphrase you set when creating the key.
 
 Wallet-based exchanges like Hyperliquid use a wallet address + private key instead. For Hyperliquid, you can generate a dedicated API wallet at app.hyperliquid.xyz/API to avoid exposing your main wallet's private key.
 
@@ -104,11 +104,11 @@ Sign up at alpaca.markets, then create API keys from the dashboard. Toggle "Pape
       { field: 'port' },
     ],
     guardCategory: 'securities',
-    setupGuide: `Interactive Brokers requires a local TWS (Trader Workstation) or IB Gateway process running on your machine. OpenAlice connects to it over a TCP socket — no API key needed, authentication happens via TWS login.
+    setupGuide: `Interactive Brokers requires a local TWS (Trader Workstation) or IB Gateway process running on your machine. LyraTrade connects to it over a TCP socket ג€” no API key needed, authentication happens via TWS login.
 
 Before connecting:
 1. Open TWS / IB Gateway and log in to your paper or live account
-2. Enable API access: File → Global Configuration → API → Settings → "Enable ActiveX and Socket Clients"
+2. Enable API access: File ג†’ Global Configuration ג†’ API ג†’ Settings ג†’ "Enable ActiveX and Socket Clients"
 3. Note the socket port (paper: 7497, live: 7496)
 4. Add 127.0.0.1 to "Trusted IPs" if running locally
 
@@ -118,17 +118,18 @@ Paper trading requires a separate paper account login in TWS.`,
     configSchema: MockBroker.configSchema,
     configFields: MockBroker.configFields,
     fromConfig: (config: AccountConfig) => MockBroker.fromConfig(config),
-    name: 'Mock (נייר)',
-    description: 'חשבון סימולציה בזיכרון — ללא חיבור אמיתי. מתאים לבדיקות ולמסחר נייר.',
+    name: 'Mock (׳ ׳™׳™׳¨)',
+    description: '׳—׳©׳‘׳•׳ ׳¡׳™׳׳•׳׳¦׳™׳” ׳‘׳–׳™׳›׳¨׳•׳ ג€” ׳׳׳ ׳—׳™׳‘׳•׳¨ ׳׳׳™׳×׳™. ׳׳×׳׳™׳ ׳׳‘׳“׳™׳§׳•׳× ׳•׳׳׳¡׳—׳¨ ׳ ׳™׳™׳¨.',
     badge: 'MK',
     badgeColor: 'text-text-muted',
     subtitleFields: [],
     guardCategory: 'securities',
-    setupGuide: `חשבון נייר בזיכרון — אינו מחייב שום הגדרה חיצונית. הזמנות מתמלאות מיידית, המחיר נקבע לפי הציטוט המוגדר.
+    setupGuide: `׳—׳©׳‘׳•׳ ׳ ׳™׳™׳¨ ׳‘׳–׳™׳›׳¨׳•׳ ג€” ׳׳™׳ ׳• ׳׳—׳™׳™׳‘ ׳©׳•׳ ׳”׳’׳“׳¨׳” ׳—׳™׳¦׳•׳ ׳™׳×. ׳”׳–׳׳ ׳•׳× ׳׳×׳׳׳׳•׳× ׳׳™׳™׳“׳™׳×, ׳”׳׳—׳™׳¨ ׳ ׳§׳‘׳¢ ׳׳₪׳™ ׳”׳¦׳™׳˜׳•׳˜ ׳”׳׳•׳’׳“׳¨.
 
-מתאים ל:
-- בדיקת תהליך המסחר מקצה לקצה
-- פיתוח ובדיקת אסטרטגיות
-- ניפוי באגים ללא סיכון כספי`,
+׳׳×׳׳™׳ ׳:
+- ׳‘׳“׳™׳§׳× ׳×׳”׳׳™׳ ׳”׳׳¡׳—׳¨ ׳׳§׳¦׳” ׳׳§׳¦׳”
+- ׳₪׳™׳×׳•׳— ׳•׳‘׳“׳™׳§׳× ׳׳¡׳˜׳¨׳˜׳’׳™׳•׳×
+- ׳ ׳™׳₪׳•׳™ ׳‘׳׳’׳™׳ ׳׳׳ ׳¡׳™׳›׳•׳ ׳›׳¡׳₪׳™`,
   },
 }
+

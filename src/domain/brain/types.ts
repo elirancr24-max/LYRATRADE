@@ -1,7 +1,7 @@
-/**
+﻿/**
  * Brain type definitions
  *
- * Git-like log of frontal-lobe updates. The "emotion" dimension was removed —
+ * Git-like log of frontal-lobe updates. The "emotion" dimension was removed ג€”
  * it was write-only (nothing downstream read it) and its tool was buried under
  * tool-search so the AI never reached for it. Any emotional framing now belongs
  * inside the frontal-lobe string itself.
@@ -24,7 +24,7 @@ export interface BrainState {
 
 // ==================== Brain Commit ====================
 
-/** Brain Commit — one recorded frontal-lobe update */
+/** Brain Commit ג€” one recorded frontal-lobe update */
 export interface BrainCommit {
   hash: CommitHash;
   parentHash: CommitHash | null;
@@ -43,3 +43,4 @@ export interface BrainExportState {
   head: CommitHash | null;
   state: BrainState;
 }
+

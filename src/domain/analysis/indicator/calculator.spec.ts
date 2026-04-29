@@ -1,14 +1,14 @@
-/**
+﻿/**
  * Indicator Calculator unit tests
  *
- * 覆盖：四则运算、运算符优先级、数据访问、统计函数、技术指标、
- * 数组索引、嵌套表达式、精度控制、错误处理、数据溯源（dataRange）。
+ * ט¦†ח›–ן¼ו››וˆ™ט¿ח®—ד€ט¿ח®—ח¬¦ה¼˜ו…ˆח÷§ד€ז•°ז®ט®¿י—®ד€ח»ט®¡ו‡½ז•°ד€ז€ז¯ז‡ז ‡ד€
+ * ז•°ח»„ח´¢ו¼•ד€וµו¥—ט¡¨ט¾¾ו¼ד€ח²¾ו÷¦ז§וˆ¶ד€י”™ט¯¯ו₪„ח†ד€ז•°ז®ז÷¯ז÷ן¼ˆdataRangeן¼‰ד€‚
  */
 import { describe, it, expect } from 'vitest'
 import { IndicatorCalculator } from './calculator'
 import type { IndicatorContext, OhlcvData, TrackedValues } from './types'
 
-// Mock: 50 根日线，收盘价 100~149，volume 第 48 根为 null 测边界
+// Mock: 50 ז ¹ז—¥ח÷¿ן¼ז”¶ח›˜ה»· 100~149ן¼volume ח¬¬ 48 ז ¹ה¸÷ null זµ‹ט¾¹ח•
 const mockData: OhlcvData[] = Array.from({ length: 50 }, (_, i) => ({
   date: `2025-${String(Math.floor(i / 28) + 1).padStart(2, '0')}-${String((i % 28) + 1).padStart(2, '0')}`,
   open: 100 + i,
@@ -36,7 +36,7 @@ async function calc(formula: string, precision?: number) {
   return calculator.calculate(formula, precision)
 }
 
-// ==================== 四则运算 ====================
+// ==================== ו››וˆ™ט¿ח®— ====================
 
 describe('arithmetic', () => {
   it('addition', async () => {
@@ -88,8 +88,8 @@ describe('arithmetic', () => {
   })
 })
 
-// ==================== 数据访问 ====================
-// mockData 返回全量 50 根：close 100..149, high 102..151, low 99..148, open 100..149
+// ==================== ז•°ז®ט®¿י—® ====================
+// mockData ט¿”ו›ו…¨י‡ 50 ז ¹ן¼close 100..149, high 102..151, low 99..148, open 100..149
 
 describe('data access', () => {
   it('CLOSE returns TrackedValues with 50 bars', async () => {
@@ -125,7 +125,7 @@ describe('data access', () => {
   })
 })
 
-// ==================== 数组索引 ====================
+// ==================== ז•°ח»„ח´¢ו¼• ====================
 
 describe('array access', () => {
   it('positive index', async () => {
@@ -145,8 +145,8 @@ describe('array access', () => {
   })
 })
 
-// ==================== 统计函数 ====================
-// 全量 50 根 close: 100..149
+// ==================== ח»ט®¡ו‡½ז•° ====================
+// ו…¨י‡ 50 ז ¹ close: 100..149
 
 describe('statistics', () => {
   it('SMA', async () => {
@@ -185,10 +185,10 @@ describe('statistics', () => {
   })
 })
 
-// ==================== 技术指标 ====================
+// ==================== ז€ז¯ז‡ז ‡ ====================
 
 describe('technical indicators', () => {
-  it('RSI returns 0-100, trending up → high RSI', async () => {
+  it('RSI returns 0-100, trending up ג†’ high RSI', async () => {
     const result = (await calc("RSI(CLOSE('AAPL', '1d'), 14)")).value as number
     expect(result).toBeGreaterThanOrEqual(0)
     expect(result).toBeLessThanOrEqual(100)
@@ -219,7 +219,7 @@ describe('technical indicators', () => {
   })
 })
 
-// ==================== 复合表达式 ====================
+// ==================== ו₪וˆט¡¨ט¾¾ו¼ ====================
 
 describe('complex expressions', () => {
   it('price deviation from MA (%)', async () => {
@@ -241,7 +241,7 @@ describe('complex expressions', () => {
   })
 })
 
-// ==================== 精度控制 ====================
+// ==================== ח²¾ו÷¦ז§וˆ¶ ====================
 
 describe('precision', () => {
   it('default precision = 4', async () => {
@@ -269,7 +269,7 @@ describe('precision', () => {
   })
 })
 
-// ==================== dataRange 溯源 ====================
+// ==================== dataRange ז÷¯ז÷ ====================
 
 describe('dataRange', () => {
   it('calculate returns dataRange with symbol metadata', async () => {
@@ -282,7 +282,7 @@ describe('dataRange', () => {
   })
 
   it('multiple symbols produce multiple dataRange entries', async () => {
-    // ATR uses HIGH, LOW, CLOSE — all same symbol, should produce one entry
+    // ATR uses HIGH, LOW, CLOSE ג€” all same symbol, should produce one entry
     const { dataRange } = await calc("ATR(HIGH('AAPL', '1d'), LOW('AAPL', '1d'), CLOSE('AAPL', '1d'), 14)")
     expect(Object.keys(dataRange)).toEqual(['AAPL'])
   })
@@ -293,7 +293,7 @@ describe('dataRange', () => {
   })
 })
 
-// ==================== 错误处理 ====================
+// ==================== י”™ט¯¯ו₪„ח† ====================
 
 describe('errors', () => {
   it('string result throws', async () => {
@@ -324,3 +324,4 @@ describe('errors', () => {
     await expect(calc("SMA(CLOSE('AAPL', '1d'), 10)[0]")).rejects.toThrow('requires an array')
   })
 })
+

@@ -1,4 +1,4 @@
-export interface CommodityPsdQuery {
+﻿export interface CommodityPsdQuery {
   report_id?: string
   commodity?: string
   attribute?: string
@@ -19,3 +19,4 @@ export interface CommodityPsdData {
   unit: string | null
   [key: string]: unknown
 }
+

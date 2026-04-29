@@ -1,5 +1,5 @@
-/**
- * Sentinel — Market monitoring sub-agent.
+﻿/**
+ * Sentinel ג€” Market monitoring sub-agent.
  * Fires every 15m. Scans for significant price movements, breakouts, unusual volume.
  * Delivers an alert to the main connector if anything noteworthy is detected.
  */
@@ -90,3 +90,4 @@ export function createSentinel(opts: SentinelOpts) {
   }
   return createSubAgent(factoryOpts)
 }
+

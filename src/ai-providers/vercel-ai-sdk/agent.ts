@@ -1,4 +1,4 @@
-/**
+﻿/**
  * Re-export generateText as the primary tool-loop entry point.
  *
  * Previously wrapped Vercel AI SDK's ToolLoopAgent, but that was a thin
@@ -7,3 +7,4 @@
  */
 export { generateText, stepCountIs } from 'ai'
 export type { LanguageModel, Tool, StepResult } from 'ai'
+

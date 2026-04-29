@@ -1,8 +1,8 @@
-# Running OpenTypeBB with OpenAlice
+# Running OpenTypeBB with LyraTrade
 
-OpenTypeBB is a TypeScript-native port of the [OpenBB Platform](https://github.com/OpenBB-finance/OpenBB) — the open-source financial data infrastructure. It ships as an internal package (`@traderalice/opentypebb`) inside OpenAlice, giving you access to equity, crypto, currency, commodity, economy, and news data without spinning up a Python sidecar or messing with `uv`.
+OpenTypeBB is a TypeScript-native port of the [OpenBB Platform](https://github.com/OpenBB-finance/OpenBB) — the open-source financial data infrastructure. It ships as an internal package (`@lyratrade/opentypebb`) inside LyraTrade, giving you access to equity, crypto, currency, commodity, economy, and news data without spinning up a Python sidecar or messing with `uv`.
 
-This tutorial walks you through getting OpenAlice up and running with OpenTypeBB as the data backend.
+This tutorial walks you through getting LyraTrade up and running with OpenTypeBB as the data backend.
 
 ---
 
@@ -21,13 +21,13 @@ That's it. No Python, no `uv`, no Docker.
 ## 1. Clone & Install
 
 ```bash
-git clone https://github.com/TraderAlice/OpenAlice.git
-cd OpenAlice
+git clone https://github.com/elirancr24-max/LYRATRADE.git
+cd LyraTrade
 pnpm install
 pnpm build
 ```
 
-`pnpm install` resolves the monorepo workspace — the `@traderalice/opentypebb` package under `packages/opentypebb/` is linked automatically.
+`pnpm install` resolves the monorepo workspace — the `@lyratrade/opentypebb` package under `packages/opentypebb/` is linked automatically.
 
 ## 2. Start the Dev Server
 
@@ -43,7 +43,7 @@ Open [http://localhost:3002](http://localhost:3002) and start chatting. No API k
 
 OpenTypeBB is the **default** data backend. You don't need to configure anything — it's already on.
 
-Under the hood, OpenAlice reads `data/config/market-data.json`. If that file doesn't exist yet, it falls back to these defaults:
+Under the hood, LyraTrade reads `data/config/market-data.json`. If that file doesn't exist yet, it falls back to these defaults:
 
 ```json
 {
@@ -206,7 +206,7 @@ curl http://localhost:6901/widgets.json
 
 ### Embedded Server Mode
 
-You can also run the API server embedded inside OpenAlice (alongside the agent). Edit `data/config/market-data.json`:
+You can also run the API server embedded inside LyraTrade (alongside the agent). Edit `data/config/market-data.json`:
 
 ```json
 {
@@ -224,7 +224,7 @@ Then `pnpm dev` will start both Alice and the OpenTypeBB HTTP API.
 You can also import OpenTypeBB directly in your own TypeScript project:
 
 ```typescript
-import { createExecutor } from '@traderalice/opentypebb'
+import { createExecutor } from '@lyratrade/opentypebb'
 
 const executor = createExecutor()
 
@@ -253,7 +253,7 @@ const income = await executor.execute('fmp', 'IncomeStatement', {
 ## 9. Architecture Overview
 
 ```
-OpenAlice
+LyraTrade
 ├── packages/opentypebb/          # The OpenTypeBB library
 │   ├── src/
 │   │   ├── index.ts              # Library entry point
@@ -302,8 +302,8 @@ No HTTP. No Python. No sidecar. Just TypeScript all the way down.
 ## TL;DR
 
 ```bash
-git clone https://github.com/TraderAlice/OpenAlice.git
-cd OpenAlice
+git clone https://github.com/elirancr24-max/LYRATRADE.git
+cd LyraTrade
 pnpm install && pnpm build
 pnpm dev
 # Open http://localhost:3002 and ask Alice about any stock, crypto, or macro data

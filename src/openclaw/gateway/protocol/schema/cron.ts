@@ -1,4 +1,4 @@
-import { Type, type TSchema } from "@sinclair/typebox";
+﻿import { Type, type TSchema } from "@sinclair/typebox";
 import { NonEmptyString } from "./primitives.js";
 
 function cronAgentTurnPayloadSchema(params: { message: TSchema }) {
@@ -277,3 +277,4 @@ export const CronRunLogEntrySchema = Type.Object(
   },
   { additionalProperties: false },
 );
+

@@ -1,5 +1,5 @@
-/**
- * CcxtBroker e2e — real orders against Bybit demo/sandbox.
+﻿/**
+ * CcxtBroker e2e ג€” real orders against Bybit demo/sandbox.
  *
  * Reads Alice's config, picks the first CCXT Bybit account on a
  * sandbox/demoTrading platform. If none configured, entire suite skips.
@@ -9,7 +9,7 @@
 
 import { describe, it, expect, beforeAll, beforeEach } from 'vitest'
 import Decimal from 'decimal.js'
-import { Order } from '@traderalice/ibkr'
+import { Order } from '@lyratrade/ibkr'
 import { getTestAccounts, filterByProvider } from './setup.js'
 import type { IBroker } from '../../brokers/types.js'
 import '../../contract-ext.js'
@@ -27,10 +27,10 @@ beforeAll(async () => {
   console.log(`e2e: ${bybit.label} connected`)
 }, 60_000)
 
-describe('CcxtBroker — Bybit e2e', () => {
+describe('CcxtBroker ג€” Bybit e2e', () => {
   beforeEach(({ skip }) => { if (!broker) skip('no Bybit account') })
 
-  /** Narrow broker type — beforeEach guarantees non-null via skip(). */
+  /** Narrow broker type ג€” beforeEach guarantees non-null via skip(). */
   function b(): IBroker { return broker! }
 
   it('fetches account info with positive equity', async () => {
@@ -55,7 +55,7 @@ describe('CcxtBroker — Bybit e2e', () => {
     console.log(`  found ${results.length} ETH contracts, perp: ${perp!.contract.localSymbol}`)
   })
 
-  it('places market buy 0.01 ETH → execution returned', async ({ skip }) => {
+  it('places market buy 0.01 ETH ג†’ execution returned', async ({ skip }) => {
     const matches = await b().searchContracts('ETH')
     const ethPerp = matches.find(m => m.contract.localSymbol?.includes('USDT:USDT'))
     if (!ethPerp) return skip('ETH/USDT perp not found')
@@ -122,7 +122,7 @@ describe('CcxtBroker — Bybit e2e', () => {
     const placed = await b().placeOrder(ethPerp.contract, order)
     if (!placed.orderId) return skip('no orderId returned')
 
-    // Wait for exchange to settle — Bybit needs time before order appears in closed list
+    // Wait for exchange to settle ג€” Bybit needs time before order appears in closed list
     await new Promise(r => setTimeout(r, 5000))
 
     const detail = await b().getOrder(placed.orderId)
@@ -149,8 +149,8 @@ describe('CcxtBroker — Bybit e2e', () => {
 
     // Get current price to set reasonable TP/SL
     const quote = await b().getQuote(ethPerp.contract)
-    const tpPrice = Math.round(quote.last * 1.5)  // 50% above — won't trigger
-    const slPrice = Math.round(quote.last * 0.5)  // 50% below — won't trigger
+    const tpPrice = Math.round(quote.last * 1.5)  // 50% above ג€” won't trigger
+    const slPrice = Math.round(quote.last * 0.5)  // 50% below ג€” won't trigger
 
     const placed = await b().placeOrder(ethPerp.contract, order, {
       takeProfit: { price: String(tpPrice) },
@@ -175,7 +175,7 @@ describe('CcxtBroker — Bybit e2e', () => {
         expect(parseFloat(detail!.tpsl.stopLoss.price)).toBe(slPrice)
       }
     } else {
-      // Some exchanges don't return TP/SL on the parent order — log for visibility
+      // Some exchanges don't return TP/SL on the parent order ג€” log for visibility
       console.log('  NOTE: exchange did not return TPSL on fetched order (may be separate conditional orders)')
     }
 
@@ -190,7 +190,7 @@ describe('CcxtBroker — Bybit e2e', () => {
     const ethPerp = matches.find(m => m.contract.localSymbol?.includes('USDT:USDT'))
     if (!ethPerp) return skip('ETH/USDT perp not found')
 
-    // Open a small position first — stop-loss with reduceOnly needs an existing position
+    // Open a small position first ג€” stop-loss with reduceOnly needs an existing position
     const buyOrder = new Order()
     buyOrder.action = 'BUY'
     buyOrder.orderType = 'MKT'
@@ -200,7 +200,7 @@ describe('CcxtBroker — Bybit e2e', () => {
 
     // Get current price to set a trigger far away (won't execute)
     const quote = await b().getQuote(ethPerp.contract)
-    const triggerPrice = Math.round(quote.last * 0.5) // 50% below — will never trigger
+    const triggerPrice = Math.round(quote.last * 0.5) // 50% below ג€” will never trigger
 
     // Place a conditional sell order via raw CCXT (with triggerPrice).
     // Bybit requires triggerDirection: price falling below trigger = "descending".
@@ -225,7 +225,7 @@ describe('CcxtBroker — Bybit e2e', () => {
 
     expect(detail).not.toBeNull()
 
-    // Clean up — cancel the conditional order, then close position
+    // Clean up ג€” cancel the conditional order, then close position
     const cancelResult = await b().cancelOrder(rawOrder.id)
     console.log(`  cancel conditional: success=${cancelResult.success}`)
     expect(cancelResult.success).toBe(true)
@@ -233,3 +233,4 @@ describe('CcxtBroker — Bybit e2e', () => {
     await b().closePosition(ethPerp.contract, new Decimal('0.01'))
   }, 30_000)
 })
+

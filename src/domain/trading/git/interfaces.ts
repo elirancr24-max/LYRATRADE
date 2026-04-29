@@ -1,8 +1,8 @@
-/**
- * ITradingGit — Trading-as-Git interface
+﻿/**
+ * ITradingGit ג€” Trading-as-Git interface
  *
  * Git-style three-phase workflow for trading operations:
- *   add → commit → push → log / show / status
+ *   add ג†’ commit ג†’ push ג†’ log / show / status
  */
 
 import type {
@@ -57,3 +57,4 @@ export interface TradingGitConfig {
   getGitState: () => Promise<GitState>
   onCommit?: (state: GitExportState) => void | Promise<void>
 }
+

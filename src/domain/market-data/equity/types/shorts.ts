@@ -1,5 +1,5 @@
-/**
- * Equity Shorts types — mirrors OpenBB standard_models:
+﻿/**
+ * Equity Shorts types ג€” mirrors OpenBB standard_models:
  *   equity_ftd.py, short_volume.py, equity_short_interest.py
  */
 
@@ -59,3 +59,4 @@ export interface ShortInterestData {
   change_pct: number
   [key: string]: unknown
 }
+

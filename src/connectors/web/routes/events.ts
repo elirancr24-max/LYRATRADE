@@ -1,4 +1,4 @@
-import { Hono } from 'hono'
+﻿import { Hono } from 'hono'
 import { streamSSE } from 'hono/streaming'
 import type { EngineContext } from '../../../core/types.js'
 import { isExternalEventType, validateEventPayload } from '../../../core/agent-event.js'
@@ -17,31 +17,31 @@ interface EventsDeps {
 export function createEventsRoutes({ ctx, ingestProducer }: EventsDeps) {
   const app = new Hono()
 
-  // Auth status — surfaces configuration state to the UI without leaking secrets.
+  // Auth status ג€” surfaces configuration state to the UI without leaking secrets.
   app.get('/auth-status', async (c) => {
     const cfg = await readWebhookConfig()
     return c.json({
       configured: cfg.tokens.length > 0,
       tokenCount: cfg.tokens.length,
-      // Token ids are non-secret labels — safe to expose for the admin UI.
+      // Token ids are non-secret labels ג€” safe to expose for the admin UI.
       tokenIds: cfg.tokens.map((t) => t.id),
     })
   })
 
-  // Ingest external events — webhook / API producer surface.
+  // Ingest external events ג€” webhook / API producer surface.
   //
   // Body shape: { type: string, payload: unknown }
   // Gates, in order:
-  //   1. Auth token (Authorization: Bearer / X-OpenAlice-Token) against
+  //   1. Auth token (Authorization: Bearer / X-LyraTrade-Token) against
   //      `data/config/webhook.json`. Empty allowlist = 503 default-deny.
-  //   2. isExternalEventType — prevents forging internal state transitions
+  //   2. isExternalEventType ג€” prevents forging internal state transitions
   //      like `cron.done`.
-  //   3. validateEventPayload — TypeBox schema validation.
+  //   3. validateEventPayload ג€” TypeBox schema validation.
   app.post('/ingest', async (c) => {
     const cfg = await readWebhookConfig()
     const presented = extractPresentedToken({
       authorization: c.req.header('authorization') ?? null,
-      'x-openalice-token': c.req.header('x-openalice-token') ?? null,
+      'x-lyratrade-token': c.req.header('x-lyratrade-token') ?? null,
     })
     const auth = checkAuth(cfg, presented)
     switch (auth.kind) {
@@ -52,7 +52,7 @@ export function createEventsRoutes({ ctx, ingestProducer }: EventsDeps) {
         )
       case 'missing':
         return c.json(
-          { error: 'Missing auth token. Send Authorization: Bearer <token> or X-OpenAlice-Token header.' },
+          { error: 'Missing auth token. Send Authorization: Bearer <token> or X-LyraTrade-Token header.' },
           401,
         )
       case 'invalid':
@@ -140,3 +140,4 @@ export function createEventsRoutes({ ctx, ingestProducer }: EventsDeps) {
 
   return app
 }
+

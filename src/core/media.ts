@@ -1,4 +1,4 @@
-import type { MediaAttachment } from './types.js'
+﻿import type { MediaAttachment } from './types.js'
 
 /**
  * Extract media file paths from a Vercel AI SDK tool result output.
@@ -41,7 +41,7 @@ export function extractMediaFromToolResultContent(content: string): MediaAttachm
   try {
     parsed = JSON.parse(content)
   } catch {
-    // Not JSON — try direct MEDIA: prefix in plain text
+    // Not JSON ג€” try direct MEDIA: prefix in plain text
     const directMatch = content.match(/MEDIA:(\S+)/)
     if (directMatch) {
       return [{ type: 'image', path: directMatch[1] }]
@@ -84,3 +84,4 @@ function extractMediaPaths(items: Array<Record<string, unknown>>): MediaAttachme
   }
   return media
 }
+

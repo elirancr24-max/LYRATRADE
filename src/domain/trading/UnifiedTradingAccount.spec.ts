@@ -1,6 +1,6 @@
-import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest'
+﻿import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest'
 import Decimal from 'decimal.js'
-import { Order, OrderState, UNSET_DOUBLE, UNSET_DECIMAL } from '@traderalice/ibkr'
+import { Order, OrderState, UNSET_DOUBLE, UNSET_DECIMAL } from '@lyratrade/ibkr'
 import { UnifiedTradingAccount } from './UnifiedTradingAccount.js'
 import type { UnifiedTradingAccountOptions } from './UnifiedTradingAccount.js'
 import { MockBroker, makeContract, makePosition, makeOpenOrder } from './brokers/mock/index.js'
@@ -24,7 +24,7 @@ function getStagedPlaceOrder(uta: UnifiedTradingAccount) {
 
 // ==================== Operation dispatch (via push) ====================
 
-describe('UTA — operation dispatch', () => {
+describe('UTA ג€” operation dispatch', () => {
   let uta: UnifiedTradingAccount
   let broker: MockBroker
 
@@ -176,7 +176,7 @@ describe('UTA — operation dispatch', () => {
 
 // ==================== State bridge (via getState) ====================
 
-describe('UTA — getState', () => {
+describe('UTA ג€” getState', () => {
   let uta: UnifiedTradingAccount
   let broker: MockBroker
 
@@ -200,7 +200,7 @@ describe('UTA — getState', () => {
     expect(state.unrealizedPnL).toBe('3000')
     expect(state.realizedPnL).toBe('800')
     expect(state.positions).toHaveLength(1)
-    // Limit order is pending (Submitted) — found via getOrders([pendingId])
+    // Limit order is pending (Submitted) ג€” found via getOrders([pendingId])
     expect(state.pendingOrders).toHaveLength(1)
     expect(state.pendingOrders[0].orderState.status).toBe('Submitted')
   })
@@ -235,7 +235,7 @@ describe('UTA — getState', () => {
 
 // ==================== stagePlaceOrder ====================
 
-describe('UTA — stagePlaceOrder', () => {
+describe('UTA ג€” stagePlaceOrder', () => {
   let uta: UnifiedTradingAccount
 
   beforeEach(() => {
@@ -388,7 +388,7 @@ describe('UTA — stagePlaceOrder', () => {
 
 // ==================== stageModifyOrder ====================
 
-describe('UTA — stageModifyOrder', () => {
+describe('UTA ג€” stageModifyOrder', () => {
   let uta: UnifiedTradingAccount
 
   beforeEach(() => {
@@ -422,7 +422,7 @@ describe('UTA — stageModifyOrder', () => {
 
 // ==================== stageClosePosition ====================
 
-describe('UTA — stageClosePosition', () => {
+describe('UTA ג€” stageClosePosition', () => {
   let uta: UnifiedTradingAccount
 
   beforeEach(() => {
@@ -449,7 +449,7 @@ describe('UTA — stageClosePosition', () => {
 
 // ==================== stageCancelOrder ====================
 
-describe('UTA — stageCancelOrder', () => {
+describe('UTA ג€” stageCancelOrder', () => {
   it('stages cancelOrder with orderId', () => {
     const { uta } = createUTA()
     uta.stageCancelOrder({ orderId: 'ord-999' })
@@ -463,7 +463,7 @@ describe('UTA — stageCancelOrder', () => {
 
 // ==================== git flow edge cases ====================
 
-describe('UTA — git flow', () => {
+describe('UTA ג€” git flow', () => {
   let uta: UnifiedTradingAccount
 
   beforeEach(() => {
@@ -501,7 +501,7 @@ describe('UTA — git flow', () => {
 
 // ==================== sync ====================
 
-describe('UTA — sync', () => {
+describe('UTA ג€” sync', () => {
   it('returns updatedCount: 0 when no pending orders', async () => {
     const { uta } = createUTA()
     const result = await uta.sync()
@@ -511,7 +511,7 @@ describe('UTA — sync', () => {
   it('detects pending order becoming filled', async () => {
     const { uta, broker } = createUTA()
 
-    // Limit order → MockBroker keeps it pending naturally
+    // Limit order ג†’ MockBroker keeps it pending naturally
     uta.stagePlaceOrder({ aliceId: 'mock-paper|AAPL', symbol: 'AAPL', action: 'BUY', orderType: 'LMT', totalQuantity: 10, lmtPrice: 150 })
     uta.commit('limit buy')
     const pushResult = await uta.push()
@@ -530,14 +530,14 @@ describe('UTA — sync', () => {
   it('does not update when pending order not found in broker', async () => {
     const { uta, broker } = createUTA()
 
-    // Limit order → pending
+    // Limit order ג†’ pending
     uta.stagePlaceOrder({ aliceId: 'mock-paper|AAPL', symbol: 'AAPL', action: 'BUY', orderType: 'LMT', totalQuantity: 10, lmtPrice: 150 })
     uta.commit('limit buy')
     const pushResult = await uta.push()
     const orderId = pushResult.submitted[0]?.orderId
     expect(orderId).toBeDefined()
 
-    // Clear all orders — simulates order vanishing from exchange
+    // Clear all orders ג€” simulates order vanishing from exchange
     broker.setOrders([])
     const result = await uta.sync()
     expect(result.updatedCount).toBe(0)
@@ -546,7 +546,7 @@ describe('UTA — sync', () => {
 
 // ==================== guards ====================
 
-describe('UTA — guards', () => {
+describe('UTA ג€” guards', () => {
   it('rejects operation when guard blocks it', async () => {
     const { uta, broker } = createUTA(undefined, {
       guards: [{ type: 'symbol-whitelist', options: { symbols: ['AAPL'] } }],
@@ -576,9 +576,9 @@ describe('UTA — guards', () => {
   })
 })
 
-// ==================== constructor — savedState ====================
+// ==================== constructor ג€” savedState ====================
 
-describe('UTA — constructor', () => {
+describe('UTA ג€” constructor', () => {
   it('restores from savedState', async () => {
     // Create a UTA, push a commit, export state
     const { uta: original } = createUTA()
@@ -598,7 +598,7 @@ describe('UTA — constructor', () => {
 
 // ==================== health tracking ====================
 
-describe('UTA — health tracking', () => {
+describe('UTA ג€” health tracking', () => {
   beforeEach(() => { vi.useFakeTimers() })
   afterEach(() => { vi.useRealTimers() })
 
@@ -634,14 +634,14 @@ describe('UTA — health tracking', () => {
 
     expect(uta.health).toBe('offline')
 
-    // Advance to trigger first recovery attempt — broker is back (failMode exhausted)
+    // Advance to trigger first recovery attempt ג€” broker is back (failMode exhausted)
     await vi.advanceTimersByTimeAsync(5_000)
 
     expect(uta.health).toBe('healthy')
     expect(uta.getHealthInfo().recovering).toBe(false)
   })
 
-  it('transitions healthy → degraded after 3 consecutive failures', async () => {
+  it('transitions healthy ג†’ degraded after 3 consecutive failures', async () => {
     const broker = new MockBroker()
     const { uta } = createUTA(broker)
     await flush()
@@ -653,7 +653,7 @@ describe('UTA — health tracking', () => {
     expect(uta.health).toBe('degraded')
   })
 
-  it('transitions degraded → offline after 6 consecutive failures', async () => {
+  it('transitions degraded ג†’ offline after 6 consecutive failures', async () => {
     const broker = new MockBroker()
     const { uta } = createUTA(broker)
     await flush()
@@ -730,7 +730,7 @@ describe('UTA — health tracking', () => {
     expect(uta.health).toBe('offline')
     expect(uta.getHealthInfo().recovering).toBe(true)
 
-    // Broker is back (failMode exhausted) — advance timer to trigger recovery
+    // Broker is back (failMode exhausted) ג€” advance timer to trigger recovery
     await vi.advanceTimersByTimeAsync(5_000)
 
     expect(uta.health).toBe('healthy')
@@ -775,3 +775,4 @@ describe('UTA — health tracking', () => {
     expect(uta.health).toBe('healthy')
   })
 })
+

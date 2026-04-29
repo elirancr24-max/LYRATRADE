@@ -1,4 +1,4 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest'
+﻿import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { MediaGroupMerger } from '../media-group.js'
 import { buildParsedMessage } from '../helpers.js'
 import {
@@ -86,7 +86,7 @@ describe('MediaGroupMerger', () => {
 
     merger.push(albumPm('album_1'))
     vi.advanceTimersByTime(400)
-    // Add another within the window — timer should reset
+    // Add another within the window ג€” timer should reset
     merger.push(albumPm('album_1'))
     vi.advanceTimersByTime(400)
     // Still not flushed (only 400ms since last push)
@@ -122,7 +122,7 @@ describe('MediaGroupMerger', () => {
       onMerged: (m) => results.push(m),
     })
 
-    // Push in any order — they should be sorted by messageId
+    // Push in any order ג€” they should be sorted by messageId
     const m1 = albumPm('album_1')
     const m2 = albumPm('album_1', 'cap')
     const m3 = albumPm('album_1')
@@ -177,3 +177,4 @@ describe('MediaGroupMerger', () => {
     expect(results[2].media).toHaveLength(2)
   })
 })
+

@@ -1,12 +1,12 @@
-/**
- * ConnectorCenter — centralized management of outbound message delivery.
+﻿/**
+ * ConnectorCenter ג€” centralized management of outbound message delivery.
  *
  * Owns connector registration, interaction tracking, delivery targeting,
  * and outbound notification sending. Heartbeat, cron, and other callers
  * use `notify()` / `broadcast()` without knowing which connector is chosen.
  *
  * Design: single-tenant, multi-channel. One user, potentially reachable via
- * multiple connectors. Default send target follows the "last" strategy —
+ * multiple connectors. Default send target follows the "last" strategy ג€”
  * replies go to whichever channel the user most recently interacted through.
  */
 
@@ -85,7 +85,7 @@ export class ConnectorCenter {
     // Register interaction-tracking listener + declare the shared message
     // producer. Both require a registry; when absent (legacy test doubles)
     // ConnectorCenter still works for delivery but can't emit messaging
-    // events — callers that try hit a loud error from emitMessageReceived /
+    // events ג€” callers that try hit a loud error from emitMessageReceived /
     // emitMessageSent rather than silently dropping.
     if (listenerRegistry) {
       this.listenerRegistry = listenerRegistry
@@ -116,14 +116,14 @@ export class ConnectorCenter {
   /** Emit a `message.received` event on behalf of any connector. The
    *  payload's `channel` field carries source attribution (`'web'`,
    *  `'telegram'`, etc.). Throws if the center was constructed without
-   *  a ListenerRegistry — emitting messages without a bus is a bug. */
+   *  a ListenerRegistry ג€” emitting messages without a bus is a bug. */
   async emitMessageReceived(
     payload: MessageReceivedPayload,
     opts?: AppendOpts,
   ): Promise<EventLogEntry<MessageReceivedPayload>> {
     if (!this.producer) {
       throw new Error(
-        'ConnectorCenter: cannot emit message.received — no ListenerRegistry was supplied at construction',
+        'ConnectorCenter: cannot emit message.received ג€” no ListenerRegistry was supplied at construction',
       )
     }
     return this.producer.emit('message.received', payload, opts)
@@ -137,7 +137,7 @@ export class ConnectorCenter {
   ): Promise<EventLogEntry<MessageSentPayload>> {
     if (!this.producer) {
       throw new Error(
-        'ConnectorCenter: cannot emit message.sent — no ListenerRegistry was supplied at construction',
+        'ConnectorCenter: cannot emit message.sent ג€” no ListenerRegistry was supplied at construction',
       )
     }
     return this.producer.emit('message.sent', payload, opts)
@@ -260,7 +260,7 @@ export class ConnectorCenter {
     const connector = this.connectors.get(this.lastInteraction.channel)
     if (connector) return connector
 
-    // Channel was unregistered since — fall back to first available
+    // Channel was unregistered since ג€” fall back to first available
     const first = this.connectors.values().next()
     return first.done ? null : first.value
   }
@@ -275,3 +275,4 @@ export class ConnectorCenter {
     }
   }
 }
+

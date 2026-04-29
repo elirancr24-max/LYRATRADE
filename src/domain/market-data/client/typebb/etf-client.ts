@@ -1,4 +1,4 @@
-/**
+﻿/**
  * SDK ETF Client
  *
  * Maps to openTypeBB etf-router endpoints.
@@ -7,7 +7,7 @@
 import type {
   EtfSearchData, EtfInfoData, EtfHoldingsData,
   EtfSectorsData, EtfCountriesData, EtfEquityExposureData,
-} from '@traderalice/opentypebb'
+} from '@lyratrade/opentypebb'
 import { SDKBaseClient } from './base-client.js'
 
 export class SDKEtfClient extends SDKBaseClient {
@@ -39,3 +39,4 @@ export class SDKEtfClient extends SDKBaseClient {
     return this.request('/historical', params)
   }
 }
+

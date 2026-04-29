@@ -1,4 +1,4 @@
-import { tool } from 'ai';
+﻿import { tool } from 'ai';
 import { z } from 'zod';
 import { calculate } from '@/domain/thinking/tools/calculate.tool';
 
@@ -29,3 +29,4 @@ export function createThinkingTools() {
     }),
   };
 }
+

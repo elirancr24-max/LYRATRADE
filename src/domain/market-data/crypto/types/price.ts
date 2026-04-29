@@ -1,5 +1,5 @@
-/**
- * Crypto Price types — mirrors OpenBB standard_models:
+﻿/**
+ * Crypto Price types ג€” mirrors OpenBB standard_models:
  *   crypto_historical.py, crypto_search.py
  */
 
@@ -38,3 +38,4 @@ export interface CryptoSearchData {
   name: string | null
   [key: string]: unknown
 }
+

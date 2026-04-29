@@ -1,4 +1,4 @@
-import type { BrowserActionOk, BrowserActionTargetOk } from "./client-actions-types.js";
+﻿import type { BrowserActionOk, BrowserActionTargetOk } from "./client-actions-types.js";
 import { buildProfileQuery, withBaseUrl } from "./client-actions-url.js";
 import { fetchBrowserJson } from "./client-fetch.js";
 
@@ -282,3 +282,4 @@ export async function browserClearPermissions(
     timeoutMs: 20000,
   });
 }
+

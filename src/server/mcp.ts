@@ -1,4 +1,4 @@
-import { Hono } from 'hono'
+﻿import { Hono } from 'hono'
 import { cors } from 'hono/cors'
 import { serve } from '@hono/node-server'
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js'
@@ -8,7 +8,7 @@ import type { ToolCenter } from '../core/tool-center.js'
 import { extractMcpShape, wrapToolExecute } from '../core/mcp-export.js'
 
 /**
- * MCP Plugin — exposes tools via Streamable HTTP.
+ * MCP Plugin ג€” exposes tools via Streamable HTTP.
  *
  * Holds a reference to ToolCenter and queries it per-request, so tool
  * changes (reconnect, disable/enable) are picked up automatically.
@@ -27,7 +27,7 @@ export class McpPlugin implements Plugin {
 
     const createMcpServer = async () => {
       const tools = await toolCenter.getMcpTools()
-      const mcp = new McpServer({ name: 'open-alice', version: '1.0.0' })
+      const mcp = new McpServer({ name: 'lyra-trade', version: '1.0.0' })
 
       for (const [name, t] of Object.entries(tools)) {
         if (!t.execute) continue
@@ -57,7 +57,7 @@ export class McpPlugin implements Plugin {
       return transport.handleRequest(c.req.raw)
     })
 
-    // Bind MCP to loopback only — it exposes tool calls and accepts arbitrary
+    // Bind MCP to loopback only ג€” it exposes tool calls and accepts arbitrary
     // commands. Override with MCP_BIND_HOST=0.0.0.0 only if you've added auth.
     const hostname = process.env.MCP_BIND_HOST || '127.0.0.1'
     this.server = serve({ fetch: app.fetch, port: this.port, hostname }, (info) => {
@@ -69,3 +69,4 @@ export class McpPlugin implements Plugin {
     this.server?.close()
   }
 }
+

@@ -1,4 +1,4 @@
-import { redactSensitiveText } from "../logging/redact.js";
+﻿import { redactSensitiveText } from "../logging/redact.js";
 
 export function extractErrorCode(err: unknown): string | undefined {
   if (!err || typeof err !== "object") {
@@ -57,3 +57,4 @@ export function formatUncaughtError(err: unknown): string {
   }
   return formatErrorMessage(err);
 }
+

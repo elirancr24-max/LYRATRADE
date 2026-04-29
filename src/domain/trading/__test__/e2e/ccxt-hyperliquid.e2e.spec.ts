@@ -1,5 +1,5 @@
-/**
- * CcxtBroker e2e — real orders against Hyperliquid testnet.
+﻿/**
+ * CcxtBroker e2e ג€” real orders against Hyperliquid testnet.
  *
  * Reads Alice's config, picks the first CCXT Hyperliquid account on a
  * sandbox (testnet) platform. If none configured, entire suite skips.
@@ -25,7 +25,7 @@
 
 import { describe, it, expect, beforeAll, beforeEach } from 'vitest'
 import Decimal from 'decimal.js'
-import { Order } from '@traderalice/ibkr'
+import { Order } from '@lyratrade/ibkr'
 import { getTestAccounts, filterByProvider } from './setup.js'
 import type { IBroker } from '../../brokers/types.js'
 import '../../contract-ext.js'
@@ -43,10 +43,10 @@ beforeAll(async () => {
   console.log(`e2e: ${hl.label} connected`)
 }, 60_000)
 
-describe('CcxtBroker — Hyperliquid e2e', () => {
+describe('CcxtBroker ג€” Hyperliquid e2e', () => {
   beforeEach(({ skip }) => { if (!broker) skip('no Hyperliquid account') })
 
-  /** Narrow broker type — beforeEach guarantees non-null via skip(). */
+  /** Narrow broker type ג€” beforeEach guarantees non-null via skip(). */
   function b(): IBroker { return broker! }
 
   // ==================== Connectivity ====================
@@ -65,9 +65,9 @@ describe('CcxtBroker — Hyperliquid e2e', () => {
     for (const p of positions) {
       expect(p.currency).toBeDefined()
       // Regression: hyperliquid's CCXT parsePosition leaves markPrice undefined.
-      // Our override recovers it from notional / contracts — verify it's > 0.
+      // Our override recovers it from notional / contracts ג€” verify it's > 0.
       expect(Number(p.marketPrice), `marketPrice missing for ${p.contract.symbol}`).toBeGreaterThan(0)
-      // marketValue should equal qty × markPrice
+      // marketValue should equal qty ֳ— markPrice
       expect(Number(p.marketValue)).toBeCloseTo(p.quantity.toNumber() * Number(p.marketPrice), 2)
       console.log(`    ${p.contract.symbol}: ${p.side} ${p.quantity} @ ${p.marketPrice} ${p.currency}`)
     }
@@ -94,7 +94,7 @@ describe('CcxtBroker — Hyperliquid e2e', () => {
 
   // ==================== Trading ====================
 
-  it('places market buy 0.001 BTC perp → execution returned', async ({ skip }) => {
+  it('places market buy 0.001 BTC perp ג†’ execution returned', async ({ skip }) => {
     const matches = await b().searchContracts('BTC')
     const btcPerp = matches.find(m => m.contract.localSymbol?.includes('USDC:USDC'))
     if (!btcPerp) return skip('BTC perp not found')
@@ -124,7 +124,7 @@ describe('CcxtBroker — Hyperliquid e2e', () => {
     expect(btcPos, `BTC position not found. Positions: ${positions.map(p => p.contract.symbol).join(', ')}`).toBeDefined()
     if (btcPos) {
       console.log(`  BTC position: ${btcPos.quantity} ${btcPos.side} @ ${btcPos.marketPrice} ${btcPos.currency}`)
-      expect(btcPos.currency).toBe('USD') // CCXT broker normalizes USDC stablecoin → USD
+      expect(btcPos.currency).toBe('USD') // CCXT broker normalizes USDC stablecoin ג†’ USD
     }
   })
 
@@ -165,3 +165,4 @@ describe('CcxtBroker — Hyperliquid e2e', () => {
     await b().closePosition(btcPerp.contract, new Decimal('0.001'))
   }, 60_000)
 })
+

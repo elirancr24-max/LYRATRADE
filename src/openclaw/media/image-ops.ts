@@ -1,9 +1,9 @@
-import fs from "node:fs/promises";
+﻿import fs from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 import { runExec } from "../process/exec.js";
 
-// sharp is an optional runtime dependency — lazily imported only when needed.
+// sharp is an optional runtime dependency ג€” lazily imported only when needed.
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type Sharp = any;
 
@@ -473,3 +473,4 @@ async function normalizeExifOrientationSips(buffer: Buffer): Promise<Buffer> {
     return buffer;
   }
 }
+

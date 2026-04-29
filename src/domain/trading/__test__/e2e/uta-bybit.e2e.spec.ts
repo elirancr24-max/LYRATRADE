@@ -1,7 +1,7 @@
-/**
- * UTA — Bybit demo lifecycle e2e.
+﻿/**
+ * UTA ג€” Bybit demo lifecycle e2e.
  *
- * Full Trading-as-Git flow: stage → commit → push → sync → verify
+ * Full Trading-as-Git flow: stage ג†’ commit ג†’ push ג†’ sync ג†’ verify
  * against Bybit demo trading (crypto perps, 24/7).
  *
  * Run: pnpm test:e2e
@@ -13,7 +13,7 @@ import { UnifiedTradingAccount } from '../../UnifiedTradingAccount.js'
 import type { IBroker } from '../../brokers/types.js'
 import '../../contract-ext.js'
 
-describe('UTA — Bybit lifecycle (ETH perp)', () => {
+describe('UTA ג€” Bybit lifecycle (ETH perp)', () => {
   let broker: IBroker | null = null
   let uta: UnifiedTradingAccount | null = null
   let ethAliceId: string = ''
@@ -43,7 +43,7 @@ describe('UTA — Bybit lifecycle (ETH perp)', () => {
 
   beforeEach(({ skip }) => { if (!uta) skip('no Bybit demo account') })
 
-  it('buy → sync → verify → close → sync → verify', async () => {
+  it('buy ג†’ sync ג†’ verify ג†’ close ג†’ sync ג†’ verify', async () => {
     // Record initial state
     const initialPositions = await broker!.getPositions()
     const initialEthQty = initialPositions.find(p => p.contract.localSymbol?.includes('USDT:USDT'))?.quantity.toNumber() ?? 0
@@ -96,7 +96,7 @@ describe('UTA — Bybit lifecycle (ETH perp)', () => {
     console.log(`  close pushed: submitted=${closePush.submitted.length}, status=${closePush.submitted[0]?.status}`)
     expect(closePush.submitted).toHaveLength(1)
 
-    // === Sync: same — depends on fill timing ===
+    // === Sync: same ג€” depends on fill timing ===
     if (closePush.submitted[0].status === 'submitted') {
       const sync2 = await uta!.sync({ delayMs: 3000 })
       console.log(`  sync2: updatedCount=${sync2.updatedCount}`)
@@ -114,11 +114,11 @@ describe('UTA — Bybit lifecycle (ETH perp)', () => {
 
     // === Log: 2 commits ===
     const history = uta!.log()
-    console.log(`  log: ${history.length} commits — [${history.map(h => h.message).join(', ')}]`)
+    console.log(`  log: ${history.length} commits ג€” [${history.map(h => h.message).join(', ')}]`)
     expect(history.length).toBeGreaterThanOrEqual(2)
   }, 60_000)
 
-  it('buy with TPSL → tpsl visible on fetched order', async () => {
+  it('buy with TPSL ג†’ tpsl visible on fetched order', async () => {
     const quote = await broker!.getQuote(broker!.resolveNativeKey(ethAliceId.split('|')[1]))
     const tpPrice = Math.round(quote.last * 1.5)
     const slPrice = Math.round(quote.last * 0.5)
@@ -153,3 +153,4 @@ describe('UTA — Bybit lifecycle (ETH perp)', () => {
     await uta!.push()
   }, 60_000)
 })
+

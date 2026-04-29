@@ -1,4 +1,4 @@
-/**
+﻿/**
  * OpenBB Commodity REST API Client
  *
  * Wraps the OpenBB sidecar API (default: http://localhost:6900).
@@ -7,7 +7,7 @@
 
 import type { OBBjectResponse } from '../../commodity/types/index'
 import { buildCredentialsHeader } from '../../credential-map'
-import type { CommoditySpotPriceData } from '@traderalice/opentypebb'
+import type { CommoditySpotPriceData } from '@lyratrade/opentypebb'
 
 export class OpenBBCommodityClient {
   private baseUrl: string
@@ -91,3 +91,4 @@ export class OpenBBCommodityClient {
     return envelope.results ?? []
   }
 }
+

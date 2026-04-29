@@ -1,4 +1,4 @@
-import { describe, it, expect } from 'vitest'
+﻿import { describe, it, expect } from 'vitest'
 import { globNews, grepNews, readNews, type NewsToolContext } from './archive'
 import type { NewsItem } from '../types'
 
@@ -282,3 +282,4 @@ describe('news tools (pure functions)', () => {
     })
   })
 })
+

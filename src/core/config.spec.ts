@@ -1,4 +1,4 @@
-/**
+﻿/**
  * config.ts unit tests.
  *
  * fs/promises is mocked so no real disk I/O occurs.
@@ -288,3 +288,4 @@ describe('profileSchema', () => {
     expect(() => profileSchema.parse({ backend: 'unknown', label: 'X', model: 'y' })).toThrow()
   })
 })
+

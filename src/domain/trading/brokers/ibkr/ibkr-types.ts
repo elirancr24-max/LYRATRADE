@@ -1,11 +1,11 @@
-/**
+﻿/**
  * IbkrBroker configuration and internal types.
  *
- * IBKR has no API key/secret — authentication is handled by TWS/Gateway login.
+ * IBKR has no API key/secret ג€” authentication is handled by TWS/Gateway login.
  * Config only needs connection parameters.
  */
 
-import type { Contract, Order, OrderState } from '@traderalice/ibkr'
+import type { Contract, Order, OrderState } from '@lyratrade/ibkr'
 import type { Position } from '../types.js'
 
 // ==================== Config ====================
@@ -54,6 +54,7 @@ export interface CollectedOpenOrder {
   contract: Contract
   order: Order
   orderState: OrderState
-  /** Average fill price — captured from orderStatus() callback when available. */
+  /** Average fill price ג€” captured from orderStatus() callback when available. */
   avgFillPrice?: number
 }
+

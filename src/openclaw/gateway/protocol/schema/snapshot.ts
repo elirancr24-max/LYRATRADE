@@ -1,4 +1,4 @@
-import { Type } from "@sinclair/typebox";
+﻿import { Type } from "@sinclair/typebox";
 import { NonEmptyString } from "./primitives.js";
 
 export const PresenceEntrySchema = Type.Object(
@@ -63,3 +63,4 @@ export const SnapshotSchema = Type.Object(
   },
   { additionalProperties: false },
 );
+

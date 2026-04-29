@@ -1,4 +1,4 @@
-export { Brain } from './Brain';
+﻿export { Brain } from './Brain';
 export type { BrainConfig } from './Brain';
 export type {
   BrainCommit,
@@ -7,3 +7,4 @@ export type {
   BrainCommitType,
   CommitHash,
 } from './types';
+

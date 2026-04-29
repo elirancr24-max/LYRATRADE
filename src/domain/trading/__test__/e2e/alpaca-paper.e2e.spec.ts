@@ -1,17 +1,17 @@
-/**
- * AlpacaBroker e2e — real orders against Alpaca paper trading.
+﻿/**
+ * AlpacaBroker e2e ג€” real orders against Alpaca paper trading.
  *
  * Three groups:
  * - Connectivity: any time (account, positions, search, clock)
- * - Order lifecycle: any time (limit order place → query → cancel)
- * - Fill + position: market hours only (market order → fill → close)
+ * - Order lifecycle: any time (limit order place ג†’ query ג†’ cancel)
+ * - Fill + position: market hours only (market order ג†’ fill ג†’ close)
  *
  * Run: pnpm test:e2e
  */
 
 import { describe, it, expect, beforeAll, beforeEach } from 'vitest'
 import Decimal from 'decimal.js'
-import { Contract, Order } from '@traderalice/ibkr'
+import { Contract, Order } from '@lyratrade/ibkr'
 import { getTestAccounts, filterByProvider } from './setup.js'
 import type { IBroker } from '../../brokers/types.js'
 import '../../contract-ext.js'
@@ -31,7 +31,7 @@ beforeAll(async () => {
 
 // ==================== Connectivity (any time) ====================
 
-describe('AlpacaBroker — connectivity', () => {
+describe('AlpacaBroker ג€” connectivity', () => {
   beforeEach(({ skip }) => { if (!broker) skip('no Alpaca paper account') })
 
   it('fetches account info with positive equity', async () => {
@@ -67,17 +67,17 @@ describe('AlpacaBroker — connectivity', () => {
   })
 })
 
-// ==================== Order lifecycle (any time — limit orders accepted outside market hours) ====================
+// ==================== Order lifecycle (any time ג€” limit orders accepted outside market hours) ====================
 
-describe('AlpacaBroker — order lifecycle', () => {
+describe('AlpacaBroker ג€” order lifecycle', () => {
   beforeEach(({ skip }) => { if (!broker) skip('no Alpaca paper account') })
 
-  it('places limit buy → queries → cancels', async () => {
+  it('places limit buy ג†’ queries ג†’ cancels', async () => {
     const contract = new Contract()
     contract.symbol = 'AAPL'
     contract.secType = 'STK'
 
-    // Place a limit buy at $1 — will never fill, safe to leave open briefly
+    // Place a limit buy at $1 ג€” will never fill, safe to leave open briefly
     const order = new Order()
     order.action = 'BUY'
     order.orderType = 'LMT'
@@ -110,7 +110,7 @@ describe('AlpacaBroker — order lifecycle', () => {
 
 // ==================== Fill + position (market hours only) ====================
 
-describe('AlpacaBroker — fill + position (market hours)', () => {
+describe('AlpacaBroker ג€” fill + position (market hours)', () => {
   beforeEach(({ skip }) => {
     if (!broker) skip('no Alpaca paper account')
     if (!marketOpen) skip('market closed')
@@ -129,7 +129,7 @@ describe('AlpacaBroker — fill + position (market hours)', () => {
     console.log(`  AAPL: last=$${quote.last}, bid=$${quote.bid}, ask=$${quote.ask}, vol=${quote.volume}`)
   })
 
-  it('places market buy 1 AAPL → success with UUID orderId', async () => {
+  it('places market buy 1 AAPL ג†’ success with UUID orderId', async () => {
     const contract = new Contract()
     contract.aliceId = 'alpaca-paper|AAPL'
     contract.symbol = 'AAPL'
@@ -220,3 +220,4 @@ describe('AlpacaBroker — fill + position (market hours)', () => {
     await broker!.closePosition(contract)
   }, 15_000)
 })
+

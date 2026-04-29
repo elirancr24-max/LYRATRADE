@@ -1,4 +1,4 @@
-export { TradingGit } from './TradingGit.js'
+﻿export { TradingGit } from './TradingGit.js'
 export type { ITradingGit, TradingGitConfig } from './interfaces.js'
 export type {
   CommitHash,
@@ -23,3 +23,4 @@ export type {
   SimulationPositionCurrent,
   SimulationPositionAfter,
 } from './types.js'
+

@@ -1,4 +1,4 @@
-import type { ISessionStore, SessionEntry } from '../core/session.js'
+﻿import type { ISessionStore, SessionEntry } from '../core/session.js'
 import type { CompactionConfig, CompactionResult } from '../core/compaction.js'
 import type { MediaAttachment } from '../core/types.js'
 import type { ResolvedProfile } from '../core/config.js'
@@ -31,14 +31,14 @@ export interface GenerateOpts {
   /** Max history entries to include (text providers only). */
   maxHistoryEntries?: number
   disabledTools?: string[]
-  /** Resolved profile — contains model, apiKey, baseUrl, etc. */
+  /** Resolved profile ג€” contains model, apiKey, baseUrl, etc. */
   profile?: ResolvedProfile
 }
 
 // ==================== AIProvider ====================
 
 /**
- * Slim provider interface — pure data-source adapter.
+ * Slim provider interface ג€” pure data-source adapter.
  *
  * Receives raw session entries + current prompt. Each provider decides
  * how to serialize history for its backend (text string, structured messages, etc.).
@@ -56,3 +56,4 @@ export interface AIProvider {
    */
   compact?(session: ISessionStore, config: CompactionConfig): Promise<CompactionResult>
 }
+

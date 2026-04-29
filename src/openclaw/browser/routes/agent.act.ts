@@ -1,4 +1,4 @@
-import type { BrowserFormField } from "../client-actions-core.js";
+﻿import type { BrowserFormField } from "../client-actions-core.js";
 import type { BrowserRouteContext } from "../server-context.js";
 import type { BrowserRouteRegistrar } from "./types.js";
 import {
@@ -584,3 +584,4 @@ export function registerBrowserAgentActRoutes(
     }
   });
 }
+

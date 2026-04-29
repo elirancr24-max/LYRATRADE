@@ -1,4 +1,4 @@
-import type { QueryExecutor } from '@traderalice/opentypebb'
+﻿import type { QueryExecutor } from '@lyratrade/opentypebb'
 import type { AccountManager } from '../domain/trading/index.js'
 import type { FxService } from '../domain/trading/fx-service.js'
 import type { SnapshotService } from '../domain/trading/snapshot/index.js'
@@ -44,7 +44,7 @@ export interface EngineContext {
    *  plugins / hacks / extension code instead of plumbing eventLog. */
   fire: EventBus
 
-  // Storage abstraction — file-based in dev, Supabase in production.
+  // Storage abstraction ג€” file-based in dev, Supabase in production.
   storage: StorageBackend
   /** Present on request-scoped operations (chat, config reads/writes).
    *  Undefined for background tasks (heartbeat, cron) which carry their own userId. */
@@ -71,3 +71,4 @@ export interface MediaAttachment {
   /** Absolute path to the file on disk. */
   path: string
 }
+

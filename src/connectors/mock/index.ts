@@ -1,4 +1,4 @@
-/**
+﻿/**
  * Mock connector for testing.
  *
  * Implements the full Connector interface with configurable capabilities.
@@ -63,3 +63,4 @@ export class MockConnector implements Connector {
     return { delivered: true }
   }
 }
+

@@ -1,5 +1,5 @@
-/**
- * Cron Tools — AI-facing tool definitions for the cron engine.
+﻿/**
+ * Cron Tools ג€” AI-facing tool definitions for the cron engine.
  *
  * Exposes: cronList, cronAdd, cronUpdate, cronRemove, cronRunNow
  * These match the MCP tool interface the AI is already trained on.
@@ -125,7 +125,7 @@ export function createCronTools(cronEngine: CronEngine) {
       description:
         'Manually trigger a cron job immediately, bypassing its schedule.\n\n' +
         "The job's payload will be injected as a system event and the scheduler will wake.\n" +
-        "This does not affect the job's normal schedule — the next scheduled run remains unchanged.",
+        "This does not affect the job's normal schedule ג€” the next scheduled run remains unchanged.",
       inputSchema: z.object({
         id: z.string().describe('Job id to trigger'),
       }),
@@ -140,3 +140,4 @@ export function createCronTools(cronEngine: CronEngine) {
     }),
   }
 }
+

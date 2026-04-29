@@ -1,11 +1,11 @@
-/**
+﻿/**
  * Trading-as-Git type definitions
  *
- * Operation is a discriminated union — each variant carries typed IBKR objects.
+ * Operation is a discriminated union ג€” each variant carries typed IBKR objects.
  * No more Record<string, unknown> type erasure.
  */
 
-import type { Contract, Order, OrderCancel, Execution, OrderState } from '@traderalice/ibkr'
+import type { Contract, Order, OrderCancel, Execution, OrderState } from '@lyratrade/ibkr'
 import type Decimal from 'decimal.js'
 import type { Position, OpenOrder, TpSlParams } from '../brokers/types.js'
 import '../contract-ext.js'
@@ -211,3 +211,4 @@ export function getOperationSymbol(op: Operation): string {
     case 'syncOrders': return 'unknown'
   }
 }
+

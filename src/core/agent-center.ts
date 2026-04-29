@@ -1,8 +1,8 @@
-/**
- * AgentCenter — centralized AI agent orchestration.
+﻿/**
+ * AgentCenter ג€” centralized AI agent orchestration.
  *
  * Owns the GenerateRouter and manages the full session pipeline:
- *   appendUser → compact → build input → call provider.generate() → pipeline → persist → done
+ *   appendUser ג†’ compact ג†’ build input ג†’ call provider.generate() ג†’ pipeline ג†’ persist ג†’ done
  *
  * Providers are slim data-source adapters; all shared logic lives here:
  *   - Session management (append, compact, read active)
@@ -54,7 +54,7 @@ export class AgentCenter {
     this.toolCallLog = opts.toolCallLog
   }
 
-  /** Stateless prompt — routed through the configured AI provider. */
+  /** Stateless prompt ג€” routed through the configured AI provider. */
   async ask(prompt: string): Promise<ProviderResult> {
     return this.router.ask(prompt)
   }
@@ -69,7 +69,7 @@ export class AgentCenter {
     return this.router.askWithProfile(prompt, profile)
   }
 
-  /** Prompt with session history — full orchestration pipeline. */
+  /** Prompt with session history ג€” full orchestration pipeline. */
   askWithSession(prompt: string, session: ISessionStore, opts?: AskOptions): StreamableResult {
     return new StreamableResult(this._generate(prompt, session, opts))
   }
@@ -99,7 +99,7 @@ export class AgentCenter {
     // 4. Read active window
     const entries = compactionResult.activeEntries ?? await session.readActive()
 
-    // 5. Delegate to provider — each provider decides how to serialize history
+    // 5. Delegate to provider ג€” each provider decides how to serialize history
     const genOpts: GenerateOpts = {
       systemPrompt: opts?.systemPrompt,
       historyPreamble: opts?.historyPreamble ?? this.defaultPreamble,
@@ -109,7 +109,7 @@ export class AgentCenter {
     }
     const source = provider.generate(entries, prompt, genOpts)
 
-    // 6. Consume provider events — unified pipeline
+    // 6. Consume provider events ג€” unified pipeline
     const media: MediaAttachment[] = []
     const intermediateMessages: Array<{ role: 'assistant' | 'user'; content: ContentBlock[] }> = []
     let currentAssistantBlocks: ContentBlock[] = []
@@ -124,7 +124,7 @@ export class AgentCenter {
             intermediateMessages.push({ role: 'user', content: currentUserBlocks })
             currentUserBlocks = []
           }
-          // Unified logging — all providers get this now
+          // Unified logging ג€” all providers get this now
           logToolCall(event.name, event.input)
           this.toolCallLog?.start(event.id, event.name, event.input, session.id)
           currentAssistantBlocks.push({
@@ -146,7 +146,7 @@ export class AgentCenter {
             intermediateMessages.push({ role: 'assistant', content: currentAssistantBlocks })
             currentAssistantBlocks = []
           }
-          // Accumulate — parallel tool calls produce multiple results that must
+          // Accumulate ג€” parallel tool calls produce multiple results that must
           // land in a single user message, so we flush only when the next round starts.
           currentUserBlocks.push({
             type: 'tool_result',
@@ -177,8 +177,8 @@ export class AgentCenter {
     // Clean up any orphaned pending tool calls (e.g. stream error before result)
     this.toolCallLog?.flushPending()
 
-    // Flush any remaining user blocks (defensive — tool_result already flushes)
-    // NOTE: Do NOT flush trailing assistant text blocks here — the authoritative
+    // Flush any remaining user blocks (defensive ג€” tool_result already flushes)
+    // NOTE: Do NOT flush trailing assistant text blocks here ג€” the authoritative
     // final text comes from the done event and is persisted once in step 8.
     if (currentUserBlocks.length > 0) {
       intermediateMessages.push({ role: 'user', content: currentUserBlocks })
@@ -202,7 +202,7 @@ export class AgentCenter {
       try {
         const name = await persistMedia(m.path)
         mediaBlocks.push({ type: 'image', url: `/api/media/${name}` })
-      } catch { /* temp file gone — skip */ }
+      } catch { /* temp file gone ג€” skip */ }
     }
 
     const finalBlocks: ContentBlock[] = [
@@ -223,3 +223,4 @@ export class AgentCenter {
     }
   }
 }
+

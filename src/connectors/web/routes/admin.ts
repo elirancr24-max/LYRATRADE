@@ -1,11 +1,11 @@
-/**
- * Admin routes — metrics, user management, role overrides.
+﻿/**
+ * Admin routes ג€” metrics, user management, role overrides.
  *
  * All routes require role === 'admin'. Returns 403 for any other role.
  *
- * GET  /api/admin/metrics          — MRR, plan distribution, active users
- * GET  /api/admin/users            — paginated user list
- * PUT  /api/admin/users/:id/role   — override a user's plan/role
+ * GET  /api/admin/metrics          ג€” MRR, plan distribution, active users
+ * GET  /api/admin/users            ג€” paginated user list
+ * PUT  /api/admin/users/:id/role   ג€” override a user's plan/role
  *
  * In file mode: all routes return 503 (no Supabase).
  */
@@ -36,7 +36,7 @@ export function createAdminRoutes() {
     await next()
   })
 
-  /** GET /metrics — aggregate billing/usage stats */
+  /** GET /metrics ג€” aggregate billing/usage stats */
   app.get('/metrics', async (c) => {
     const supabase = getSupabase()
 
@@ -71,7 +71,7 @@ export function createAdminRoutes() {
     })
   })
 
-  /** GET /users?page=1&pageSize=50&plan=pro — paginated user list */
+  /** GET /users?page=1&pageSize=50&plan=pro ג€” paginated user list */
   app.get('/users', async (c) => {
     const supabase = getSupabase()
     const page = Math.max(1, parseInt(c.req.query('page') ?? '1', 10))
@@ -94,7 +94,7 @@ export function createAdminRoutes() {
     return c.json({ users: data ?? [], total: count ?? 0, page, pageSize })
   })
 
-  /** PUT /users/:id/role — override a user's plan */
+  /** PUT /users/:id/role ג€” override a user's plan */
   app.put('/users/:id/role', async (c) => {
     const supabase = getSupabase()
     const userId = c.req.param('id')
@@ -118,3 +118,4 @@ export function createAdminRoutes() {
 
   return app
 }
+

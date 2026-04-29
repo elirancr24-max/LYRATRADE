@@ -1,4 +1,4 @@
-import net from "node:net";
+﻿import net from "node:net";
 import os from "node:os";
 import { pickPrimaryTailnetIPv4, pickPrimaryTailnetIPv6 } from "../infra/tailnet.js";
 
@@ -299,12 +299,12 @@ export async function resolveGatewayBindHost(
     const host = customHost?.trim();
     if (!host) {
       return "0.0.0.0";
-    } // invalid config → fall back to all
+    } // invalid config ג†’ fall back to all
 
     if (isValidIPv4(host) && (await canBindToHost(host))) {
       return host;
     }
-    // Custom IP failed → fall back to LAN
+    // Custom IP failed ג†’ fall back to LAN
     return "0.0.0.0";
   }
 
@@ -388,3 +388,4 @@ export function isLoopbackHost(host: string): boolean {
   const unbracket = h.startsWith("[") && h.endsWith("]") ? h.slice(1, -1) : h;
   return isLoopbackAddress(unbracket);
 }
+

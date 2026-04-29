@@ -1,4 +1,4 @@
-/**
+﻿/**
  * Shared utilities used across AI providers and AgentCenter.
  */
 
@@ -13,7 +13,7 @@ export function stripImageData(raw: string): string {
     const cleaned = parsed.map((item: Record<string, unknown>) => {
       if (item.type === 'image' && (item.source as Record<string, unknown>)?.data) {
         changed = true
-        return { type: 'text', text: '[Image saved to disk — use Read tool to view the file]' }
+        return { type: 'text', text: '[Image saved to disk ג€” use Read tool to view the file]' }
       }
       return item
     })
@@ -26,13 +26,13 @@ export function stripImageData(raw: string): string {
 /** Tools pre-approved in normal mode (no Bash). */
 export const NORMAL_ALLOWED_TOOLS = [
   'Read', 'Write', 'Edit', 'Glob', 'Grep', 'WebSearch', 'WebFetch',
-  'mcp__open-alice__*',
+  'mcp__lyra-trade__*',
 ]
 
 /** Tools pre-approved in evolution mode (includes Bash). */
 export const EVOLUTION_ALLOWED_TOOLS = [
   'Read', 'Write', 'Edit', 'Bash', 'Glob', 'Grep', 'WebSearch', 'WebFetch',
-  'mcp__open-alice__*',
+  'mcp__lyra-trade__*',
 ]
 
 /** Extra tools to disallow in normal mode. */
@@ -101,5 +101,6 @@ export const DEFAULT_MAX_HISTORY = 50
 /** Log a tool call with a short input preview. */
 export function logToolCall(name: string, input: unknown) {
   const preview = JSON.stringify(input).slice(0, 120)
-  console.log(`  ↳ ${name}(${preview})`)
+  console.log(`  ג†³ ${name}(${preview})`)
 }
+

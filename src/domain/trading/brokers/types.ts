@@ -1,13 +1,13 @@
-/**
- * Broker types — IBroker interface and associated data types.
+﻿/**
+ * Broker types ג€” IBroker interface and associated data types.
  *
  * All broker implementations (Alpaca, CCXT, IBKR, ...) implement IBroker.
- * Order/Contract/Execution/OrderState come directly from @traderalice/ibkr.
+ * Order/Contract/Execution/OrderState come directly from @lyratrade/ibkr.
  * Only types that IBKR doesn't define (Position, AccountInfo, Quote, etc.)
  * are defined here, with field names aligned to IBKR conventions.
  */
 
-import type { Contract, ContractDescription, ContractDetails, Order, OrderState, Execution, OrderCancel } from '@traderalice/ibkr'
+import type { Contract, ContractDescription, ContractDetails, Order, OrderState, Execution, OrderCancel } from '@lyratrade/ibkr'
 import type Decimal from 'decimal.js'
 import '../contract-ext.js'
 
@@ -17,7 +17,7 @@ export type BrokerErrorCode = 'CONFIG' | 'AUTH' | 'NETWORK' | 'EXCHANGE' | 'MARK
 
 /**
  * Structured broker error.
- * - `permanent` errors (CONFIG, AUTH) disable the account — will not be retried.
+ * - `permanent` errors (CONFIG, AUTH) disable the account ג€” will not be retried.
  * - Transient errors (NETWORK, EXCHANGE, MARKET_CLOSED) trigger auto-recovery.
  */
 export class BrokerError extends Error {
@@ -44,13 +44,13 @@ export class BrokerError extends Error {
   /** Infer error code from common message patterns. */
   private static classifyMessage(msg: string): BrokerErrorCode | null {
     const m = msg.toLowerCase()
-    // Market closed — check before AUTH to avoid 403 misclassification
+    // Market closed ג€” check before AUTH to avoid 403 misclassification
     if (/market.?closed|not.?open|trading.?halt|outside.?trading.?hours/i.test(m)) return 'MARKET_CLOSED'
     // Network / infrastructure
     if (/timeout|etimedout|econnrefused|econnreset|socket hang up|enotfound|fetch failed/i.test(m)) return 'NETWORK'
     if (/429|rate.?limit|too many requests/i.test(m)) return 'NETWORK'
     if (/502|503|504|service.?unavailable|bad.?gateway/i.test(m)) return 'NETWORK'
-    // Authentication (401 only — 403 can mean market closed or permission denied)
+    // Authentication (401 only ג€” 403 can mean market closed or permission denied)
     if (/401|unauthorized|invalid.?key|invalid.?signature|authentication/i.test(m)) return 'AUTH'
     // Exchange-level rejections
     if (/403|forbidden/i.test(m)) return 'EXCHANGE'
@@ -96,7 +96,7 @@ export interface OpenOrder {
   contract: Contract
   order: Order
   orderState: OrderState
-  /** Average fill price — from orderStatus callback or broker-specific source. */
+  /** Average fill price ג€” from orderStatus callback or broker-specific source. */
   avgFillPrice?: number
   /** Attached take-profit / stop-loss (CCXT: from order fields; Alpaca: from bracket legs). */
   tpsl?: TpSlParams
@@ -106,7 +106,7 @@ export interface OpenOrder {
 
 /** Field names aligned with IBKR AccountSummaryTags. All monetary fields are strings to prevent IEEE 754 artifacts. */
 export interface AccountInfo {
-  /** Base currency of this account — all monetary fields are denominated in this currency. */
+  /** Base currency of this account ג€” all monetary fields are denominated in this currency. */
   baseCurrency: string
   netLiquidation: string
   totalCashValue: string
@@ -161,7 +161,7 @@ export interface AccountCapabilities {
 
 // ==================== Broker config field descriptor ====================
 
-/** Describes a single config field for a broker type — used by the frontend to dynamically render forms. */
+/** Describes a single config field for a broker type ג€” used by the frontend to dynamically render forms. */
 export interface BrokerConfigField {
   name: string
   type: 'text' | 'password' | 'number' | 'boolean' | 'select'
@@ -171,7 +171,7 @@ export interface BrokerConfigField {
   required?: boolean
   options?: Array<{ value: string; label: string }>
   description?: string
-  /** True for secrets (apiKey, etc.) — backend masks these in API responses. */
+  /** True for secrets (apiKey, etc.) ג€” backend masks these in API responses. */
   sensitive?: boolean
 }
 
@@ -234,3 +234,4 @@ export interface IBroker<TMeta = unknown> {
    *  Broker fills in secType, exchange, currency, conId, etc. as needed. */
   resolveNativeKey(nativeKey: string): Contract
 }
+

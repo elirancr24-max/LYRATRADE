@@ -1,5 +1,5 @@
-/**
- * Shared sub-agent factory — generic periodic AI agent built on cron + event system.
+﻿/**
+ * Shared sub-agent factory ג€” generic periodic AI agent built on cron + event system.
  *
  * All 5 sub-agents (Sentinel, Scribe, Risk, Quant, Autopilot) use this factory.
  * Each sub-agent has its own session, cron job, listener, and event types.
@@ -111,7 +111,7 @@ export async function runCycle(opts: RunCycleOpts): Promise<void> {
 export type SubAgentEmits = readonly (keyof AgentEventMap)[]
 
 export interface SubAgentOpts {
-  /** Agent name — used for session path and log prefixes. */
+  /** Agent name ג€” used for session path and log prefixes. */
   name: string
   /** Cron job name (must start with __). */
   jobName: string
@@ -250,3 +250,4 @@ export function createSubAgent(opts: SubAgentOpts): SubAgent {
     isEnabled() { return enabled },
   }
 }
+

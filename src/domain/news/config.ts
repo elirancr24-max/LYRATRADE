@@ -1,5 +1,5 @@
-/**
- * News Collector — Zod configuration schema
+﻿/**
+ * News Collector ג€” Zod configuration schema
  *
  * Loaded from data/config/news.json (optional; defaults used if absent).
  */
@@ -64,7 +64,7 @@ export const newsCollectorSchema = z.object({
       url: 'https://feeds.a.dj.com/rss/RSSMarketsMain.xml',
       source: 'wsj-markets',
       categories: ['markets', 'us'],
-      description: 'Wall Street Journal — US markets and equities coverage.',
+      description: 'Wall Street Journal ג€” US markets and equities coverage.',
       enabled: true,
     },
     {
@@ -72,7 +72,7 @@ export const newsCollectorSchema = z.object({
       url: 'https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=20910258',
       source: 'cnbc-economy',
       categories: ['macro', 'markets'],
-      description: 'CNBC — US economic data, Fed coverage, policy analysis.',
+      description: 'CNBC ג€” US economic data, Fed coverage, policy analysis.',
       enabled: true,
     },
     {
@@ -104,7 +104,7 @@ export const newsCollectorSchema = z.object({
       url: 'https://feeds.a.dj.com/rss/RSSWSJD.xml',
       source: 'wsj-business',
       categories: ['markets', 'us'],
-      description: 'Wall Street Journal — business section.',
+      description: 'Wall Street Journal ג€” business section.',
       enabled: false,
     },
     {
@@ -112,7 +112,7 @@ export const newsCollectorSchema = z.object({
       url: 'https://feeds.a.dj.com/rss/RSSWorldNews.xml',
       source: 'wsj-world',
       categories: ['news', 'world'],
-      description: 'Wall Street Journal — world news (geopolitics).',
+      description: 'Wall Street Journal ג€” world news (geopolitics).',
       enabled: false,
     },
     {
@@ -120,7 +120,7 @@ export const newsCollectorSchema = z.object({
       url: 'https://rss.nytimes.com/services/xml/rss/nyt/Business.xml',
       source: 'nyt-business',
       categories: ['markets', 'us'],
-      description: 'New York Times — business section.',
+      description: 'New York Times ג€” business section.',
       enabled: false,
     },
     {
@@ -128,7 +128,7 @@ export const newsCollectorSchema = z.object({
       url: 'https://rss.nytimes.com/services/xml/rss/nyt/Economy.xml',
       source: 'nyt-economy',
       categories: ['macro', 'us'],
-      description: 'New York Times — economy section.',
+      description: 'New York Times ג€” economy section.',
       enabled: false,
     },
     {
@@ -144,7 +144,7 @@ export const newsCollectorSchema = z.object({
       url: 'https://www.economist.com/finance-and-economics/rss.xml',
       source: 'economist-finance',
       categories: ['macro', 'markets'],
-      description: 'The Economist — finance and economics section.',
+      description: 'The Economist ג€” finance and economics section.',
       enabled: false,
     },
     {
@@ -152,7 +152,7 @@ export const newsCollectorSchema = z.object({
       url: 'https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=10000664',
       source: 'cnbc',
       categories: ['markets', 'us'],
-      description: 'CNBC — general finance section.',
+      description: 'CNBC ג€” general finance section.',
       enabled: false,
     },
     {
@@ -160,7 +160,7 @@ export const newsCollectorSchema = z.object({
       url: 'https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=100003114',
       source: 'cnbc-top',
       categories: ['news'],
-      description: 'CNBC — top headlines across all topics.',
+      description: 'CNBC ג€” top headlines across all topics.',
       enabled: false,
     },
     {
@@ -168,7 +168,7 @@ export const newsCollectorSchema = z.object({
       url: 'https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=15839069',
       source: 'cnbc-markets',
       categories: ['markets', 'us'],
-      description: 'CNBC — US equity market coverage.',
+      description: 'CNBC ג€” US equity market coverage.',
       enabled: false,
     },
 
@@ -212,7 +212,7 @@ export const newsCollectorSchema = z.object({
       url: 'https://www.scmp.com/rss/91/feed',
       source: 'scmp-business',
       categories: ['markets', 'asia'],
-      description: 'South China Morning Post — Hong Kong and China business.',
+      description: 'South China Morning Post ג€” Hong Kong and China business.',
       enabled: true,
     },
     {
@@ -220,7 +220,7 @@ export const newsCollectorSchema = z.object({
       url: 'https://www.scmp.com/rss/92/feed',
       source: 'scmp-economy',
       categories: ['macro', 'asia'],
-      description: 'South China Morning Post — Hong Kong and China economic policy.',
+      description: 'South China Morning Post ג€” Hong Kong and China economic policy.',
       enabled: false,
     },
 
@@ -230,7 +230,7 @@ export const newsCollectorSchema = z.object({
       url: 'https://www.coindesk.com/arc/outboundfeeds/rss/',
       source: 'coindesk',
       categories: ['crypto'],
-      description: 'Major crypto news outlet — market and regulatory coverage.',
+      description: 'Major crypto news outlet ג€” market and regulatory coverage.',
       enabled: true,
     },
     {
@@ -269,3 +269,4 @@ export const newsCollectorSchema = z.object({
 })
 
 export type NewsCollectorConfig = z.infer<typeof newsCollectorSchema>
+

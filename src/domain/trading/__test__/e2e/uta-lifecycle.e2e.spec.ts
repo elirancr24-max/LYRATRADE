@@ -1,12 +1,12 @@
-/**
- * UTA integration tests — full trading lifecycle against MockBroker.
+﻿/**
+ * UTA integration tests ג€” full trading lifecycle against MockBroker.
  *
  * Not unit tests. These exercise the complete flow:
- *   stage → commit → push (submitted) → sync (filled) → state changes
+ *   stage ג†’ commit ג†’ push (submitted) ג†’ sync (filled) ג†’ state changes
  *
  * MockBroker acts as an in-memory exchange with real behavior:
  * positions update, cash moves, orders track status.
- * placeOrder returns submitted — fill confirmed via getOrder/sync.
+ * placeOrder returns submitted ג€” fill confirmed via getOrder/sync.
  */
 
 import { describe, it, expect, beforeEach, vi } from 'vitest'
@@ -27,14 +27,14 @@ beforeEach(() => {
 
 // ==================== Full trading lifecycle ====================
 
-describe('UTA — full trading lifecycle', () => {
+describe('UTA ג€” full trading lifecycle', () => {
   it('market buy: push returns submitted, position appears, cash decreases', async () => {
     uta.stagePlaceOrder({ aliceId: 'mock-paper|AAPL', symbol: 'AAPL', action: 'BUY', orderType: 'MKT', totalQuantity: 10 })
     const commitResult = uta.commit('buy 10 AAPL')
     expect(commitResult.prepared).toBe(true)
 
     const pushResult = await uta.push()
-    // Push only returns submitted — never filled
+    // Push only returns submitted ג€” never filled
     expect(pushResult.submitted).toHaveLength(1)
     expect(pushResult.rejected).toHaveLength(0)
     expect(pushResult.submitted[0].orderId).toBeDefined()
@@ -50,12 +50,12 @@ describe('UTA — full trading lifecycle', () => {
     expect(account.totalCashValue).toBe(100_000 - 10 * 150)
   })
 
-  it('market buy fills at push time — no sync needed', async () => {
+  it('market buy fills at push time ג€” no sync needed', async () => {
     uta.stagePlaceOrder({ aliceId: 'mock-paper|AAPL', symbol: 'AAPL', action: 'BUY', orderType: 'MKT', totalQuantity: 10 })
     uta.commit('buy AAPL')
     const pushResult = await uta.push()
 
-    // Market order fills synchronously — status is 'filled' at push time
+    // Market order fills synchronously ג€” status is 'filled' at push time
     expect(pushResult.submitted[0].status).toBe('filled')
 
     // Sync has nothing to do (order already resolved)
@@ -80,7 +80,7 @@ describe('UTA — full trading lifecycle', () => {
     expect(state.totalCashValue).toBe(100_000 - 10 * 150)
   })
 
-  it('limit order → submitted → fill → sync detects filled', async () => {
+  it('limit order ג†’ submitted ג†’ fill ג†’ sync detects filled', async () => {
     uta.stagePlaceOrder({ aliceId: 'mock-paper|AAPL', symbol: 'AAPL', action: 'BUY', orderType: 'LMT', totalQuantity: 5, lmtPrice: 145 })
     uta.commit('limit buy AAPL')
     const pushResult = await uta.push()
@@ -88,7 +88,7 @@ describe('UTA — full trading lifecycle', () => {
 
     const orderId = pushResult.submitted[0].orderId!
 
-    // Not filled yet — sync finds no changes (limit order still submitted)
+    // Not filled yet ג€” sync finds no changes (limit order still submitted)
     const sync1 = await uta.sync()
     expect(sync1.updatedCount).toBe(0)
 
@@ -168,7 +168,7 @@ describe('UTA — full trading lifecycle', () => {
 
 // ==================== TPSL end-to-end ====================
 
-describe('UTA — TPSL end-to-end', () => {
+describe('UTA ג€” TPSL end-to-end', () => {
   it('tpsl params flow through to broker.placeOrder', async () => {
     const spy = vi.spyOn(broker, 'placeOrder')
 
@@ -205,8 +205,8 @@ describe('UTA — TPSL end-to-end', () => {
 
 // ==================== Precision end-to-end ====================
 
-describe('UTA — precision end-to-end', () => {
-  it('fractional qty survives stage → push → position', async () => {
+describe('UTA ג€” precision end-to-end', () => {
+  it('fractional qty survives stage ג†’ push ג†’ position', async () => {
     broker.setQuote('ETH', 1920)
     uta.stagePlaceOrder({ aliceId: 'mock-paper|ETH', symbol: 'ETH', action: 'BUY', orderType: 'MKT', totalQuantity: 0.123456789 })
     uta.commit('buy fractional ETH')
@@ -231,7 +231,7 @@ describe('UTA — precision end-to-end', () => {
     expect(positions[0].quantity.toString()).toBe('0.7')
   })
 
-  it('lmtPrice preserves string-input precision stage → push', async () => {
+  it('lmtPrice preserves string-input precision stage ג†’ push', async () => {
     broker.setQuote('ETH', 1920)
     uta.stagePlaceOrder({
       aliceId: 'mock-paper|ETH', symbol: 'ETH', action: 'BUY', orderType: 'LMT',
@@ -254,7 +254,7 @@ describe('UTA — precision end-to-end', () => {
       aliceId: 'mock-paper|AAPL', symbol: 'AAPL', action: 'BUY', orderType: 'LMT',
       totalQuantity: 10, lmtPrice: 145.25,
     })
-    // Status before commit — staged ops only
+    // Status before commit ג€” staged ops only
     const wire = JSON.parse(JSON.stringify(uta.status()))
     const staged = wire.staged[0]
     expect(typeof staged.order.lmtPrice).toBe('string')
@@ -280,3 +280,4 @@ describe('UTA — precision end-to-end', () => {
     expect(orders[0].order.lmtPrice.toFixed()).toBe('0.3')
   })
 })
+

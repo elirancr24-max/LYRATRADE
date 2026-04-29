@@ -1,18 +1,18 @@
-/**
+﻿/**
  * FCM push notification service (server-side).
  *
  * Stores FCM device tokens in the `push_tokens` Supabase table and sends
  * push messages via the Firebase Admin SDK.
  *
  * In file mode (no Supabase / no Firebase credentials) all operations are
- * no-ops — the class is safe to instantiate unconditionally.
+ * no-ops ג€” the class is safe to instantiate unconditionally.
  */
 
 import { createClient } from '@supabase/supabase-js'
 import { env } from '../../core/env.js'
 import type { Database } from '../../types/supabase.js'
 
-// Lazy Firebase Admin init — avoids the import overhead when not configured.
+// Lazy Firebase Admin init ג€” avoids the import overhead when not configured.
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 let _messaging: any = null
 
@@ -21,7 +21,7 @@ async function getMessaging(): Promise<unknown | null> {
   if (_messaging) return _messaging
 
   try {
-    // Dynamic import — firebase-admin is an optional peer dep.
+    // Dynamic import ג€” firebase-admin is an optional peer dep.
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const admin = await import('firebase-admin' as any)
     if (admin.apps.length === 0) {
@@ -135,3 +135,4 @@ export class PushService {
 }
 
 export const pushService = new PushService()
+

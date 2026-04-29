@@ -1,11 +1,11 @@
-/**
+﻿/**
  * Telegram outbound connector.
  *
  * Delivers messages and media to a specific Telegram chat via the grammY
  * Bot API. Handles photo attachments (read from disk, sent via sendPhoto)
  * and automatic text chunking for messages exceeding Telegram's 4096-char limit.
  *
- * Does not support streaming (no sendStream) — ConnectorCenter falls back
+ * Does not support streaming (no sendStream) ג€” ConnectorCenter falls back
  * to draining the stream and calling send() with the completed result.
  */
 
@@ -83,3 +83,4 @@ export function splitMessage(text: string, maxLength: number): string[] {
 
   return chunks
 }
+

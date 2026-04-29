@@ -1,4 +1,4 @@
-/**
+﻿/**
  * Stub type declaration for sharp (optional dependency).
  * sharp is lazily imported at runtime only when image resizing is needed.
  * If sharp is not installed, the browser subsystem falls back gracefully.
@@ -16,3 +16,4 @@ declare module "sharp" {
 
   export default sharp;
 }
+

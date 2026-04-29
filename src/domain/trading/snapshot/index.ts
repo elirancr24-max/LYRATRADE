@@ -1,4 +1,4 @@
-export { createSnapshotService } from './service.js'
+﻿export { createSnapshotService } from './service.js'
 export type { SnapshotService } from './service.js'
 export { createSnapshotScheduler } from './scheduler.js'
 export type { SnapshotScheduler, SnapshotConfig } from './scheduler.js'
@@ -6,3 +6,4 @@ export { createSnapshotStore } from './store.js'
 export type { SnapshotStore } from './store.js'
 export { buildSnapshot } from './builder.js'
 export type { UTASnapshot, SnapshotTrigger, SnapshotIndex, SnapshotChunkEntry } from './types.js'
+

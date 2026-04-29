@@ -1,4 +1,4 @@
-export type { OBBjectResponse } from '../../equity/types/base'
+﻿export type { OBBjectResponse } from '../../equity/types/base'
 
 export type {
   CurrencyHistoricalQuery, CurrencyHistoricalData,
@@ -6,3 +6,4 @@ export type {
   CurrencyReferenceRatesQuery, CurrencyReferenceRatesData,
   CurrencySnapshotsQuery, CurrencySnapshotsData,
 } from './price'
+

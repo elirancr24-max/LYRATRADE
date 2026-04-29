@@ -1,7 +1,7 @@
-/**
+﻿/**
  * JWT authentication middleware for Hono.
  *
- * File mode (STORAGE_BACKEND=file): auth is bypassed entirely — the server
+ * File mode (STORAGE_BACKEND=file): auth is bypassed entirely ג€” the server
  * runs single-user on localhost just as before.
  *
  * Supabase mode (STORAGE_BACKEND=supabase): every /api/* request must carry a
@@ -47,7 +47,7 @@ interface CachedRole {
 const roleCache = new Map<string, CachedRole>()
 const ROLE_CACHE_TTL_MS = 5 * 60 * 1000 // 5 minutes
 
-// Lazy Supabase admin client — only created when needed.
+// Lazy Supabase admin client ג€” only created when needed.
 let _adminClient: ReturnType<typeof createClient<Database>> | null = null
 function getAdminClient() {
   if (!_adminClient) {
@@ -72,7 +72,7 @@ async function getRoleForUser(userId: string): Promise<UserRole> {
     roleCache.set(userId, { role, expiresAt: Date.now() + ROLE_CACHE_TTL_MS })
     return role
   } catch {
-    // Billing table may not exist yet during Phase 1 — default to free.
+    // Billing table may not exist yet during Phase 1 ג€” default to free.
     roleCache.set(userId, { role: 'free', expiresAt: Date.now() + ROLE_CACHE_TTL_MS })
     return 'free'
   }
@@ -137,3 +137,4 @@ export const requireAuth = createMiddleware(async (c, next) => {
   c.set('auth', { userId, email: email ?? '', role })
   await next()
 })
+
