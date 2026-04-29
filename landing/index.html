@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="he">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OpenAlice — סוכן המסחר ה-AI שלך</title>
+  <meta name="description" content="OpenAlice הוא סוכן AI שמנהל את תיק ההשקעות שלך — אוטומציה, נתוני שוק, ריבוי ברוקרים, בעברית." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            accent: '#58a6ff',
+          },
+          fontFamily: {
+            sans: ['system-ui', 'Segoe UI', 'sans-serif'],
+          },
+        },
+      },
+    }
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+    .gradient-text {
+      background: linear-gradient(135deg, #58a6ff 0%, #a78bfa 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .card-hover {
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .card-hover:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 30px rgba(88,166,255,0.12);
+    }
+  </style>
+</head>
+<body class="bg-gray-950 text-white antialiased">
+
+  <!-- ==================== Nav ==================== -->
+  <header class="sticky top-0 z-50 border-b border-gray-800/60 bg-gray-950/80 backdrop-blur-md">
+    <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center text-white font-bold text-sm">A</div>
+        <span class="text-lg font-bold text-white">OpenAlice</span>
+      </div>
+      <nav class="hidden md:flex items-center gap-8 text-sm text-gray-400">
+        <a href="#features" class="hover:text-white transition-colors">תכונות</a>
+        <a href="#pricing" class="hover:text-white transition-colors">תמחור</a>
+        <a href="pricing.html" class="hover:text-white transition-colors">השוואת פלאנים</a>
+      </nav>
+      <a
+        href="https://app.openalice.com"
+        class="bg-accent text-gray-950 font-semibold text-sm px-4 py-2 rounded-lg hover:bg-blue-400 transition-colors"
+      >
+        פתח חשבון
+      </a>
+    </div>
+  </header>
+
+  <!-- ==================== Hero ==================== -->
+  <section class="relative py-24 px-6 text-center overflow-hidden">
+    <!-- Background glow -->
+    <div class="absolute inset-0 pointer-events-none">
+      <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full bg-blue-600/8 blur-3xl"></div>
+    </div>
+    <div class="relative max-w-4xl mx-auto">
+      <div class="inline-flex items-center gap-2 text-xs font-medium px-3 py-1.5 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-400 mb-8">
+        <span class="w-1.5 h-1.5 rounded-full bg-blue-400 animate-pulse"></span>
+        Beta — עכשיו זמין בחינם
+      </div>
+      <h1 class="text-5xl md:text-6xl font-bold text-white leading-tight mb-6">
+        הסוכן ה-AI שמנהל<br />
+        <span class="gradient-text">את תיק ההשקעות שלך</span>
+      </h1>
+      <p class="text-xl text-gray-400 mb-10 max-w-2xl mx-auto leading-relaxed">
+        שוחח בעברית, הגדר אוטומציות, עקוב אחרי שוק ההון — כולו מונע על ידי בינה מלאכותית ותומך במגוון ברוקרים.
+      </p>
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+        <a
+          href="https://app.openalice.com/signup"
+          class="w-full sm:w-auto bg-accent text-gray-950 font-bold text-base px-8 py-3.5 rounded-xl hover:bg-blue-400 transition-colors shadow-lg shadow-blue-500/20"
+        >
+          התחל בחינם
+        </a>
+        <a
+          href="#pricing"
+          class="w-full sm:w-auto border border-gray-700 text-gray-300 font-semibold text-base px-8 py-3.5 rounded-xl hover:border-gray-500 hover:text-white transition-colors"
+        >
+          ראה תמחור
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== Features ==================== -->
+  <section id="features" class="py-20 px-6">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-14">
+        <h2 class="text-3xl font-bold text-white mb-4">כל מה שצריך לניהול חכם</h2>
+        <p class="text-gray-400 text-lg">פלטפורמה שלמה — מ-Chat ועד ביצוע עסקאות אוטומטי</p>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+        <!-- Card 1 -->
+        <div class="card-hover bg-gray-900 border border-gray-800 rounded-2xl p-6">
+          <div class="w-11 h-11 rounded-xl bg-blue-500/15 flex items-center justify-center mb-4">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#58a6ff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+            </svg>
+          </div>
+          <h3 class="text-base font-semibold text-white mb-2">Chat AI בעברית</h3>
+          <p class="text-sm text-gray-400 leading-relaxed">שאל שאלות, בקש ניתוחים, הפעל פקודות — הכל בשפה טבעית ובעברית מלאה.</p>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="card-hover bg-gray-900 border border-gray-800 rounded-2xl p-6">
+          <div class="w-11 h-11 rounded-xl bg-purple-500/15 flex items-center justify-center mb-4">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#a78bfa" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+            </svg>
+          </div>
+          <h3 class="text-base font-semibold text-white mb-2">אוטומציה מלאה</h3>
+          <p class="text-sm text-gray-400 leading-relaxed">Cron jobs, Heartbeat, ו-Webhooks — הגדר פעולות תקופתיות בלי לכתוב קוד.</p>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="card-hover bg-gray-900 border border-gray-800 rounded-2xl p-6">
+          <div class="w-11 h-11 rounded-xl bg-green-500/15 flex items-center justify-center mb-4">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3fb950" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="3" width="20" height="14" rx="2"/>
+              <path d="M8 21h8M12 17v4M7 10l3-3 2 2 5-5"/>
+            </svg>
+          </div>
+          <h3 class="text-base font-semibold text-white mb-2">תיק השקעות</h3>
+          <p class="text-sm text-gray-400 leading-relaxed">מעקב בזמן אמת אחרי הפוזיציות, ה-P&L, והביצועים שלך בכל הברוקרים.</p>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="card-hover bg-gray-900 border border-gray-800 rounded-2xl p-6">
+          <div class="w-11 h-11 rounded-xl bg-yellow-500/15 flex items-center justify-center mb-4">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#d29922" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M7 4v16M17 4v16"/>
+              <rect x="5" y="8" width="4" height="8" rx="1"/>
+              <rect x="15" y="6" width="4" height="10" rx="1"/>
+            </svg>
+          </div>
+          <h3 class="text-base font-semibold text-white mb-2">נתוני שוק</h3>
+          <p class="text-sm text-gray-400 leading-relaxed">מניות, מט"ח, קריפטו — נתוני מחירים, מדדים טכניים, וחדשות בזמן אמת.</p>
+        </div>
+
+        <!-- Card 5 -->
+        <div class="card-hover bg-gray-900 border border-gray-800 rounded-2xl p-6">
+          <div class="w-11 h-11 rounded-xl bg-orange-500/15 flex items-center justify-center mb-4">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#f0883e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+              <polyline points="15 3 21 3 21 9"/>
+              <line x1="10" y1="14" x2="21" y2="3"/>
+            </svg>
+          </div>
+          <h3 class="text-base font-semibold text-white mb-2">ריבוי ברוקרים</h3>
+          <p class="text-sm text-gray-400 leading-relaxed">Alpaca, CCXT (100+ בורסות קריפטו), Interactive Brokers — הכל ממקום אחד.</p>
+        </div>
+
+        <!-- Card 6 -->
+        <div class="card-hover bg-gray-900 border border-gray-800 rounded-2xl p-6">
+          <div class="w-11 h-11 rounded-xl bg-cyan-500/15 flex items-center justify-center mb-4">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#22d3ee" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2zm0 0a2 2 0 0 1-2-2v-9h4"/>
+              <path d="M10 7h8M10 11h8M10 15h4"/>
+            </svg>
+          </div>
+          <h3 class="text-base font-semibold text-white mb-2">עברית ראשונה</h3>
+          <p class="text-sm text-gray-400 leading-relaxed">ממשק RTL מלא, שפה עברית בכל מקום — המוצר הראשון מסוגו שנבנה עברית מהיסוד.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== Pricing teaser ==================== -->
+  <section id="pricing" class="py-20 px-6 bg-gray-900/40">
+    <div class="max-w-5xl mx-auto">
+      <div class="text-center mb-14">
+        <h2 class="text-3xl font-bold text-white mb-4">תמחור פשוט ושקוף</h2>
+        <p class="text-gray-400 text-lg">מתחיל בחינם — שדרג כשאתה מוכן</p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+        <!-- Free -->
+        <div class="bg-gray-950 border border-gray-800 rounded-2xl p-7 flex flex-col">
+          <div class="mb-6">
+            <p class="text-sm font-medium text-gray-400 mb-1">חינמי</p>
+            <p class="text-4xl font-bold text-white">₪0<span class="text-lg text-gray-500 font-normal">/חודש</span></p>
+          </div>
+          <ul class="flex-1 space-y-3 mb-8 text-sm text-gray-400">
+            <li class="flex items-center gap-2"><span class="text-green-400">✓</span> 50 הודעות/יום</li>
+            <li class="flex items-center gap-2"><span class="text-green-400">✓</span> חשבון ברוקר אחד</li>
+            <li class="flex items-center gap-2"><span class="text-green-400">✓</span> Sub-channel אחד</li>
+            <li class="flex items-center gap-2 text-gray-600"><span>✗</span> Cron jobs</li>
+            <li class="flex items-center gap-2 text-gray-600"><span>✗</span> Push notifications</li>
+          </ul>
+          <a href="https://app.openalice.com/signup" class="block text-center border border-gray-700 text-gray-300 font-semibold py-2.5 rounded-xl hover:border-gray-500 hover:text-white transition-colors text-sm">
+            התחל בחינם
+          </a>
+        </div>
+
+        <!-- Pro -->
+        <div class="bg-gray-950 border-2 border-accent rounded-2xl p-7 flex flex-col relative shadow-lg shadow-blue-500/10">
+          <div class="absolute -top-3 right-6 bg-accent text-gray-950 text-xs font-bold px-3 py-1 rounded-full">הכי פופולרי</div>
+          <div class="mb-6">
+            <p class="text-sm font-medium text-blue-400 mb-1">Pro</p>
+            <p class="text-4xl font-bold text-white">₪79<span class="text-lg text-gray-500 font-normal">/חודש</span></p>
+          </div>
+          <ul class="flex-1 space-y-3 mb-8 text-sm text-gray-300">
+            <li class="flex items-center gap-2"><span class="text-green-400">✓</span> 1,000 הודעות/יום</li>
+            <li class="flex items-center gap-2"><span class="text-green-400">✓</span> 5 חשבונות ברוקר</li>
+            <li class="flex items-center gap-2"><span class="text-green-400">✓</span> 5 Sub-channels</li>
+            <li class="flex items-center gap-2"><span class="text-green-400">✓</span> 5 Cron jobs</li>
+            <li class="flex items-center gap-2"><span class="text-green-400">✓</span> Push notifications</li>
+            <li class="flex items-center gap-2"><span class="text-green-400">✓</span> Heartbeat</li>
+          </ul>
+          <a href="https://app.openalice.com/signup?plan=pro" class="block text-center bg-accent text-gray-950 font-bold py-2.5 rounded-xl hover:bg-blue-400 transition-colors text-sm">
+            שדרג ל-Pro
+          </a>
+        </div>
+
+        <!-- Enterprise -->
+        <div class="bg-gray-950 border border-gray-800 rounded-2xl p-7 flex flex-col">
+          <div class="mb-6">
+            <p class="text-sm font-medium text-purple-400 mb-1">Enterprise</p>
+            <p class="text-4xl font-bold text-white">₪299<span class="text-lg text-gray-500 font-normal">/חודש</span></p>
+          </div>
+          <ul class="flex-1 space-y-3 mb-8 text-sm text-gray-400">
+            <li class="flex items-center gap-2"><span class="text-green-400">✓</span> 10,000 הודעות/יום</li>
+            <li class="flex items-center gap-2"><span class="text-green-400">✓</span> ∞ חשבונות ברוקר</li>
+            <li class="flex items-center gap-2"><span class="text-green-400">✓</span> ∞ Sub-channels</li>
+            <li class="flex items-center gap-2"><span class="text-green-400">✓</span> ∞ Cron jobs</li>
+            <li class="flex items-center gap-2"><span class="text-green-400">✓</span> תמיכה עדיפה 24/7</li>
+          </ul>
+          <a href="https://app.openalice.com/signup?plan=enterprise" class="block text-center border border-purple-700/60 text-purple-300 font-semibold py-2.5 rounded-xl hover:border-purple-500 hover:text-purple-200 transition-colors text-sm">
+            צור קשר
+          </a>
+        </div>
+
+      </div>
+      <div class="text-center mt-8">
+        <a href="pricing.html" class="text-sm text-gray-400 hover:text-white transition-colors underline underline-offset-4">
+          השוואה מלאה של כל התכונות ←
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CTA ==================== -->
+  <section class="py-24 px-6 text-center">
+    <div class="max-w-2xl mx-auto">
+      <h2 class="text-4xl font-bold text-white mb-5">מוכן להתחיל?</h2>
+      <p class="text-gray-400 text-lg mb-10">הצטרף לאלפי משקיעים שכבר מנהלים את תיק ההשקעות שלהם בעזרת AI.</p>
+      <a
+        href="https://app.openalice.com/signup"
+        class="inline-block bg-accent text-gray-950 font-bold text-lg px-10 py-4 rounded-xl hover:bg-blue-400 transition-colors shadow-xl shadow-blue-500/20"
+      >
+        התחל בחינם — ללא כרטיס אשראי
+      </a>
+    </div>
+  </section>
+
+  <!-- ==================== Footer ==================== -->
+  <footer class="border-t border-gray-800/60 py-10 px-6">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-gray-500">
+      <div class="flex items-center gap-2">
+        <div class="w-6 h-6 rounded-lg bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center text-white font-bold text-[10px]">A</div>
+        <span>OpenAlice © 2025</span>
+      </div>
+      <div class="flex items-center gap-6">
+        <a href="https://github.com/TraderAlice/OpenAlice" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors flex items-center gap-1.5">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"/>
+          </svg>
+          GitHub
+        </a>
+        <a href="/terms" class="hover:text-white transition-colors">תנאי שימוש</a>
+        <a href="/privacy" class="hover:text-white transition-colors">פרטיות</a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,40 @@
+node_modules/
+dist/
+logs/
+/data/*
+state.json
+*.log
+
+.env
+.env.*
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editors
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Build cache
+*.tsbuildinfo
+
+# Test
+coverage/
+
+# Claude Code
+.claude/
+packages/ibkr/ref/source/JavaClient/
+packages/ibkr/ref/source/cppclient/
+packages/ibkr/ref/samples/Java/
+packages/ibkr/ref/samples/Cpp/
+packages/ibkr/ref/CMakeLists.txt
+
+# Turborepo
+.turbo/
+
+# TWA signing keys (dev certificates — never commit to public repos)
+twa/dev-signing.key
+twa/dev-signing.crt

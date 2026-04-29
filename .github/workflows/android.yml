@@ -1,0 +1,47 @@
+name: Android TWA Build
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+jobs:
+  build-twa:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Install Bubblewrap
+        run: npm install -g @bubblewrap/cli
+
+      - name: Cache Bubblewrap Android SDK
+        uses: actions/cache@v4
+        with:
+          path: ~/.bubblewrap
+          key: bubblewrap-sdk-${{ runner.os }}
+
+      - name: Build TWA
+        run: |
+          cd twa/
+          bubblewrap build
+        env:
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+
+      - name: Upload AAB
+        uses: actions/upload-artifact@v4
+        with:
+          name: openalice-${{ github.ref_name }}.aab
+          path: twa/app-release.aab

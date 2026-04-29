@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.openalice.app",
+      "sha256_cert_fingerprints": [
+        "AD:CD:92:56:3D:9C:52:1A:1F:5D:E5:A1:3B:89:D4:54:AC:49:58:26:66:9D:40:AF:E7:6A:AB:24:21:EB:13:DA"
+      ]
+    }
+  }
+]
